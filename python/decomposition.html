@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="20" />
+<meta name="lesson-block" content="Функции" />
+<meta name="description" content="Декомпозиция — разбиение задачи на части с понятными входами и результатами." />
+<title>Декомпозиция программы · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Декомпозиция программы</h1>
+<section class="theory">
+<h2>От одного вопроса к трём</h2>
+<p>Декомпозиция — разбиение задачи на части с понятными входами и результатами. Представь кафе: касса принимает заказ, кухня готовит, курьер доставляет. Если меняется тариф доставки, повар не переучивается.</p>
+<p>Пусть нужно вывести цену поездки со скидкой. Разделим расчёт тарифа, применение скидки и оформление чека. Для каждой части запишем, что она принимает и возвращает. Один уровень отвечает за арифметику, другой за порядок вызовов. Это даёт возможность проверить цену без чтения текста с экрана.</p>
+<h2>Граница ответственности</h2>
+<p>Если функцию трудно назвать без союза «и», проверь, нет ли в ней двух самостоятельных действий. Выноси часть, которую удобно объяснить, заменить или протестировать отдельно. Разбивать каждое сложение на отдельную функцию обычно незачем.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">def fare(km):
+    return 40 + 10 * km
+
+def discount(amount, coupon):
+    return amount - 20 if coupon else amount
+
+def receipt(km, coupon):
+    cost = fare(km)
+    return f&quot;К оплате {discount(cost, coupon)}&quot;
+
+print(fare(3))
+print(receipt(3, True))
+print(receipt(3, False))</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Вызов fare(3) вернёт 70. С купоном следующий шаг даст 50. Замени цену километра на 12. Меняется только fare. Если чек показывает неверную сумму, сравни результат каждого шага с ручным расчётом.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Посылка</h2>
+<p>Функция weight_cost(kg) возвращает 15 монет за килограмм. Функция ship(kg, express) использует этот расчёт и прибавляет 50 только за срочную доставку. Реализуй обе.</p>
+<pre>weight_cost(4) → 60
+ship(2, True) → 80</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">def weight_cost(kg):
+    pass
+
+def ship(kg, express):
+    pass</textarea>
+<template>[[&quot;&quot;,&quot;weight_cost(4)&quot;,&quot;60&quot;],[&quot;&quot;,&quot;ship(2, True)&quot;,&quot;80&quot;],[&quot;&quot;,&quot;ship(3, False)&quot;,&quot;45&quot;],[&quot;&quot;,&quot;ship(0, True)&quot;,&quot;50&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="objects.html">Следующий урок: От словарей к классам</a>
+</div>
+</main>
+</body>
+</html>

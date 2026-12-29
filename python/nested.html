@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="7" />
+<meta name="lesson-block" content="Старт и базовый синтаксис" />
+<meta name="description" content="Цикл внутри другого цикла называют вложенным." />
+<title>Вложенные циклы и базовые алгоритмы · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Вложенные циклы и базовые алгоритмы</h1>
+<section class="theory">
+<h2>Ряд за рядом</h2>
+<p>Цикл внутри другого цикла называют вложенным. Представь зал с тремя рядами по четыре места. Внешний цикл выбирает ряд, внутренний заново обходит места от 1 до 4. Всего получится 3 × 4 проверки. Если размеры равны n, число проверок растёт как n².</p>
+<p>Сумму начинают с нуля, произведение с единицы: эти значения не изменяют первый результат. Чтобы найти минимум или максимум в непустом наборе, бери первый элемент за начальный рекорд. Ноль даст неверный максимум для набора из одних отрицательных чисел. Для подсчёта подходящих мест увеличивай счётчик только при выполнении условия.</p>
+<h2>Поиск с запасным выходом</h2>
+<p>Блок else у цикла выполняется при обычном завершении без break, даже когда элементов не было. Это удобно для сообщения «не найдено». Вложенный break прекращает только внутренний поиск.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">for row in range(1, 4):
+    total = 0
+    product = 1
+    for seat in range(1, 5):
+        total += row * seat
+        product *= seat
+    print(row, total, product)
+    for seat in range(1, 5):
+        if row * seat == 6:
+            print(&quot;Нашли&quot;, seat)
+            break
+    else:
+        print(&quot;Нет подходящего места&quot;)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>В первом ряду произведение не достигает 6. Во втором подходит третье место, в третьем — второе. Перенеси total = 0 перед внешним циклом и сравни накопительный итог с суммой отдельного ряда.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Шахматный зал</h2>
+<p>В прямоугольнике rows на cols клетки пронумерованы с 1 по обеим осям. Закрашены клетки с чётной суммой номеров ряда и столбца. Двумя циклами посчитай их в count.</p>
+<pre>rows=3; cols=3 → count → 5
+rows=2; cols=5 → count → 5</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">count = 0</textarea>
+<template>[[&quot;rows=3; cols=3&quot;,&quot;count&quot;,&quot;5&quot;],[&quot;rows=2; cols=5&quot;,&quot;count&quot;,&quot;5&quot;],[&quot;rows=1; cols=1&quot;,&quot;count&quot;,&quot;1&quot;],[&quot;rows=0; cols=4&quot;,&quot;count&quot;,&quot;0&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="strings.html">Следующий урок: Строки</a>
+</div>
+</main>
+</body>
+</html>

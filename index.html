@@ -5,12 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'"
     />
     <title>Практика — C-Work</title>
     <link rel="stylesheet" href="assets/css/platform.css" />
     <script defer src="assets/js/lessons.js"></script>
     <script defer src="assets/js/tasks.js"></script>
+    <link rel="stylesheet" href="assets/css/editor.css" />
+    <script defer src="assets/js/interpreter.js"></script>
+    <script defer src="assets/js/code-editor.js"></script>
+    <script defer src="assets/js/python.js"></script>
+    <script defer src="assets/js/practice.js"></script>
     <script defer src="assets/js/platform.js"></script>
     <link rel="stylesheet" href="assets/css/home.css" />
     <script defer src="assets/js/redirect.js"></script>
@@ -29,7 +34,7 @@
           <h2>Задачи</h2>
           <input id="search" type="search" placeholder="Поиск по задачам" aria-label="Поиск по задачам" />
         </div>
-        <div class="filters">
+        <div class="filters" aria-label="Фильтр по курсу и сложности" role="group">
           <button data-lang="" class="active">Все</button><button data-lang="Python">Python</button
           ><button data-lang="C++">C++</button
           ><select id="difficulty" aria-label="Сложность">

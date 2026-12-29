@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="21" />
+<meta name="lesson-block" content="Объектно-ориентированное программирование" />
+<meta name="description" content="До сих пор мы описывали состояние словарём, а действия — отдельными функциями." />
+<title>От словарей к классам · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>От словарей к классам</h1>
+<section class="theory">
+<h2>Данные рядом с действиями</h2>
+<p>До сих пор мы описывали состояние словарём, а действия — отдельными функциями. Пока робот один и действие одно, это удобно. Но любая функция может ожидать ключи x и y, а получить словарь с другими полями. Правила перемещения приходится искать отдельно от устройства робота.</p>
+<p>Объектно-ориентированное программирование объединяет состояние и поведение в объектах. Класс похож на чертёж. Экземпляр — конкретный объект, сделанный по этому чертежу. Атрибут хранит характеристику экземпляра, например x. Метод — определённая в классе функция, которую можно вызвать у объекта.</p>
+<h2>Один маршрут двумя способами</h2>
+<p>Сравни move(robot, 2, 1) и bot.move(2, 1). Во втором вызове объект слева от точки автоматически передаётся методу первым аргументом. Внутри метода он доступен под именем self. У словаря ключи по-прежнему удобны для простых записей без собственных действий.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">robot = {&quot;name&quot;: &quot;Робот&quot;, &quot;x&quot;: 0, &quot;y&quot;: 0}
+def move(robot, dx, dy):
+    robot[&quot;x&quot;] += dx
+    robot[&quot;y&quot;] += dy
+
+class Robot:
+    def __init__(self):
+        self.name = &quot;Робот&quot;
+        self.x = self.y = 0
+
+    def move(self, dx, dy):
+        self.x += dx
+        self.y += dy
+
+move(robot, 2, 1)
+bot = Robot()
+bot.move(2, 1)
+print(robot[&quot;x&quot;], robot[&quot;y&quot;])
+print(bot.x, bot.y)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Обе версии дают (2, 1). Добавь только bot.move(-1, 3). Изменится один объект. Вызов метода явно показывает, чьё состояние меняется, и класс даёт одно место для правил движения.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Шаг на восток</h2>
+<p>Допиши метод step у Robot. Каждый вызов должен увеличивать координату x этого экземпляра на единицу, даже если исходная координата отличается от нуля.</p>
+<pre>r=Robot(); r.step() → r.x → 1
+r=Robot(); r.x=7; r.step(); r.step() → r.x → 9</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">class Robot:
+    def __init__(self):
+        self.x = 0
+
+    def step(self):
+        pass</textarea>
+<template>[[&quot;r=Robot(); r.step()&quot;,&quot;r.x&quot;,&quot;1&quot;],[&quot;r=Robot(); r.x=7; r.step(); r.step()&quot;,&quot;r.x&quot;,&quot;9&quot;],[&quot;a=Robot(); b=Robot(); a.step()&quot;,&quot;(a.x,b.x)&quot;,&quot;(1,0)&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="classes.html">Следующий урок: Первый класс</a>
+</div>
+</main>
+</body>
+</html>

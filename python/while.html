@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="5" />
+<meta name="lesson-block" content="Старт и базовый синтаксис" />
+<meta name="description" content="Цикл while повторяет тело, пока условие истинно." />
+<title>Цикл while · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Цикл while</h1>
+<section class="theory">
+<h2>Когда остановиться</h2>
+<p>Цикл while повторяет тело, пока условие истинно. Проверка выполняется до каждого оборота, поэтому возможны и ноль повторений. Так работает термостат: пока холодно, включай нагрев, после каждого шага снова измеряй температуру.</p>
+<p>Счётчик хранит количество шагов, накопитель — общий результат. Если каждую минуту поступает разный объём воды, minutes увеличивается на 1, а water — на этот объём. Сначала определи их начальные значения, затем условие завершения и действие, которое приближает к цели.</p>
+<h2>Пропустить шаг или выйти</h2>
+<p>continue пропускает остаток текущего оборота и возвращает к условию. break завершает ближайший цикл целиком. Если обновление счётчика стоит после continue, программа может навсегда застрять на одном номере. Проследи, какое значение будет прочитано при следующей проверке.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">minute = 0
+water = 0
+while minute &lt; 8:
+    minute += 1
+    if minute == 3:
+        continue
+    water += 4
+    print(minute, water)
+    if water &gt;= 18:
+        break
+print(&quot;Всего&quot;, water)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>На третьей минуте насос выключен. На пятой накоплено 16 литров, а на шестой уже 20, поэтому break срабатывает. Поставь цель 50 и выясни, что завершит цикл. При случайном зацикливании тренажёр остановит программу.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Зарядка</h2>
+<p>Батарея начинает с charge процентов и получает по 7 за минуту. Пока заряд меньше 100, увеличивай его и считай минуты в minutes. При полном заряде ждать не надо.</p>
+<pre>charge=91 → minutes → 2
+charge=100 → minutes → 0</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">minutes = 0
+# Добавь цикл</textarea>
+<template>[[&quot;charge=91&quot;,&quot;minutes&quot;,&quot;2&quot;],[&quot;charge=100&quot;,&quot;minutes&quot;,&quot;0&quot;],[&quot;charge=0&quot;,&quot;minutes&quot;,&quot;15&quot;],[&quot;charge=93&quot;,&quot;minutes&quot;,&quot;1&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="loops.html">Следующий урок: Цикл for и range</a>
+</div>
+</main>
+</body>
+</html>

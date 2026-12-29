@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="19" />
+<meta name="lesson-block" content="Функции" />
+<meta name="description" content="Функцию можно сохранить в переменную и передать другой функции." />
+<title>Функции как объекты · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Функции как объекты</h1>
+<section class="theory">
+<h2>Передать действие</h2>
+<p>Функцию можно сохранить в переменную и передать другой функции. Имя без скобок обозначает саму функцию, скобки выполняют вызов. Представь, что организатору соревнований передают правило сравнения, а результаты он упорядочивает сам.</p>
+<p>lambda задаёт короткую функцию из одного выражения. В sorted(data, key=...) ключ вычисляется для каждого элемента. Сортировка сравнивает полученные ключи, а возвращает исходные элементы в новом порядке. Равные ключи сохраняют прежнюю очерёдность.</p>
+<h2>Преобразование и отбор</h2>
+<p>map применяет действие к каждому значению. filter оставляет значения, для которых проверка истинна. В Python 3 оба дают итераторы: значения получаются по мере обхода. Для просмотра всех результатов преврати их в список. Аннотации типов описывают ожидаемые данные, но сами не проверяют их. Первая строка документации в теле функции доступна через __doc__.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">def double(x: int) -&gt; int:
+    &quot;&quot;&quot;Удваивает число очков.&quot;&quot;&quot;
+    return x * 2
+
+data = [-5, 1, -2, 4]
+print(sorted(data, key=abs))
+positive = filter(lambda x: x &gt; 0, data)
+print(list(map(double, positive)))
+print(double.__doc__)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Число -2 стоит после 1, потому что сравниваются модули. Вторая строка содержит удвоенные положительные числа. Попробуй key=lambda x: -x. Почему вызов double(3) вместо double не подходит для map?</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Короткие имена</h2>
+<p>Верни новый список слов по возрастанию длины. При одинаковой длине сохрани исходный порядок. Передай функцию len как ключ.</p>
+<pre>by_length([&quot;дом&quot;,&quot;я&quot;,&quot;мы&quot;]) → [&quot;я&quot;,&quot;мы&quot;,&quot;дом&quot;]
+by_length([&quot;ты&quot;,&quot;мы&quot;,&quot;я&quot;]) → [&quot;я&quot;,&quot;ты&quot;,&quot;мы&quot;]</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">def by_length(words):
+    pass</textarea>
+<template>[[&quot;&quot;,&quot;by_length([\&quot;дом\&quot;,\&quot;я\&quot;,\&quot;мы\&quot;])&quot;,&quot;[\&quot;я\&quot;,\&quot;мы\&quot;,\&quot;дом\&quot;]&quot;],[&quot;&quot;,&quot;by_length([\&quot;ты\&quot;,\&quot;мы\&quot;,\&quot;я\&quot;])&quot;,&quot;[\&quot;я\&quot;,\&quot;ты\&quot;,\&quot;мы\&quot;]&quot;],[&quot;&quot;,&quot;by_length([])&quot;,&quot;[]&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="decomposition.html">Следующий урок: Декомпозиция программы</a>
+</div>
+</main>
+</body>
+</html>

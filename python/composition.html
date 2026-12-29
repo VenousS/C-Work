@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="28" />
+<meta name="lesson-block" content="Объектно-ориентированное программирование" />
+<meta name="description" content="При композиции объект хранит другой объект и поручает ему часть работы." />
+<title>Композиция и наследование · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Композиция и наследование</h1>
+<section class="theory">
+<h2>Робот и датчик</h2>
+<p>При композиции объект хранит другой объект и поручает ему часть работы. Робот имеет датчик, но сам датчиком не является. Попытка наследовать Robot от Sensor даст роботу действия, которые по смыслу принадлежат детали. При замене детали придётся переделывать иерархию.</p>
+<p>Проверь отношение фразой «является разновидностью». Если наследника нельзя использовать там, где ждут базовый объект, пересмотри модель. Для сменных деталей часто проще принять готовый объект через параметр. Такой объект удобно подменить при тестировании.</p>
+<h2>Три способа вызвать метод</h2>
+<p>Обычный метод получает self. Метод с @classmethod получает класс cls и часто служит альтернативным способом создания объекта. Метод с @staticmethod не получает автоматически ни объект, ни класс. Так удобно оформить связанную с темой проверку. При множественном наследовании Python ищет методы в определённом порядке MRO. Его можно увидеть через имя класса и .__mro__.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">class Sensor:
+    def __init__(self, value):
+        self.value = value
+    def read(self):
+        return self.value
+
+class Robot:
+    def __init__(self, sensor):
+        self.sensor = sensor
+    @classmethod
+    def from_number(cls, n):
+        return cls(Sensor(n))
+    @staticmethod
+    def safe(n):
+        return n &lt; 50
+    def can_move(self):
+        return self.safe(self.sensor.read())
+
+bot = Robot.from_number(30)
+print(bot.can_move())
+bot.sensor = Sensor(75)
+print(bot.can_move())</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Первый датчик даёт 30, второй 75. Робот остался тем же объектом. Попробуй передать другой объект с методом read. Видишь, как композиция использует утиную типизацию из прошлого урока?</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Сигнализация</h2>
+<p>Класс Alarm хранит переданный датчик. Метод active должен заново читать sensor.read() при каждом вызове и возвращать True при значении от 50 включительно.</p>
+<pre>Alarm(Sensor(49)).active() → False
+Alarm(Sensor(50)).active() → True</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">class Sensor:
+    def __init__(self, value):
+        self.value = value
+    def read(self):
+        return self.value
+
+class Alarm:
+    def __init__(self, sensor):
+        pass
+    def active(self):
+        pass</textarea>
+<template>[[&quot;&quot;,&quot;Alarm(Sensor(49)).active()&quot;,&quot;False&quot;],[&quot;&quot;,&quot;Alarm(Sensor(50)).active()&quot;,&quot;True&quot;],[&quot;s=Sensor(20); a=Alarm(s); s.value=90&quot;,&quot;a.active()&quot;,&quot;True&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="architecture.html">Следующий урок: Архитектура проекта на классах</a>
+</div>
+</main>
+</body>
+</html>

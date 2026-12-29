@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="23" />
+<meta name="lesson-block" content="Объектно-ориентированное программирование" />
+<meta name="description" content="Атрибут класса хранится на самом классе." />
+<title>Атрибуты экземпляра и класса · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Атрибуты экземпляра и класса</h1>
+<section class="theory">
+<h2>Что общее у всех роботов</h2>
+<p>Атрибут класса хранится на самом классе. Атрибут экземпляра принадлежит конкретному объекту. Представь табло завода и наклейку с серийным номером на корпусе. Число выпущенных машин меняется на табло, а номер каждого корпуса остаётся прежним.</p>
+<p>Для обычного атрибута Python ищет значение у экземпляра, затем в классе и его предках. Присваивание self.count = 1 создаст собственный атрибут и скроет общий. Чтобы обновить общий счётчик, явно укажи Robot.count.</p>
+<h2>Общий список инструментов</h2>
+<p>Если написать tools = [] в теле класса, вызов a.tools.append изменит список, доступный и через b. Для отдельного рюкзака создавай self.tools = [] в __init__. У обычного экземпляра __dict__ показывает его собственные атрибуты. В отличие от фиксированного набора полей обычной структуры C++, в Python часто можно добавить атрибут уже после создания. Классы с __slots__ могут это ограничивать.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">class Robot:
+    count = 0
+    tools = []
+    def __init__(self):
+        Robot.count += 1
+        self.serial = Robot.count
+
+a, b = Robot(), Robot()
+a.tools.append(&quot;ключ&quot;)
+a.color = &quot;медь&quot;
+print(Robot.count, b.tools)
+print(a.__dict__, b.__dict__)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Ключ виден второму роботу, а цвет есть только у первого. Перенеси строку tools = [] в __init__, добавив self. перед tools. Теперь сравни содержимое обоих словарей экземпляров.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Личные карманы</h2>
+<p>При создании каждого Scout увеличивай Scout.count. Дай каждому разведчику собственный пустой список items. Создание второго объекта не должно стирать данные первого.</p>
+<pre>a=Scout(); b=Scout() → Scout.count → 2
+a=Scout(); a.items.append(7); b=Scout() → (a.items,b.items) → ([7],[])</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">class Scout:
+    count = 0
+    def __init__(self):
+        pass</textarea>
+<template>[[&quot;a=Scout(); b=Scout()&quot;,&quot;Scout.count&quot;,&quot;2&quot;],[&quot;a=Scout(); a.items.append(7); b=Scout()&quot;,&quot;(a.items,b.items)&quot;,&quot;([7],[])&quot;],[&quot;a=Scout(); b=Scout(); c=Scout()&quot;,&quot;Scout.count&quot;,&quot;3&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="encapsulation.html">Следующий урок: Инкапсуляция</a>
+</div>
+</main>
+</body>
+</html>

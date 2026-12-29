@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="1" />
+<meta name="lesson-block" content="Старт и базовый синтаксис" />
+<meta name="description" content="Программа — точная последовательность команд." />
+<title>Введение и окружение · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Введение и окружение</h1>
+<section class="theory">
+<h2>Как текст превращается в действие</h2>
+<p>Программа — точная последовательность команд. Представь, что ты даёшь указания диктору на вокзале. Слова в кавычках он произносит, а команду «объяви» вслух не читает. В Python роль диктора играет функция print().</p>
+<p>Язык задаёт правила записи, интерпретатор выполняет программу. Обычно перед запуском C++ компилятор переводит исходники в машинный код. В CPython тоже есть компиляция: сначала получается промежуточный байт-код, затем его выполняет виртуальная машина. Отдельно собирать исполняемый файл новичку не приходится.</p>
+<h2>Первый запуск</h2>
+<p>На компьютере установи Python 3 с python.org/downloads. В Windows проверь версию командой py --version, в macOS или Linux — python3 --version. Если команда не найдена, проверь установку и перезапусти терминал. В тренажёре ниже установка не нужна.</p>
+<p>IDE объединяет редактор, запуск и отладчик. Для старта удобен Thonny. В VS Code установи расширение Python и выбери интерпретатор через Python: Select Interpreter. В PyCharm укажи интерпретатор проекта. Сохрани файл hello.py и запусти его кнопкой запуска или командой py hello.py (python3 hello.py).</p>
+<p>Для коротких опытов запусти py или python3 без имени файла. Это REPL: вводишь 2 + 3, видишь 5 и сразу вводишь следующую команду. В файле для вывода результата нужен print(). Символы приглашения &gt;&gt;&gt; в файл не копируй.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384"># Объявление слышат все
+print(&quot;Внимание!&quot;)
+if True:
+    print(&quot;Поезд прибывает&quot;)
+    print(&quot;Путь&quot;, 3)
+print(&quot;Конец связи&quot;)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>За знаком # идёт комментарий. Четыре пробела объединяют строки в блок вместо фигурных скобок C++. Замени True на False. Две строки внутри блока исчезнут, а последнее сообщение останется. Удали отступ только перед строкой про путь и проверь свою догадку.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Радиосвязь</h2>
+<p>Выведи на первой строке «База», на второй — «Старт 3». Кавычки выводить не нужно. Используй два вызова print().</p>
+<pre>Вывод → &quot;База\nСтарт 3&quot;</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">print(&quot;База&quot;)
+# Второе сообщение</textarea>
+<template>[[&quot;&quot;,&quot;OUTPUT&quot;,&quot;\&quot;База\\nСтарт 3\&quot;&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="variables.html">Следующий урок: Переменные и типы данных</a>
+</div>
+</main>
+</body>
+</html>

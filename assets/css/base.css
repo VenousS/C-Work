@@ -72,14 +72,6 @@ main h3 {
 .practice a {
   color: var(--accent);
 }
-.practice button.primary {
-  margin: 0;
-  padding: 10px 18px;
-}
-.practice input[type='number'] {
-  padding: 10px;
-  font-size: 16px;
-}
 .reader :is(button, input, select) {
   max-width: 100%;
 }

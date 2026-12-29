@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="26" />
+<meta name="lesson-block" content="Объектно-ориентированное программирование" />
+<meta name="description" content="Наследование позволяет дочернему классу использовать и уточнять поведение базового." />
+<title>Наследование · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Наследование</h1>
+<section class="theory">
+<h2>От общего к частному</h2>
+<p>Наследование позволяет дочернему классу использовать и уточнять поведение базового. Собака является животным, поэтому ей подходит общий метод знакомства. При этом звук у неё свой. Переопределение — реализация метода с тем же именем в дочернем классе.</p>
+<p>Если у дочернего класса нет __init__, он наследует родительский. Если определил свой, вызови super().__init__(...) для общей части настройки. super() продолжает поиск по порядку разрешения методов. При одном родителе это удобно представлять как обращение к базовому классу.</p>
+<h2>Объект или класс</h2>
+<p>isinstance(dog, Animal) спрашивает, является ли объект экземпляром Animal или его потомка. issubclass(Dog, Animal) проверяет отношение двух классов. Обрати внимание на отсутствие скобок после Dog во втором вызове.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">class Animal:
+    def __init__(self, name):
+        self.name = name
+    def hello(self):
+        return self.name + &quot;: &quot; + self.sound()
+
+class Dog(Animal):
+    def __init__(self, name, breed):
+        super().__init__(name)
+        self.breed = breed
+    def sound(self):
+        return &quot;Гав&quot;
+
+class Cat(Animal):
+    def sound(self):
+        return &quot;Мяу&quot;
+
+dog = Dog(&quot;Рэй&quot;, &quot;шпиц&quot;)
+print(dog.hello(), Cat(&quot;Муся&quot;).hello())
+print(isinstance(dog, Animal), issubclass(Cat, Animal))</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Метод hello написан один раз, но вызов self.sound() находит разные методы. Удали вызов super и проверь, почему у собаки исчезает name. Добавь ещё одно животное со своим звуком.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Скоростная доставка</h2>
+<p>Создай Express как подкласс Delivery. Переопредели cost так, чтобы к базовой стоимости добавлялось 30. Используй super().cost().</p>
+<pre>Express(5).cost() → 80
+Express(0).cost() → 30</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">class Delivery:
+    def __init__(self, km):
+        self.km = km
+    def cost(self):
+        return 10 * self.km
+
+class Express(Delivery):
+    pass</textarea>
+<template>[[&quot;&quot;,&quot;Express(5).cost()&quot;,&quot;80&quot;],[&quot;&quot;,&quot;Express(0).cost()&quot;,&quot;30&quot;],[&quot;&quot;,&quot;(issubclass(Express, Delivery), Delivery(3).cost())&quot;,&quot;(True,30)&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="polymorphism.html">Следующий урок: Полиморфизм и утиная типизация</a>
+</div>
+</main>
+</body>
+</html>

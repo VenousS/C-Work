@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="lesson-order" content="2" />
     <meta name="description" content="Четыре способа сортировки: пузырьком, выбором, вставками и быстрая. Разбираем, играем и пишем код." />
@@ -11,12 +11,15 @@
     <link rel="stylesheet" href="../assets/css/platform.css" />
     <script defer src="../assets/js/lessons.js"></script>
     <script defer src="../assets/js/tasks.js"></script>
+    <link rel="stylesheet" href="../assets/css/editor.css" />
+    <script defer src="../assets/js/interpreter.js"></script>
+    <script defer src="../assets/js/code-editor.js"></script>
+    <script defer src="../assets/js/python.js"></script>
+    <script defer src="../assets/js/practice.js"></script>
     <script defer src="../assets/js/platform.js"></script>
     <link rel="stylesheet" href="../assets/css/base.css" />
     <link rel="stylesheet" href="sorting.css" />
     <script defer src="../assets/js/utils.js"></script>
-    <script defer src="interpreter.js"></script>
-    <script defer src="code-editor.js"></script>
     <script defer src="sorting.js"></script>
   </head>
   <body>

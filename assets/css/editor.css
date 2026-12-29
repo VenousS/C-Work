@@ -1,0 +1,197 @@
+dialog:has(.workspace) {
+  width: min(95vw, 1100px);
+  padding: 0;
+  max-height: 92dvh;
+}
+dialog .close {
+  z-index: 1;
+  right: 9px;
+  top: 8px;
+}
+.workspace {
+  font:
+    15px/1.6 'Segoe UI',
+    sans-serif;
+  min-width: 0;
+}
+dialog .workspace {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+}
+.workspace section {
+  min-width: 0;
+}
+dialog .workspace section {
+  padding: 36px 30px;
+}
+dialog .workspace .solution {
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  padding-top: 54px;
+}
+.workspace .problem h2 {
+  margin: 18px 0;
+  font:
+    600 26px/1.2 'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.6px;
+}
+.workspace .problem h3 {
+  margin: 22px 0 8px;
+  font:
+    600 15px 'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+}
+.workspace a {
+  color: var(--accent);
+}
+.workspace .examples,
+.workspace .verdict {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 14px/1.65 var(--mono);
+  padding: 14px 16px;
+  margin: 10px 0;
+  border-radius: 7px;
+  background: #141518;
+  border: 1px solid var(--line);
+}
+.workspace .limits,
+.workspace .instructions,
+.workspace .support {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 14px 0;
+}
+.workspace .support {
+  border: 0;
+  margin-bottom: 0;
+  padding: 0;
+}
+.toolbar,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.workspace button,
+.workspace select {
+  font:
+    600 14px 'Segoe UI',
+    sans-serif;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 15px;
+  margin: 0;
+  color: var(--ink);
+  background: var(--panel);
+}
+.workspace .reset {
+  border: none;
+  background: none;
+  color: var(--muted);
+  padding-inline: 0;
+  font-weight: 400;
+}
+.workspace button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: transparent;
+}
+.workspace .primary {
+  color: var(--on);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.workspace button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.source {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  background: #101114;
+  border: 1px solid #393b42;
+  border-radius: 8px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+.source:focus-within {
+  border-color: var(--accent);
+}
+.source textarea,
+.source .gutter {
+  font: 15px/24px var(--mono);
+  padding: 16px 12px;
+  tab-size: 4;
+  white-space: pre;
+  background: none;
+  border: 0;
+  height: clamp(240px, 34vh, 410px);
+  margin: 0;
+  outline: none;
+  border-radius: 0;
+}
+.source .gutter {
+  text-align: right;
+  color: #888c96;
+  overflow: hidden;
+  user-select: none;
+  min-width: 42px;
+  border-right: 1px solid #25262b;
+}
+.source textarea {
+  width: 100%;
+  resize: none;
+  color: #f1e7d8;
+  caret-color: var(--accent);
+  overflow: auto;
+}
+.workspace .verdict {
+  margin-top: 16px;
+  max-height: 220px;
+  overflow: auto;
+}
+.workspace .verdict:empty {
+  display: none;
+}
+.workspace .verdict.l0 {
+  border-left: 3px solid var(--good);
+}
+.workspace .verdict.l2 {
+  border-left: 3px solid var(--bad);
+}
+.practice .solution {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 850px) {
+  dialog .workspace {
+    display: block;
+  }
+  dialog .workspace section {
+    padding: 26px 20px;
+  }
+  dialog .workspace .solution {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .workspace .actions button {
+    flex: auto;
+    font-size: 13px;
+    padding: 10px;
+  }
+  .source textarea,
+  .source .gutter {
+    font-size: 16px;
+    padding: 12px 8px;
+  }
+  .source .gutter {
+    min-width: 30px;
+  }
+}

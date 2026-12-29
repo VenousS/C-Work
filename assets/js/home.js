@@ -15,7 +15,7 @@ function renderList() {
       continue;
     const button = document.createElement('button');
     button.className = 'row';
-    const done = solved.has(task.title);
+    const done = solved.has(task.id);
     button.innerHTML = `<span class="status ${done ? 'done' : ''}" aria-label="${done ? 'Решено' : 'Не решено'}">${done ? '✓' : ''}</span><small>${number(task.index + 1)}</small><strong>${task.title}</strong><span class="lang">${task.lesson.language}</span><span class="level l${task.level}">${levels[task.level]}</span><span class="arrow">›</span>`;
     button.onclick = () => showTask(task);
     items.append(button);
@@ -26,6 +26,7 @@ function renderList() {
 function showTask(task) {
   renderTask(byId('popup'), task, renderList);
   dialog.showModal();
+  dialog.scrollTop=0;
 }
 document.querySelectorAll('[data-lang]').forEach(
   (button) =>

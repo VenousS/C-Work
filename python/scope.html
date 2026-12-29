@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="17" />
+<meta name="lesson-block" content="Функции" />
+<meta name="description" content="Область видимости — часть программы, в которой доступно имя." />
+<title>Области видимости · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Области видимости</h1>
+<section class="theory">
+<h2>Где Python ищет имя</h2>
+<p>Область видимости — часть программы, в которой доступно имя. Представь личный блокнот функции и общую доску модуля. Локальная запись с тем же именем перекрывает запись на доске. Вызов функции создаёт новую локальную область.</p>
+<p>При чтении Python проверяет локальную область, затем окружающие функции, модуль и встроенные имена. Если в функции есть присваивание имени, обычно это имя локальное во всём теле. Попытка прочитать его до присваивания может дать UnboundLocalError.</p>
+<h2>Кто отвечает за изменения</h2>
+<p>global разрешает перепривязать имя модуля из функции. Тогда результат может зависеть от того, какие функции запускали раньше. Проще передавать исходное значение и возвращать новое. Параметр-список связан с тем же объектом, что и у вызывающего кода: append изменяет его, а присваивание параметру нового списка лишь меняет локальную связь.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">score = 10
+def record(history):
+    score = 99
+    history.append(score)
+    history = []
+    return score
+
+log = []
+print(record(log))
+print(score, log)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Внешнее score осталось 10. Число 99 добавлено в исходный список до локального присваивания history = []. Переставь эти строки и выясни, куда теперь попало 99.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Чистый бонус</h2>
+<p>Напиши bonus(scores, delta). Верни новый список, в котором каждый балл увеличен на delta. Не меняй входной список.</p>
+<pre>a=[2,4] → (bonus(a,3),a) → ([5,7],[2,4])
+bonus([],2) → []</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">def bonus(scores, delta):
+    pass</textarea>
+<template>[[&quot;a=[2,4]&quot;,&quot;(bonus(a,3),a)&quot;,&quot;([5,7],[2,4])&quot;],[&quot;&quot;,&quot;bonus([],2)&quot;,&quot;[]&quot;],[&quot;&quot;,&quot;bonus([0,5],-1)&quot;,&quot;[-1,4]&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="recursion.html">Следующий урок: Рекурсия</a>
+</div>
+</main>
+</body>
+</html>

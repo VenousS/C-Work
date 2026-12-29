@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="4" />
+<meta name="lesson-block" content="Старт и базовый синтаксис" />
+<meta name="description" content="Ветвление выбирает действия по значению условия." />
+<title>Условия · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Условия</h1>
+<section class="theory">
+<h2>Развилка на маршруте</h2>
+<p>Ветвление выбирает действия по значению условия. if открывает первую проверку, elif проверяет следующую возможность, если предыдущие не подошли, else обрабатывает всё остальное. Выполняется только одна ветвь цепочки. Два самостоятельных if могут сработать оба.</p>
+<p>Для проверки чётности сравни n % 2 с нулём. Если решение зависит ещё и от знака, помести второй if внутрь первого. Вложенное условие похоже на вторую дверь, до которой можно дойти только через первую. Для короткого выбора значения подойдёт выражение &quot;чётное&quot; if n % 2 == 0 else &quot;нечётное&quot;.</p>
+<h2>Калькулятор с защитой</h2>
+<p>В Python 3.10 появился match. Он сопоставляет значение с образцами case по порядку. Образец _ подходит ко всему оставшемуся. Для диапазонов обычно проще if, для фиксированного набора знаков удобно сопоставление.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">a, b, op = 12, 3, &quot;/&quot;
+match op:
+    case &quot;+&quot;:
+        print(a + b)
+    case &quot;-&quot;:
+        print(a - b)
+    case &quot;*&quot;:
+        print(a * b)
+    case &quot;/&quot;:
+        if b == 0:
+            print(&quot;На ноль делить нельзя&quot;)
+        else:
+            print(a / b)
+    case _:
+        print(&quot;Неизвестный знак&quot;)
+print(&quot;чётное&quot; if a % 2 == 0 else &quot;нечётное&quot;)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Проверь деление при b = 0, затем подставь знак % и добавь для него case с проверкой делителя. Измени a на 13. Обрати внимание, что вывод чётности происходит при любом знаке операции.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Високосный год</h2>
+<p>Запиши в leap логическое значение. Год високосный, если делится на 4, кроме кратных 100. Но кратные 400 всё же високосные. Проверь разницу между 1900 и 2000.</p>
+<pre>year=2000 → leap → True
+year=1900 → leap → False</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">leap = False</textarea>
+<template>[[&quot;year=2000&quot;,&quot;leap&quot;,&quot;True&quot;],[&quot;year=1900&quot;,&quot;leap&quot;,&quot;False&quot;],[&quot;year=2024&quot;,&quot;leap&quot;,&quot;True&quot;],[&quot;year=2025&quot;,&quot;leap&quot;,&quot;False&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="while.html">Следующий урок: Цикл while</a>
+</div>
+</main>
+</body>
+</html>

@@ -1,30 +1,60 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'none'; base-uri 'none'; form-action 'none'" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="lesson-order" content="1" />
-    <meta name="description" content="Как заставить программу повторять действия. Лягушка, копилка и сборка программы из строк." />
-    <meta name="keywords" content="for, range, while, отступы" />
-    <title>Циклы: for и while</title>
-    <link rel="stylesheet" href="../assets/css/platform.css" />
-    <script defer src="../assets/js/lessons.js"></script>
-    <script defer src="../assets/js/tasks.js"></script>
-    <script defer src="../assets/js/platform.js"></script>
-    <link rel="stylesheet" href="../assets/css/base.css" />
-    <script defer src="../assets/js/utils.js"></script>
-    <script defer src="line-puzzle.js"></script>
-    <script defer src="loops.js"></script>
-  </head>
-  <body>
-    <main class="reader">
-      <h1>Циклы: for и while</h1>
-      <p class="mut">
-        Цикл повторяет кусок кода столько раз, сколько нужно. Не надо писать одно и то же вручную.
-      </p>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="6" />
+<meta name="lesson-block" content="Старт и базовый синтаксис" />
+<meta name="description" content="Итерация — один шаг перебора." />
+<title>Цикл for и range · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
 
-      <div class="card">
+<script defer src="line-puzzle.js"></script><script defer src="loops.js"></script>
+</head>
+<body>
+<main class="reader">
+<h1>Цикл for и range</h1>
+<section class="theory">
+<h2>Маршрут по значениям</h2>
+<p>Итерация — один шаг перебора. Цикл for получает по очереди элементы итерируемого объекта. Представь конвейер: на каждом шаге у тебя в руках следующий предмет. Тебе не обязательно знать номер текущей позиции.</p>
+<p>В классическом for языка C++ программист задаёт начальное значение счётчика, условие и обновление. В Python for letter in &quot;кот&quot; сразу выдаёт символы к, о, т. В C++ есть и похожий цикл по диапазону. Когда нужны именно числа, источником значений служит range.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">for letter in &quot;кот&quot;:
+    print(letter)
+for floor in range(8, 1, -2):
+    print(&quot;Этаж&quot;, floor)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Начинаем с 8 и каждый раз вычитаем 2. После 2 получилось бы 0, но оно уже за границей 1. Попробуй положительный шаг при тех же границах. Если диапазон пуст, тело ни разу не запускается. Нулевой шаг вызовет ValueError.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Турникеты</h2>
+<p>На станции пронумерованы турникеты от 1 до n включительно. Работает каждый третий, начиная с 1. Запиши в total сумму номеров работающих турникетов.</p>
+<pre>n=7 → total → 12
+n=3 → total → 1</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">total = 0
+# Используй range</textarea>
+<template>[[&quot;n=7&quot;,&quot;total&quot;,&quot;12&quot;],[&quot;n=3&quot;,&quot;total&quot;,&quot;1&quot;],[&quot;n=10&quot;,&quot;total&quot;,&quot;22&quot;],[&quot;n=0&quot;,&quot;total&quot;,&quot;0&quot;]]</template>
+</section>
+<details class="additional"><summary>Дополнительные игры и разборы</summary><div class="card">
         <h2>Зачем нужен цикл</h2>
         <p>
           Допустим, надо пять раз вывести слово «привет». Можно написать print пять раз подряд. А если сто
@@ -140,13 +170,11 @@ for i in range(5):
         </ul>
       </div>
 
-      <div class="card">
-        <h2>Урок пройден</h2>
-        <p class="mut">Выбери, что делать дальше.</p>
-        <a class="nav-link" href="index.html">К урокам Python</a>
-        <a class="nav-link" href="lists.html">Следующий урок: Списки</a>
-        <a class="nav-link sec" href="../index.html">На главную</a>
-      </div>
-    </main>
-  </body>
+      </details>
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="nested.html">Следующий урок: Вложенные циклы и базовые алгоритмы</a>
+</div>
+</main>
+</body>
 </html>

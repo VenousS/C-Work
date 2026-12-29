@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="2" />
+<meta name="lesson-block" content="Старт и базовый синтаксис" />
+<meta name="description" content="Переменная — имя, связанное с объектом." />
+<title>Переменные и типы данных · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Переменные и типы данных</h1>
+<section class="theory">
+<h2>Имя, значение и тип</h2>
+<p>Переменная — имя, связанное с объектом. Представь бирку «высота»: сегодня она прикреплена к числу 15, завтра к числу 17. Выражение height = height + 2 сначала читает прежнее значение справа, вычисляет 17 и только потом меняет связь слева.</p>
+<p>При динамической типизации тип принадлежит объекту. Одно имя можно связать сначала с 5, потом с &quot;5&quot;. Для человека они похожи, для Python результат 5 + 5 равен 10, а &quot;5&quot; + &quot;5&quot; даёт &quot;55&quot;. Проверить тип помогает type().</p>
+<h2>Четыре типа на приборной панели</h2>
+<p>int хранит целые числа, float — числа с плавающей точкой, str — текст, bool — True или False. int(&quot;12&quot;) читает целое, float(&quot;3.5&quot;) читает дробное с точкой, str(12) создаёт текст. bool(&quot;&quot;) даёт False, но непустая строка &quot;False&quot; даёт True.</p>
+<p>input() возвращает строку даже при вводе цифр. Преобразуй её до вычислений. Для вывода удобно поставить f перед кавычками и записать выражения в фигурных скобках. По соглашению PEP 8 имена переменных пишут строчными буквами через подчёркивание: ticket_price. Имя не начинается с цифры, не содержит пробелов и не совпадает с ключевым словом.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">raw = input()
+tickets = int(raw)
+ticket_price = 12.5
+paid = tickets &gt; 0
+print(type(raw), type(tickets))
+print(f&quot;К оплате {tickets * ticket_price}, заказ есть: {paid}&quot;)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="3" /></label>
+<p>Для ввода 3 строка превращается в целое, а произведение с 12.5 даёт 37.5. Введи 0, затем слово «три». ValueError показывает, что текст не удалось разобрать как число. Почему int(&quot;3.5&quot;) тоже не работает?</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Касса</h2>
+<p>В переменной count лежит количество билетов в виде текста. Билет стоит 80 монет. Запиши в answer строку вида «Итого 240» для трёх билетов.</p>
+<pre>count=&quot;3&quot; → answer → &quot;Итого 240&quot;
+count=&quot;0&quot; → answer → &quot;Итого 0&quot;</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">tickets = int(count)
+answer = &quot;&quot;</textarea>
+<template>[[&quot;count=\&quot;3\&quot;&quot;,&quot;answer&quot;,&quot;\&quot;Итого 240\&quot;&quot;],[&quot;count=\&quot;0\&quot;&quot;,&quot;answer&quot;,&quot;\&quot;Итого 0\&quot;&quot;],[&quot;count=\&quot;12\&quot;&quot;,&quot;answer&quot;,&quot;\&quot;Итого 960\&quot;&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="operators.html">Следующий урок: Операторы и выражения</a>
+</div>
+</main>
+</body>
+</html>

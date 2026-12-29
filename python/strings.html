@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="8" />
+<meta name="lesson-block" content="Структуры данных" />
+<meta name="description" content="Строка str — упорядоченная неизменяемая последовательность символов Unicode." />
+<title>Строки · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Строки</h1>
+<section class="theory">
+<h2>Адрес каждого символа</h2>
+<p>Строка str — упорядоченная неизменяемая последовательность символов Unicode. Вообрази надпись на табло. Можно прочитать отдельную букву или скопировать часть сообщения, но операция text[0] = &quot;А&quot; недопустима. Чтобы изменить надпись, создай новое значение и свяжи его с именем text.</p>
+<p>Первый индекс равен 0, последний — -1. Срез text[1:4] берёт позиции 1, 2 и 3. Правая граница исключается, как у range. Если пропустить левую границу, начнёшь с начала, если правую — дойдёшь до конца. Шаг -1 в text[::-1] читает строку в обратном порядке.</p>
+<h2>Чистим радиосообщение</h2>
+<p>strip() убирает пробелы по краям, upper() переводит буквы в верхний регистр, replace() заменяет фрагменты. split() делит текст по пробельным символам, а разделитель.join(части) собирает новую строку. find() возвращает индекс первого совпадения или -1, если его нет.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">raw = &quot;  база   север  &quot;
+text = raw.strip().upper().replace(&quot;БАЗА&quot;, &quot;ПОСТ&quot;)
+parts = text.split()
+tag = &quot;-&quot;.join(parts)
+print(tag, tag[:4], tag[-1])
+print(tag.find(&quot;СЕВЕР&quot;))
+for char in tag[:4]:
+    print(char)
+print(raw)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>У слова СЕВЕР первая буква стоит на позиции 5, сразу после дефиса. Замени искомое слово на ЮГ. Не используй результат -1 как индекс без проверки: так случайно прочитаешь последний символ.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Позывной</h2>
+<p>В raw лежат слова с лишними пробелами. Собери в tag позывной в верхнем регистре с одним дефисом между словами. Исходная строка должна сохраниться.</p>
+<pre>raw=&quot;  юг  два &quot; → tag → &quot;ЮГ-ДВА&quot;
+raw=&quot;Марс&quot; → tag → &quot;МАРС&quot;</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">tag = raw</textarea>
+<template>[[&quot;raw=\&quot;  юг  два \&quot;&quot;,&quot;tag&quot;,&quot;\&quot;ЮГ-ДВА\&quot;&quot;],[&quot;raw=\&quot;Марс\&quot;&quot;,&quot;tag&quot;,&quot;\&quot;МАРС\&quot;&quot;],[&quot;raw=\&quot; a b   c \&quot;&quot;,&quot;tag&quot;,&quot;\&quot;A-B-C\&quot;&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="lists.html">Следующий урок: Списки</a>
+</div>
+</main>
+</body>
+</html>

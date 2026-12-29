@@ -1,0 +1,157 @@
+<div class="card">
+        <h2>Что такое функция</h2>
+        <p>
+          Представь блендер. Кладёшь банан, нажимаешь кнопку — получаешь смузи. Кладёшь яблоко — получаешь
+          яблочный сок. Блендеру всё равно, что внутрь положили: он знает свою работу и отдаёт результат.
+        </p>
+        <p>
+          Функция в Python — такой же «блендер» внутри программы. Ты даёшь ей данные, она что-то делает и
+          возвращает результат. А главное — один раз написал, сколько угодно раз вызвал. Код не нужно
+          переписывать.
+        </p>
+        <pre>
+def make_juice(fruit, count):      # def = «создать функцию»
+    print(f"Выжимаю {fruit}...")   # тело функции — всё с отступом
+    return count                   # return отдаёт результат наружу
+
+cups = make_juice("яблоко", 3)     # вызов: вместо параметров встали значения
+print(f"Получилось {cups} стакана сока!")</pre>
+        <ul>
+          <li><b>def</b> — слово, которое говорит Пайтону: «сейчас будет функция».</li>
+          <li><b>make_juice</b> — имя. По нему функцию вызывают: <code>make_juice(...)</code>.</li>
+          <li><b>fruit, count</b> — параметры. Пустые места, куда при вызове встанут значения.</li>
+          <li><b>return</b> — отдаёт результат тому, кто вызвал функцию.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Интерактив: соковыжималка</h2>
+        <p>
+          Выбери фрукт и количество, нажми «Выжать». Код обновляется вживую — это тот самый код, который
+          «работает».
+        </p>
+        <div class="row" id="fFruits"></div>
+        <div class="ctl">
+          <label>Сколько стаканов: <b id="fcV">3</b></label
+          ><input type="range" id="fc" min="1" max="6" value="3" />
+        </div>
+        <button id="fRun">Выжать сок</button>
+        <pre id="fCode"></pre>
+        <div class="bag" id="fCups"></div>
+        <pre id="fLog" class="output"></pre>
+      </div>
+
+      <div class="card">
+        <h2>print и return — не одно и то же</h2>
+        <p>
+          Самая частая путаница новичка. <b>print</b> просто показывает текст на экране. <b>return</b> отдаёт
+          значение обратно в программу — его можно сохранить в переменную и использовать дальше.
+        </p>
+        <p>
+          Кассир может сказать вслух «спасибо за покупку» — это <code>print</code>. А реально протянуть тебе
+          чек — это <code>return</code>.
+        </p>
+        <pre>
+def say_hi():
+    print("привет")     # просто крикнули на весь экран
+
+def give_hi():
+    return "привет"     # реально протянули значение
+
+x = say_hi()    # на экране «привет», но внутри x — None
+y = give_hi()   # на экране ничего, зато внутри y — «привет»</pre>
+        <div class="row">
+          <button id="fDemoSay">x = say_hi()</button>
+          <button id="fDemoGive">y = give_hi()</button>
+        </div>
+        <pre id="fDemoLog" class="output"></pre>
+        <p class="mut">
+          Если у функции вообще нет <code>return</code>, она молча возвращает <code>None</code> — пустоту.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Игра: что вернёт функция?</h2>
+        <p>
+          Посмотри на код и выбери, что напечатается. Осторожно: некоторые функции ничего не возвращают, а
+          некоторые строки вообще не выполняются!
+        </p>
+        <pre id="fQCode"></pre>
+        <div id="fQOpts"></div>
+        <div class="res" id="fQMsg"></div>
+        <div class="row"><button id="fQNext">Другой пример</button></div>
+        <div class="mut" id="fQScore">Верных ответов подряд: 0</div>
+      </div>
+
+      <div class="card">
+        <h2>Область видимости</h2>
+        <p>
+          Переменные, которые родились внутри функции, живут только внутри неё. Как вещи в рюкзаке: снаружи их
+          не видно, пока не достанешь (через <code>return</code>).
+        </p>
+        <p>Две функции могут завести себе по переменной <code>x</code>, и они не подерутся:</p>
+        <pre>
+def apple():
+    x = 5        # это «яблочный» x
+    return x
+
+def banana():
+    x = 100      # а это «банановый» x — совсем другой
+    return x
+
+print(apple() + banana())   # 105</pre>
+      </div>
+
+      <div class="card">
+        <h2>Игра: чёрный ящик</h2>
+        <p>
+          В коробке спрятана секретная функция. Отправляй ей числа и смотри, что она возвращает. Проведи
+          эксперименты и угадай правило!
+        </p>
+        <div class="ctl">
+          <input type="number" id="fBoxIn" placeholder="число" value="0" />
+          <button id="fBoxSend">Отправить</button>
+          <button class="sec" id="fBoxNext">Новая коробка</button>
+        </div>
+        <p class="mut">Подсказка: попробуй 0, 1, 10 и число побольше — так правило видно быстрее.</p>
+        <pre id="fBoxLog"></pre>
+        <p><b>Какое правило внутри?</b></p>
+        <div id="fBoxOpts"></div>
+        <div class="res" id="fBoxMsg"></div>
+        <pre id="fBoxCode"></pre>
+        <div class="mut" id="fBoxScore">Разгадано: 0</div>
+      </div>
+
+      <div class="card">
+        <h2>Игра: собери функцию</h2>
+        <p>
+          Строки перемешаны. Нажимай на строки внизу, чтобы поставить их в программу по порядку. Нажми на
+          строку в программе, чтобы убрать обратно. Следи за отступами — они часть кода!
+        </p>
+        <div class="mut">Программа:</div>
+        <div class="pzbox" id="fPzAns"></div>
+        <div class="mut">Строки:</div>
+        <div class="pzbox" id="fPzPool"></div>
+        <button id="fPzChk">Проверить</button><button class="sec" id="fPzNext">Другая задача</button>
+        <div class="res" id="fPzMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Частые ошибки</h2>
+        <ul>
+          <li>Забыл двоеточие после <code>def имя(...)</code>.</li>
+          <li>Тело функции без отступа — будет ошибка <code>IndentationError</code>.</li>
+          <li>
+            Спутал <code>print</code> и <code>return</code>: функция показала ответ на экране, но вернула
+            <code>None</code>.
+          </li>
+          <li>
+            Написал имя функции без скобок: <code>make_juice</code> вместо <code>make_juice()</code>. Без
+            скобок вызова не будет.
+          </li>
+          <li>Код после <code>return</code> не выполняется — функция уже закончилась.</li>
+          <li>Попытался достать локальную переменную снаружи функции — будет <code>NameError</code>.</li>
+        </ul>
+      </div>
+
+      

@@ -1,5 +1,5 @@
 // Only this fixed function is serialized into the worker. Source text arrives via postMessage.
-function cppWorker() {
+function solutionWorker() {
   const precedence = new Map(
     [
       ['= += -= *= /= %=', 1],
@@ -21,13 +21,116 @@ function cppWorker() {
     ),
   );
 
+  const sourceLines = [];
+  let currentLine;
+  function describeError(error) {
+    return currentLine ? 'Строка ' + currentLine + '. ' + error.message : error.message;
+  }
+  function tokenizePython(source) {
+    const tokens = [];
+    const indents = [0];
+    for (const [index, raw] of source.split('\n').entries()) {
+      const line = raw.split('#')[0].replaceAll('\t', '    ').trimEnd();
+      if (!line) continue;
+      const indent = line.length - line.trimStart().length;
+      if (indent > indents.at(-1)) {
+        indents.push(indent);
+        tokens.push('INDENT');
+      }
+      while (indent < indents.at(-1)) {
+        tokens.push('DEDENT');
+        indents.pop();
+      }
+      if (indent !== indents.at(-1)) throw new Error('Проверь отступ в строке ' + (index + 1));
+      tokens.push(...line.match(/[a-zA-Z_]\w*|\d+|\/\/=|\/\/|\*\*|<<|>>|[=!<>+*/%-]=|\S/g), 'NEWLINE');
+      while (sourceLines.length < tokens.length) sourceLines.push(index + 1);
+    }
+    return tokens.concat(indents.slice(1).map(() => 'DEDENT'));
+  }
+  function parsePython({ line, peek, take, expect, identifier, expression }, functionName) {
+    expect('def');
+    expect(functionName);
+    expect('(');
+    const parameters = [];
+    if (peek() !== ')')
+      do {
+        parameters.push(identifier());
+      } while (take(','));
+    expect(')');
+
+    function suite() {
+      expect(':');
+      if (!take('NEWLINE')) return { line: line(), ...simple() };
+      if (!take('INDENT')) throw new Error('Нужен отступ перед телом блока.');
+      const statements = [];
+      while (!take('DEDENT')) statements.push({ line: line(), ...statement() });
+      return { kind: 'block', statements };
+    }
+    function conditional() {
+      const condition = expression();
+      const yes = suite();
+      const no = take('elif') ? conditional() : take('else') ? suite() : null;
+      return { kind: 'if', condition, yes, no };
+    }
+    function statement() {
+      if (take('if')) return conditional();
+      if (take('while')) return { kind: 'loop', condition: expression(), body: suite() };
+      if (take('for')) {
+        const name = identifier();
+        expect('in');
+        const args = [];
+        let list;
+        if (take('range')) {
+          expect('(');
+          do {
+            args.push(expression());
+          } while (take(','));
+          expect(')');
+          if (args.length > 3) throw new Error('У range не больше трёх аргументов.');
+        } else list = identifier();
+        return { kind: 'for', name, args, list, body: suite() };
+      }
+      return simple();
+    }
+    function simple() {
+      let node;
+      if (take('return')) node = { kind: 'return', value: peek() === 'NEWLINE' ? null : expression() };
+      else if (take('pass')) node = { kind: 'empty' };
+      else if (take('break')) node = { kind: 'break' };
+      else if (take('continue')) node = { kind: 'continue' };
+      else {
+        const left = expression();
+        if (take(',')) {
+          const second = expression();
+          expect('=');
+          const firstValue = expression();
+          expect(',');
+          node = { kind: 'pair', left, second, firstValue, secondValue: expression() };
+        } else if (['=', '+=', '-=', '*=', '//=', '/=', '%='].includes(peek())) {
+          const operator = peek();
+          take(operator);
+          node = { kind: 'expression', value: { kind: 'binary', left, operator, right: expression() } };
+        } else node = { kind: 'expression', value: left };
+      }
+      expect('NEWLINE');
+      return node;
+    }
+    const body = suite();
+    if (peek() !== undefined) throw new Error('Оставь только одну функцию solve.');
+    return { parameters, body };
+  }
+
+  let python = false;
   function parse(source, functionName) {
-    const tokens =
-      source.match(
-        /\/\/[^\n]*|\/\*[\s\S]*?\*\/|[a-zA-Z_]\w*|\d+|::|\+\+|--|&&|\|\||<<|>>|[=!<>+*/%-]=|\S/g,
-      ) ?? [];
+    const tokens = python
+      ? tokenizePython(source)
+      : (source.match(
+          /\/\/[^\n]*|\/\*[\s\S]*?\*\/|[a-zA-Z_]\w*|\d+|::|\+\+|--|&&|\|\||<<|>>|[=!<>+*/%-]=|\S/g,
+        ) ?? []);
     if (tokens.length > 4096) throw new Error('В программе слишком много команд.');
-    const input = tokens.filter((token) => !token.startsWith('//') && !token.startsWith('/*'));
+    const input = python
+      ? tokens
+      : tokens.filter((token) => !token.startsWith('//') && !token.startsWith('/*'));
     let position = 0;
     const peek = () => input[position];
     function take(token) {
@@ -36,8 +139,10 @@ function cppWorker() {
       return true;
     }
     function expect(token) {
-      if (!take(token))
-        throw new Error('Ожидалось «' + token + '», получено «' + (peek() ?? 'конец программы') + '».');
+      if (take(token)) return;
+      if (python && token === 'NEWLINE') throw new Error('Лишний текст в конце строки. Проверь синтаксис.');
+      const actual = python && ['INDENT', 'DEDENT', 'NEWLINE'].includes(peek()) ? 'конец строки' : peek();
+      throw new Error('Ожидалось «' + token + '», получено «' + (actual ?? 'конец программы') + '».');
     }
     function identifier() {
       if (!/^[a-zA-Z_]\w*$/.test(peek() ?? '')) throw new Error('Ожидалось имя переменной или функции.');
@@ -59,25 +164,32 @@ function cppWorker() {
         expect(')');
         return value;
       }
+      if (python && take('not')) return { kind: 'prefix', operator: '!', operand: expression(4) };
+      if (python && token === '!') throw new Error('Используй not для отрицания.');
       if (['!', '-', '+', '++', '--', '~'].includes(token)) {
         position++;
         return { kind: 'prefix', operator: token, operand: atom() };
       }
-      if (/^\d+$/.test(token) || token === 'true' || token === 'false') {
+      if (/^\d+$/.test(token) || (python ? ['True', 'False'] : ['true', 'false']).includes(token)) {
         position++;
-        const value = token === 'true' ? 1 : token === 'false' ? 0 : Number(token);
+        const value = /^\d+$/.test(token) ? Number(token) : Number(token.toLowerCase() === 'true');
         if (!Number.isSafeInteger(value)) throw new Error('Слишком большое число.');
         return { kind: 'number', value };
       }
-      if (take('std')) expect('::');
+      if (!python && take('std')) expect('::');
       const name = identifier();
       if (take('(')) {
-        if (!['check', 'swap', 'min', 'max', 'abs'].includes(name))
+        if (python && ['len', 'sum', 'min', 'max'].includes(name) && input[position + 1] === ')') {
+          const list = identifier();
+          expect(')');
+          return { kind: 'aggregate', name, list };
+        }
+        if (!(python ? ['min', 'max', 'abs', 'int'] : ['check', 'swap', 'min', 'max', 'abs']).includes(name))
           throw new Error('Функция ' + name + ' не поддерживается.');
         const args = [expression()];
         while (take(',')) args.push(expression());
         expect(')');
-        if (args.length !== (['check', 'abs'].includes(name) ? 1 : 2))
+        if (args.length !== (['check', 'abs', 'int'].includes(name) ? 1 : 2))
           throw new Error('Проверь аргументы ' + name + '.');
         return { kind: 'call', name, args };
       }
@@ -89,13 +201,28 @@ function cppWorker() {
       if (take('++') || take('--')) return { kind: 'postfix', operator: input[position - 1], operand };
       return operand;
     }
-    function expression(minRank = 1) {
+    function expression(minRank = python ? 2 : 1) {
       let left = atom();
       while (precedence.get(peek()) >= minRank) {
         const operator = input[position++];
         const rank = precedence.get(operator);
-        const right = expression(rank === 1 ? rank : rank + 1);
+        if (python && rank === 4) {
+          const operands = [left, expression(5)],
+            operators = [operator];
+          while (precedence.get(peek()) === 4) {
+            operators.push(input[position++]);
+            operands.push(expression(5));
+          }
+          left = { kind: 'comparison', operands, operators };
+          continue;
+        }
+        const right = expression(rank === 1 || operator === '**' ? rank : rank + 1);
         left = { kind: 'binary', operator, left, right };
+      }
+      if (python && minRank === 2 && take('if')) {
+        const condition = expression(3);
+        expect('else');
+        return { kind: 'conditional', condition, yes: left, no: expression() };
       }
       if (minRank === 1 && take('?')) {
         const yes = expression();
@@ -149,6 +276,16 @@ function cppWorker() {
       expect(';');
       return { kind: 'expression', value };
     }
+
+    if (python) {
+      const line = () => sourceLines[position] ?? sourceLines.at(-1);
+      try {
+        return parsePython({ line, peek, take, expect, identifier, expression }, functionName);
+      } catch (error) {
+        currentLine = line();
+        throw error;
+      }
+    }
     if (!take('void') && !readType()) throw new Error('Укажи тип функции ' + functionName + '.');
     if (identifier() !== functionName)
       throw new Error('Не нашёл функцию ' + functionName + '. Проверь название.');
@@ -168,7 +305,8 @@ function cppWorker() {
   }
 
   function calculate(operator, left, right) {
-    if ((operator === '/' || operator === '%') && right === 0) throw new Error('Деление на ноль.');
+    if ((operator === '/' || operator === '%' || operator === '//') && right === 0)
+      throw new Error('Деление на ноль.');
     switch (operator) {
       case '+':
         return left + right;
@@ -177,9 +315,13 @@ function cppWorker() {
       case '*':
         return left * right;
       case '/':
-        return Math.trunc(left / right);
+        return python ? left / right : Math.trunc(left / right);
+      case '//':
+        return Math.floor(left / right);
+      case '**':
+        return left ** right;
       case '%':
-        return left % right;
+        return python ? left - Math.floor(left / right) * right : left % right;
       case '==':
         return Number(left === right);
       case '!=':
@@ -212,6 +354,16 @@ function cppWorker() {
     if (args.length !== program.parameters.length) throw new Error('Проверь количество параметров функции.');
     let remaining = target === undefined ? 200000 : 100000;
     const scopes = [new Map(program.parameters.map((name, index) => [name, { value: args[index] }]))];
+    function getList(name) {
+      const array = scopes[0].get(name)?.value;
+      if (!Array.isArray(array)) throw new Error('Ожидался список: ' + name);
+      return array;
+    }
+    function assign(node, value) {
+      if (python && node.kind === 'variable' && node.index === undefined) scopes[0].set(node.name, { value });
+      else reference(node).value = value;
+      return value;
+    }
     function reference(node) {
       if (node.kind !== 'variable') throw new Error('Ожидалась переменная.');
       const binding = scopes.findLast((scope) => scope.has(node.name))?.get(node.name);
@@ -221,7 +373,8 @@ function cppWorker() {
         return binding;
       }
       const array = binding.value;
-      const index = evaluate(node.index);
+      let index = evaluate(node.index);
+      if (python && index < 0 && Array.isArray(array)) index += array.length;
       if (!Array.isArray(array) || !Number.isInteger(index) || index < 0 || index >= array.length)
         throw new Error('Индекс за границами массива: ' + index);
       return {
@@ -235,6 +388,12 @@ function cppWorker() {
     }
     function evaluate(node) {
       switch (node.kind) {
+        case 'aggregate': {
+          const array = getList(node.list);
+          if (node.name === 'len') return array.length;
+          if (node.name === 'sum') return array.reduce((sum, value) => sum + value, 0);
+          return node.name === 'min' ? Math.min(...array) : Math.max(...array);
+        }
         case 'number':
           return node.value;
         case 'variable':
@@ -252,14 +411,26 @@ function cppWorker() {
           variable.value += node.operator === '++' ? 1 : -1;
           return node.kind === 'prefix' ? variable.value : old;
         }
+        case 'comparison': {
+          let previous = evaluate(node.operands[0]);
+          for (const [index, operator] of node.operators.entries()) {
+            const next = evaluate(node.operands[index + 1]);
+            if (!calculate(operator, previous, next)) return 0;
+            previous = next;
+          }
+          return 1;
+        }
         case 'binary': {
           const { operator, left, right } = node;
+          if (operator === '=') return assign(left, evaluate(right));
           if (precedence.get(operator) === 1) {
             const destination = reference(left);
             const value = evaluate(right);
-            destination.value = operator === '=' ? value : calculate(operator[0], destination.value, value);
+            destination.value = calculate(operator.slice(0, -1), destination.value, value);
             return destination.value;
           }
+          if (operator === 'and') return evaluate(left) && evaluate(right);
+          if (operator === 'or') return evaluate(left) || evaluate(right);
           if (operator === '&&') return Number(Boolean(evaluate(left) && evaluate(right)));
           if (operator === '||') return Number(Boolean(evaluate(left) || evaluate(right)));
           return calculate(operator, evaluate(left), evaluate(right));
@@ -273,6 +444,7 @@ function cppWorker() {
             return 0;
           }
           const value = evaluate(first);
+          if (node.name === 'int') return Math.trunc(value);
           if (node.name === 'abs') return Math.abs(value);
           if (node.name === 'min') return Math.min(value, evaluate(second));
           if (node.name === 'max') return Math.max(value, evaluate(second));
@@ -286,7 +458,32 @@ function cppWorker() {
     }
     function run(node) {
       if (!node) return;
+      if (node.line) currentLine = node.line;
       switch (node.kind) {
+        case 'pair': {
+          const first = evaluate(node.firstValue),
+            second = evaluate(node.secondValue);
+          assign(node.left, first);
+          assign(node.second, second);
+          break;
+        }
+        case 'for': {
+          const list = node.list ? getList(node.list) : null;
+          const args = node.args.map(evaluate);
+          const start = args.length > 1 ? args[0] : 0;
+          const stop = list ? list.length : args.length > 1 ? args[1] : args[0];
+          const step = args[2] ?? 1;
+          if (!step || !args.every(Number.isSafeInteger))
+            throw new Error('Для range нужны целые числа и ненулевой шаг.');
+          for (let i = start; step > 0 ? i < stop : i > stop; i += step) {
+            if (--remaining < 0) throw new Error('Превышен лимит итераций.');
+            scopes[0].set(node.name, { value: list ? list[i] : i });
+            const signal = run(node.body);
+            if (signal?.kind === 'return') return signal;
+            if (signal?.kind === 'break') break;
+          }
+          break;
+        }
         case 'block': {
           scopes.push(new Map());
           let signal;
@@ -333,22 +530,40 @@ function cppWorker() {
   }
   self.onmessage = ({ data }) => {
     try {
+      python = data.language === 'Python';
+      if (python) {
+        precedence.delete('&&');
+        precedence.delete('||');
+        for (const [op, rank] of [
+          ['or', 2],
+          ...['==', '!=', '<', '>', '<=', '>='].map((op) => [op, 4]),
+          ['|', 5],
+          ['^', 6],
+          ['&', 7],
+          ['and', 3],
+          ['//', 11],
+          ['//=', 1],
+          ['**', 12],
+        ])
+          precedence.set(op, rank);
+      }
       const program = parse(data.source, data.functionName);
       const results = [];
       for (const test of data.tests) {
+        currentLine = undefined;
         const trace = { steps: 0, log: [] };
         try {
           const result = execute(program, test, trace);
           results.push({ result, args: test.args, trace });
           if (test.target !== undefined && result !== test.target) break;
         } catch (error) {
-          results.push({ error: error.message, trace });
+          results.push({ error: describeError(error), trace });
           break;
         }
       }
       self.postMessage({ results });
     } catch (error) {
-      self.postMessage({ error: error.message });
+      self.postMessage({ error: describeError(error) });
     }
   };
 }

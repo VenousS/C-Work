@@ -25,6 +25,7 @@ function generate() {
         const meta = (key) => html.match(new RegExp('<meta name="' + key + '" content="([^"]*)"'))?.[1];
         return {
           file,
+          block:meta('lesson-block')||'Алгоритмы',
           title: meta('lesson-title') || title,
           description: meta('description') || '',
           tags: meta('keywords') || '',
@@ -33,9 +34,9 @@ function generate() {
       })
       .sort((a, b) => a.order - b.order || a.file.localeCompare(b.file));
     const cards = pages
-      .map(({ file, title, description, tags }, i) => {
+      .map(({ file, title, description, tags,block }, i) => {
         const url = folder + '/' + file;
-        lessons.push({ language, title, url: folder + '/' + encodeURIComponent(file) });
+        lessons.push({ language, title,block, number:i+1, url: folder + '/' + encodeURIComponent(file) });
         const next = pages[i + 1];
         write(
           url,

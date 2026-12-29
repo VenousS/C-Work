@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="29" />
+<meta name="lesson-block" content="Объектно-ориентированное программирование" />
+<meta name="description" content="Архитектура описывает части программы, их обязанности и связи." />
+<title>Архитектура проекта на классах · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Архитектура проекта на классах</h1>
+<section class="theory">
+<h2>Разделяем причины изменений</h2>
+<p>Архитектура описывает части программы, их обязанности и связи. Представь склад: карточка товара хранит остаток, сотрудник выдачи применяет правила, кассир сообщает результат. Изменение формата сообщения не должно менять расчёт остатка.</p>
+<p>Для небольшого приложения можно вынести Item в models.py, логику выдачи в stock.py, а запуск и печать в main.py. В stock.py класс подключают строкой from models import Item. Пусть main знает про склад, а склад ничего не знает о кнопках интерфейса. В тренажёре все части находятся в одном файле, чтобы их было удобно запускать.</p>
+<h2>Данные и ошибки</h2>
+<p>Декоратор @dataclass по аннотированным полям создаёт в том числе __init__, __repr__ и сравнение на равенство. Это удобно для записей с данными. Для личного списка используй field(default_factory=list). Собственное исключение class OutOfStock(Exception) помогает отличить нехватку товара от других ошибок. raise сообщает о проблеме, а except обрабатывает именно ожидаемый случай.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">from dataclasses import dataclass
+
+@dataclass
+class Item:
+    name: str
+    count: int
+
+class OutOfStock(Exception):
+    pass
+
+class Stock:
+    def take(self, item, amount):
+        if amount &lt;= 0:
+            raise ValueError(&quot;Нужно положительное количество&quot;)
+        if item.count &lt; amount:
+            raise OutOfStock(item.name)
+        item.count -= amount
+
+part = Item(&quot;Датчик&quot;, 3)
+stock = Stock()
+try:
+    stock.take(part, 2)
+    stock.take(part, 5)
+except OutOfStock as error:
+    print(&quot;Не хватает:&quot;, error)
+print(part)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>После первой выдачи остался один датчик. Вторая выдача отклонена до списания. Замени 5 на 1, затем на 0. Почему ValueError не перехватывается? Это отдельная ситуация, для которой интерфейс может показать другое сообщение.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Бронирование</h2>
+<p>Допиши reserve(ticket, n) для положительного n. Если мест хватает, уменьши ticket.free на n и верни остаток. Иначе подними NoSeats, не меняя объект.</p>
+<pre>t=Ticket(4) → reserve(t,3) → 1
+t=Ticket(2); reserve(t,2) → t.free → 0</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">from dataclasses import dataclass
+
+@dataclass
+class Ticket:
+    free: int
+
+class NoSeats(Exception):
+    pass
+
+def reserve(ticket, n):
+    pass</textarea>
+<template>[[&quot;t=Ticket(4)&quot;,&quot;reserve(t,3)&quot;,&quot;1&quot;],[&quot;t=Ticket(2); reserve(t,2)&quot;,&quot;t.free&quot;,&quot;0&quot;],[&quot;t=Ticket(1)&quot;,&quot;reserve(t,2)&quot;,&quot;!NoSeats&quot;],[&quot;t=Ticket(0)&quot;,&quot;reserve(t,1)&quot;,&quot;!NoSeats&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<button disabled>Следующий урок (скоро)</button>
+</div>
+</main>
+</body>
+</html>

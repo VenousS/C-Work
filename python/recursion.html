@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="18" />
+<meta name="lesson-block" content="Функции" />
+<meta name="description" content="Рекурсия возникает, когда функция прямо или косвенно вызывает себя." />
+<title>Рекурсия · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Рекурсия</h1>
+<section class="theory">
+<h2>Подзадача поменьше</h2>
+<p>Рекурсия возникает, когда функция прямо или косвенно вызывает себя. Представь стопку коробок. Пока коробка не пустая, откладываем её крышку и открываем следующую. Базовый случай даёт ответ без нового вызова. Рекурсивный шаг обязан приближаться к нему.</p>
+<p>Для неотрицательного n факториал равен произведению от 1 до n, причём 0! = 1. Чтобы вычислить 4!, достаточно знать 3! и умножить его на 4. Вызов ждёт результат вложенного вызова. Эти ожидающие вызовы занимают место в стеке.</p>
+<h2>Глубина и количество вызовов</h2>
+<p>В последовательности Фибоначчи F(0) = 0, F(1) = 1, дальше складываются два предыдущих значения. Простая рекурсия пересчитывает одни и те же ветви. Для больших n лучше хранить два последних числа в цикле. Слишком длинная цепочка вложенных вызовов заканчивается RecursionError.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">def fact(n):
+    print(&quot;Вход&quot;, n)
+    if n == 0:
+        return 1
+    value = n * fact(n - 1)
+    print(&quot;Выход&quot;, n, value)
+    return value
+
+def fib(n):
+    if n &lt; 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print(fact(4), fib(6))</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Вход идёт от 4 к 0. На обратном пути получаем 1, 2, 6 и 24. Добавь print(n) в начало fib и посчитай, сколько раз вычисляется fib(2). Оставь n небольшим.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Сумма цифр</h2>
+<p>Напиши digit_sum(n) для неотрицательного целого. Если цифра одна, верни её. Иначе сложи последнюю цифру и сумму цифр оставшейся части. Попробуй рекурсию.</p>
+<pre>digit_sum(507) → 12
+digit_sum(0) → 0</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">def digit_sum(n):
+    pass</textarea>
+<template>[[&quot;&quot;,&quot;digit_sum(507)&quot;,&quot;12&quot;],[&quot;&quot;,&quot;digit_sum(0)&quot;,&quot;0&quot;],[&quot;&quot;,&quot;digit_sum(9999)&quot;,&quot;36&quot;],[&quot;&quot;,&quot;digit_sum(10001)&quot;,&quot;2&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="callables.html">Следующий урок: Функции как объекты</a>
+</div>
+</main>
+</body>
+</html>

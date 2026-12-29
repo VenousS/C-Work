@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="3" />
+<meta name="lesson-block" content="Старт и базовый синтаксис" />
+<meta name="description" content="Оператор задаёт действие, операнды — значения, над которыми его выполняют." />
+<title>Операторы и выражения · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Операторы и выражения</h1>
+<section class="theory">
+<h2>Как разделить груз</h2>
+<p>Оператор задаёт действие, операнды — значения, над которыми его выполняют. Выражение вычисляет значение. Если 17 яблок разложить по 5, то / покажет отношение 3.4, // даст число полных коробок 3, а % — остаток 2. Проверь равенство 17 == 3 * 5 + 2.</p>
+<p>Для обычных целых в Python даже 10 / 5 даёт float 2.0. В C++ деление двух int отбрасывает дробную часть. В Python // округляет вниз, поэтому -7 // 3 равно -3. Для возведения в степень используй **: 2 ** 3 даёт 8. Оператор ^ означает другую операцию.</p>
+<h2>Порядок вычисления</h2>
+<p>Сначала действуют скобки и степень, затем умножение, деление и остаток, потом сложение и вычитание. Сравнения ==, !=, &lt;, &lt;=, &gt;, &gt;= дают логический результат. Знак = связывает имя со значением, == проверяет равенство.</p>
+<p>После сравнений применяются not, затем and и наконец or. Для and нужны оба условия, для or достаточно одного. Второе проверяется лишь при необходимости. Поэтому d != 0 and n / d &gt; 2 безопасно и при нуле. Вместо &amp;&amp; пишут and, вместо прибавления единицы через ++ используют n += 1.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">cargo = 17
+size = 5
+boxes = cargo // size
+rest = cargo % size
+print(boxes, rest)
+print(boxes * size + rest == cargo)
+print(not (rest == 0) and boxes &lt; 4)
+print(2 + 3 ** 2 * 2)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Увеличь груз до 20. Остаток станет нулём. Последнее выражение даёт 20: сначала 9, потом 18 и лишь затем сложение. Сравни с (2 + 3) ** 2 * 2.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Электронные часы</h2>
+<p>С начала суток прошло seconds секунд. Запиши в minutes число полных минут внутри текущего часа. Например, через 3661 секунду это 1.</p>
+<pre>seconds=3661 → minutes → 1
+seconds=3599 → minutes → 59</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">minutes = 0</textarea>
+<template>[[&quot;seconds=3661&quot;,&quot;minutes&quot;,&quot;1&quot;],[&quot;seconds=3599&quot;,&quot;minutes&quot;,&quot;59&quot;],[&quot;seconds=7200&quot;,&quot;minutes&quot;,&quot;0&quot;],[&quot;seconds=86399&quot;,&quot;minutes&quot;,&quot;59&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="conditions.html">Следующий урок: Условия</a>
+</div>
+</main>
+</body>
+</html>

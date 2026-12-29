@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="11" />
+<meta name="lesson-block" content="Структуры данных" />
+<meta name="description" content="Кортеж tuple — упорядоченная последовательность с фиксированными связями между позициями и элементами." />
+<title>Кортежи · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Кортежи</h1>
+<section class="theory">
+<h2>Координаты одной точки</h2>
+<p>Кортеж tuple — упорядоченная последовательность с фиксированными связями между позициями и элементами. Он подходит для координат: две части относятся к одной точке и их удобно передавать вместе. Нельзя заменить point[0], но можно создать новый кортеж. Если внутри лежит список, сам список по-прежнему изменяем.</p>
+<p>Упаковка объединяет значения через запятую. В записи single = (5,) кортеж создаёт именно запятая, а (5) остаётся числом. Распаковка x, y = point распределяет элементы по именам. Если значений три, а имён два, возникнет ValueError.</p>
+<h2>Обмен без потери</h2>
+<p>В a, b = b, a Python сначала вычисляет правую часть целиком и только потом присваивает значения. Поэтому прежнее a не теряется. Когда функция пишет return x, y, она возвращает один кортеж, который можно распаковать при вызове.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">def move(point):
+    x, y = point
+    return x + 1, y - 1
+
+start = 2, 5
+a, b = move(start)
+print(start, a, b)
+a, b = b, a
+print(a, b)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Функция получает пару (2, 5) и возвращает (3, 4). Обмен даёт 4 и 3. Сравни с двумя отдельными строками a = b и b = a. Где потерялось прежнее значение?</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Поворот</h2>
+<p>Точку point = (x, y) поворачивают на 90 градусов против часовой стрелки вокруг начала координат. Получается пара (-y, x). Распакуй point и запиши кортеж в result.</p>
+<pre>point=(3,2) → result → (-2,3)
+point=(-4,0) → result → (0,-4)</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">x, y = point
+result = ()</textarea>
+<template>[[&quot;point=(3,2)&quot;,&quot;result&quot;,&quot;(-2,3)&quot;],[&quot;point=(-4,0)&quot;,&quot;result&quot;,&quot;(0,-4)&quot;],[&quot;point=(0,-6)&quot;,&quot;result&quot;,&quot;(6,0)&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="dicts.html">Следующий урок: Словари</a>
+</div>
+</main>
+</body>
+</html>

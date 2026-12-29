@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="12" />
+<meta name="lesson-block" content="Структуры данных" />
+<meta name="description" content="Словарь dict сопоставляет уникальным ключам значения." />
+<title>Словари · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Словари</h1>
+<section class="theory">
+<h2>Доступ по имени</h2>
+<p>Словарь dict сопоставляет уникальным ключам значения. В списке нужен номер позиции, а в телефонной книге удобнее искать по имени. Если тебе важен третий по счёту результат, выбери список. Если нужен результат конкретного игрока, выбери словарь.</p>
+<p>Ключ должен быть хешируемым, например строкой или целым числом. Запись scores[&quot;Ира&quot;] = 5 добавит ключ или заменит его прежнее значение. Чтение отсутствующего ключа через квадратные скобки вызывает KeyError. Метод get(&quot;Ира&quot;, 0) при отсутствии вернёт ноль, не добавляя запись.</p>
+<h2>Вложенные записи</h2>
+<p>Обычный for перебирает ключи. items() выдаёт пары ключ–значение. Их можно сразу распаковать в два имени. Если значением служит ещё один словарь, второй ключ уточняет поле выбранной записи.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">team = {&quot;Мира&quot;: {&quot;coins&quot;: 4}, &quot;Лев&quot;: {}}
+for name, data in team.items():
+    data[&quot;coins&quot;] = data.get(&quot;coins&quot;, 0) + 2
+    print(name, data[&quot;coins&quot;])
+print(team[&quot;Лев&quot;][&quot;coins&quot;])</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>У Миры было 4, у Льва ключа не было. После премии получилось 6 и 2. Добавь третьего участника и проверь вывод. Менять значения можно, а добавлять или удалять ключи перебираемого словаря во время обхода опасно.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Склад</h2>
+<p>В shipments перечислены названия доставленных деталей. Построй словарь counts, где каждому названию соответствует число доставленных деталей.</p>
+<pre>shipments=[&quot;винт&quot;,&quot;гайка&quot;,&quot;винт&quot;] → counts → {&quot;винт&quot;:2,&quot;гайка&quot;:1}
+shipments=[] → counts → {}</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">counts = {}
+for part in shipments:
+    pass</textarea>
+<template>[[&quot;shipments=[\&quot;винт\&quot;,\&quot;гайка\&quot;,\&quot;винт\&quot;]&quot;,&quot;counts&quot;,&quot;{\&quot;винт\&quot;:2,\&quot;гайка\&quot;:1}&quot;],[&quot;shipments=[]&quot;,&quot;counts&quot;,&quot;{}&quot;],[&quot;shipments=[\&quot;a\&quot;,\&quot;a\&quot;,\&quot;a\&quot;]&quot;,&quot;counts&quot;,&quot;{\&quot;a\&quot;:3}&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="sets.html">Следующий урок: Множества</a>
+</div>
+</main>
+</body>
+</html>

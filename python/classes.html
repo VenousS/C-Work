@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="22" />
+<meta name="lesson-block" content="Объектно-ориентированное программирование" />
+<meta name="description" content="Инструкция class создаёт класс." />
+<title>Первый класс · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Первый класс</h1>
+<section class="theory">
+<h2>Что делает вызов класса</h2>
+<p>Инструкция class создаёт класс. При вызове Robot(&quot;Искра&quot;) Python создаёт экземпляр, а затем вызывает для него __init__. Этот метод инициализирует объект, то есть задаёт начальные значения. В разговоре его часто называют конструктором. Возвращать из него созданный экземпляр через return не нужно.</p>
+<p>self — явный первый параметр обычного метода. Это принятое имя, которое указывает на получателя вызова. В C++ указатель this внутри обычного метода доступен неявно. В Python вызов a.walk(3) можно прочитать как Robot.walk(a, 3).</p>
+<h2>Имя параметра и поле</h2>
+<p>В строке self.name = name справа стоит параметр текущего вызова. Слева создаётся атрибут объекта, который останется после выхода из метода. Если присвоить только name, другие методы не получат доступ к этому локальному имени.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">class Robot:
+    def __init__(self, name, x=0):
+        self.name = name
+        self.x = x
+
+    def walk(self, steps):
+        self.x += steps
+
+a = Robot(&quot;Искра&quot;)
+b = Robot(&quot;Гром&quot;, 5)
+a.walk(3)
+Robot.walk(b, -1)
+print(a.name, a.x)
+print(b.name, b.x)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Искра начала с нуля и пришла в 3. Гром начал с 5 и пришёл в 4. Вызови a.walk ещё раз. Какой объект передан как self? Попробуй создать третьего робота со своим именем и начальной позицией.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Аккумулятор</h2>
+<p>Создай класс Battery. При создании он получает заряд в параметре charge. Метод use(amount) уменьшает self.charge на amount, но не ниже нуля.</p>
+<pre>b=Battery(9); b.use(4) → b.charge → 5
+b=Battery(1); b.use(4) → b.charge → 0</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">class Battery:
+    def __init__(self, charge):
+        pass
+
+    def use(self, amount):
+        pass</textarea>
+<template>[[&quot;b=Battery(9); b.use(4)&quot;,&quot;b.charge&quot;,&quot;5&quot;],[&quot;b=Battery(1); b.use(4)&quot;,&quot;b.charge&quot;,&quot;0&quot;],[&quot;a=Battery(8); b=Battery(5); a.use(2)&quot;,&quot;(a.charge,b.charge)&quot;,&quot;(6,5)&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="attributes.html">Следующий урок: Атрибуты экземпляра и класса</a>
+</div>
+</main>
+</body>
+</html>

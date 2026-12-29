@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="25" />
+<meta name="lesson-block" content="Объектно-ориентированное программирование" />
+<meta name="description" content="Специальные методы с двумя подчёркиваниями с обеих сторон позволяют классу участвовать в протоколах языка." />
+<title>Магические методы · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Магические методы</h1>
+<section class="theory">
+<h2>Обычные операции для своих объектов</h2>
+<p>Специальные методы с двумя подчёркиваниями с обеих сторон позволяют классу участвовать в протоколах языка. Это похоже на стандартный разъём: если класс реализует нужный метод, знакомые функции и операторы знают, как с ним работать.</p>
+<p>__str__ даёт строку для человека, __repr__ — полезное представление для отладки. Когда печатается список объектов, у элементов обычно виден repr. __len__ задаёт неотрицательную целую длину. __eq__ отвечает за ==, __lt__ — за &lt; и порядок при sorted().</p>
+<h2>Перегрузка сложения</h2>
+<p>Запись a + b вызывает механизм сложения через __add__. Определи для своего типа осмысленное действие. Две стопки можно объединить в новую, сохранив исходные. Если операция не подходит для второго объекта, верни NotImplemented, чтобы Python мог попробовать другой вариант.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">class Stack:
+    def __init__(self, size):
+        self.size = size
+    def __str__(self):
+        return f&quot;Блоков: {self.size}&quot;
+    def __repr__(self):
+        return f&quot;Stack({self.size})&quot;
+    def __len__(self):
+        return self.size
+    def __eq__(self, other):
+        return isinstance(other, Stack) and self.size == other.size
+    def __lt__(self, other):
+        return self.size &lt; other.size
+    def __add__(self, other):
+        if not isinstance(other, Stack):
+            return NotImplemented
+        return Stack(self.size + other.size)
+
+a, b = Stack(5), Stack(2)
+print(a + b, len(a), a == b)
+print(sorted([a, b]))</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Сумма печатается как «Блоков: 7», а внутри списка видны Stack(2) и Stack(5). Измени размер второй стопки на 5. Равенство теперь определяется содержимым, хотя экземпляры разные.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Шагомер</h2>
+<p>Определи сложение двух Step. Результат — новый Step с суммой расстояний. Метод __str__ должен выдавать, например, «7 м». Исходные значения не меняй.</p>
+<pre>a=Step(3); b=Step(4) → str(a+b) → &quot;7 м&quot;
+a=Step(0); b=Step(9); c=a+b → (a.distance,b.distance,c.distance) → (0,9,9)</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">class Step:
+    def __init__(self, distance):
+        self.distance = distance
+
+    def __add__(self, other):
+        pass
+
+    def __str__(self):
+        return &quot;&quot;</textarea>
+<template>[[&quot;a=Step(3); b=Step(4)&quot;,&quot;str(a+b)&quot;,&quot;\&quot;7 м\&quot;&quot;],[&quot;a=Step(0); b=Step(9); c=a+b&quot;,&quot;(a.distance,b.distance,c.distance)&quot;,&quot;(0,9,9)&quot;],[&quot;&quot;,&quot;str(Step(1))&quot;,&quot;\&quot;1 м\&quot;&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="inheritance.html">Следующий урок: Наследование</a>
+</div>
+</main>
+</body>
+</html>

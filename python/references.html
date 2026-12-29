@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="10" />
+<meta name="lesson-block" content="Структуры данных" />
+<meta name="description" content="Присваивание b = a связывает оба имени с одним объектом." />
+<title>Ссылки и изменяемость · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Ссылки и изменяемость</h1>
+<section class="theory">
+<h2>Два ключа от одного шкафчика</h2>
+<p>Присваивание b = a связывает оба имени с одним объектом. Два ключа открывают один шкафчик. Если положить вещь внутрь через b.append(), она видна и через a. Если написать b = [], ключ b теперь открывает другой шкафчик, а a по-прежнему связан с прежним.</p>
+<p>Изменяемые объекты, например списки, словари и множества, могут менять своё содержимое. Числа, строки и кортежи неизменяемы. Выражение x += 1 для целого связывает имя с новым числом. Для списка x += [1] обычно меняет исходный список. Проверка == сравнивает значения, is проверяет, один ли это объект.</p>
+<h2>Глубина копии</h2>
+<p>a.copy() и a[:] создают новый внешний список. Внутренние элементы по-прежнему общие. Это называют поверхностной копией. Для прямоугольной матрицы чисел скопируй каждую строку. Для более сложных вложений существует copy.deepcopy.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">a = [[1, 2], [3, 4]]
+b = a
+c = a.copy()
+print(a is b, a is c, a[0] is c[0])
+c.append([5, 6])
+c[0][0] = 9
+print(a)
+print(c)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>Новая строка есть только у c, но девятка появилась в обеих матрицах. Замени создание c на c = [row[:] for row in a]. Прочитай это как «для каждой строки возьми её копию». Почему девятка теперь осталась только у c?</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Запасная карта</h2>
+<p>Скопируй матрицу grid в backup и замени в копии левую верхнюю ячейку на 0. Исходная карта должна остаться прежней.</p>
+<pre>grid=[[4,2],[9,1]] → (grid,backup) → ([[4,2],[9,1]],[[0,2],[9,1]])
+grid=[[8]] → (grid,backup) → ([[8]],[[0]])</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">backup = []
+for row in grid:
+    pass</textarea>
+<template>[[&quot;grid=[[4,2],[9,1]]&quot;,&quot;(grid,backup)&quot;,&quot;([[4,2],[9,1]],[[0,2],[9,1]])&quot;],[&quot;grid=[[8]]&quot;,&quot;(grid,backup)&quot;,&quot;([[8]],[[0]])&quot;],[&quot;grid=[[1,2,3]]&quot;,&quot;(grid,backup)&quot;,&quot;([[1,2,3]],[[0,2,3]])&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="tuples.html">Следующий урок: Кортежи</a>
+</div>
+</main>
+</body>
+</html>

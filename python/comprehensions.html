@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="14" />
+<meta name="lesson-block" content="Структуры данных" />
+<meta name="description" content="enumerate выдаёт пары из номера и элемента." />
+<title>Продвинутая работа с коллекциями · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Продвинутая работа с коллекциями</h1>
+<section class="theory">
+<h2>Номер вместе со значением</h2>
+<p>enumerate выдаёт пары из номера и элемента. Нумерацию можно начать с 1 для таблицы мест, не меняя индексы списка. zip объединяет элементы нескольких последовательностей по позициям. Представь две ленты с именами и баллами: берём один элемент с каждой за шаг.</p>
+<p>По умолчанию zip останавливается на самой короткой ленте. Если длины обязаны совпадать, в Python 3.10+ укажи strict=True, чтобы заметить ошибку. Для поиска по имени пары удобно превратить в словарь.</p>
+<h2>Как читать включения</h2>
+<p>Списковое включение строит новый список из выражения, цикла и необязательного условия. В [x*x for x in data if x &gt; 0] сначала читай «для каждого x», затем «если x положителен», в конце «запиши квадрат». В словарном включении вместо одного выражения стоит пара ключ: значение.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">names = [&quot;Лев&quot;, &quot;Мира&quot;, &quot;Рита&quot;]
+scores = [7, 12, 9]
+table = {name: score for name, score in zip(names, scores)}
+winners = [name for name in names if table[name] &gt;= 9]
+for place, name in enumerate(winners, start=1):
+    print(place, name)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>В списке остаются Мира и Рита в исходном порядке. enumerate только нумерует, сортировки нет. Попробуй убрать один балл и установить strict=True. Для сложной логики с несколькими действиями обычный цикл часто читается проще.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Табло</h2>
+<p>Даны списки одинаковой длины names и points. Построй словарь passed только для участников с 10 баллами и выше. Значением должен быть балл.</p>
+<pre>names=[&quot;А&quot;,&quot;Б&quot;]; points=[10,9] → passed → {&quot;А&quot;:10}
+names=[&quot;X&quot;,&quot;Y&quot;]; points=[0,24] → passed → {&quot;Y&quot;:24}</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">passed = {}</textarea>
+<template>[[&quot;names=[\&quot;А\&quot;,\&quot;Б\&quot;]; points=[10,9]&quot;,&quot;passed&quot;,&quot;{\&quot;А\&quot;:10}&quot;],[&quot;names=[\&quot;X\&quot;,\&quot;Y\&quot;]; points=[0,24]&quot;,&quot;passed&quot;,&quot;{\&quot;Y\&quot;:24}&quot;],[&quot;names=[]; points=[]&quot;,&quot;passed&quot;,&quot;{}&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="functions.html">Следующий урок: Основы функций</a>
+</div>
+</main>
+</body>
+</html>

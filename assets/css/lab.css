@@ -1,0 +1,40 @@
+.theory h2{margin:32px 0 16px}
+.lab,.mission,.additional{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin:32px 0;min-width:0;font:16px/1.6 var(--sans)}
+.lab h2,.mission h2{margin:14px 0}
+.lab textarea{display:block;width:100%;margin:16px 0;color:#f4dfbb;line-height:1.55;font-size:15px;max-height:62vh}
+.lab label{display:flex;align-items:center;gap:12px;margin:14px 0}
+.lab label input{flex:1}
+.lab .output{white-space:pre-wrap;overflow-wrap:anywhere;border-color:currentColor;max-height:340px}
+.lab .primary,.mission .primary{color:var(--on);background:var(--accent);border:0}
+.lab .primary:hover:not(:disabled),.mission .primary:hover:not(:disabled){background:#ffc195}
+.additional summary{color:var(--accent);font-weight:600}
+.additional .card{padding:0!important;border:none!important}
+.mission .stage{background:#14161a;border-radius:12px;overflow:hidden;padding:18px;margin:18px 0}
+.stage pre{margin:0 0 18px;font-size:14px;background:none;border:none;padding:0}
+.goal{color:var(--good);margin-top:16px;font:15px/1.5 var(--mono)}
+.registers{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:84px;border-block:1px dashed #49484c;padding:12px;color:#acaeb4}
+.registers b{background:#eeb782;color:#322117;box-shadow:0 5px #965b37;border-radius:7px;min-width:42px;padding:6px;text-align:center;font:700 22px/1.4 var(--mono);animation:pop .25s ease-out}
+@keyframes pop{from{transform:translateY(-13px);opacity:0}}
+.mission .map{--land:#365950;--side:#29433c;--path:#82c3a6;position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);aspect-ratio:6/5;max-width:418px;padding:0;margin-inline:auto;border-radius:13px;background:#14181b}
+.map.terrain1{--land:#38516b;--side:#293e51;--path:#92c4dd}
+.map.terrain2{--land:#795641;--side:#51392d;--path:#e0ac73}
+.map>div{background:var(--land);border-radius:13%;margin:3%;box-shadow:inset 0 -6px var(--side),inset 0 2px #ffffff18;display:grid;place-items:center}
+.map>div.visited{background:radial-gradient(circle,var(--path) 8%,transparent 10%),var(--land)}
+.map .tile-rock{background:linear-gradient(145deg,#454751 55%,#34353e 56%);box-shadow:inset 0 -8px #262932,inset 0 3px #62606a}
+.tile-rock:before{content:'';width:65%;height:62%;clip-path:polygon(0 90%,40% 15%,65% 57%,76% 34%,100% 90%);background:linear-gradient(#c0c6c6 44%,#767d87 44%)}
+.tile-gem:not(.visited):before{content:'';width:49%;height:61%;clip-path:polygon(50% 0,95% 40%,50% 100%,5% 40%);background:conic-gradient(from 45deg at 50% 40%,#ffc760 25%,#ec923c 25% 50%,#ffe8a6 50% 75%,#fff5d8 75%)}
+.tile-flag:before{content:'';width:50%;height:60%;clip-path:polygon(0 0,100% 24%,10% 47%,10% 100%,0 100%);background:linear-gradient(90deg,#ffecd2 10%,#ff784e 10%)}
+.rover{position:absolute;width:16.667%;height:20%;padding:1%;transition:left .2s,top .2s;filter:drop-shadow(0 4px 2px #0005)}
+.program-title{display:flex;justify-content:space-between;margin:18px 0 8px;align-items:center;font-weight:600}
+.program{background:#17181b;border:1px dashed #52545e;padding:12px;border-radius:8px;min-height:70px;font-size:14px;color:var(--muted)}
+.controls{margin-top:12px}
+.mission .palette button,.mission .program button{font:600 14px/1.4 var(--mono);padding:8px 11px}
+.mission .palette button{color:#aad9c8;border-color:#44655c;background:#243530}
+.program button:after{content:" ×";opacity:.65}
+.feedback:empty{display:none}
+@media(max-width:680px){
+.lab,.mission,.additional{padding:16px 12px}
+.lab textarea{font-size:16px}
+.mission .palette button{font-size:13px;padding:7px}
+}
+@media(prefers-reduced-motion:reduce){.rover{transition:none}.registers b{animation:none}}

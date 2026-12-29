@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="16" />
+<meta name="lesson-block" content="Функции" />
+<meta name="description" content="Позиционный аргумент связывается с параметром по порядку." />
+<title>Аргументы во всех видах · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+
+
+</head>
+<body>
+<main class="reader">
+<h1>Аргументы во всех видах</h1>
+<section class="theory">
+<h2>Какая посылка куда попадёт</h2>
+<p>Позиционный аргумент связывается с параметром по порядку. Именованный явно указывает адресата: send(&quot;чай&quot;, count=3). Обычные позиционные аргументы записывай до именованных. Если у параметра есть значение по умолчанию, его можно пропустить.</p>
+<p>Значения по умолчанию создаются один раз при выполнении def. Представь, что всем клиентам выдали одну общую корзину. Если написать cart=[], очередной вызов увидит покупки предыдущего. Для новой корзины каждый раз используй None и создавай список внутри функции.</p>
+<h2>Оставшиеся аргументы</h2>
+<p>*args собирает дополнительные позиционные аргументы в кортеж. **kwargs собирает дополнительные именованные аргументы в словарь. Имена args и kwargs приняты по соглашению, смысл задают звёздочки. Указывай явно известные параметры, чтобы читателю не пришлось угадывать контракт.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">def pack(item, *extra, cart=None, **labels):
+    if cart is None:
+        cart = []
+    cart.append(item)
+    cart.extend(extra)
+    return cart, labels
+
+print(pack(&quot;чай&quot;, &quot;мёд&quot;, city=&quot;Омск&quot;))
+print(pack(&quot;кофе&quot;))</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>В первом вызове extra содержит мёд, labels — город. Во втором вызове создаётся чистый список. Для опыта замени cart=None на cart=[] и посмотри, откуда во втором заказе чай.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Без общей корзины</h2>
+<p>Напиши add_item(item, bag=None). Если списка нет, создай новый. Добавь item и верни список. Переданный список меняй на месте.</p>
+<pre>add_item(&quot;чай&quot;) → [&quot;чай&quot;]
+[add_item(1),add_item(2)] → [[1],[2]]</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">def add_item(item, bag=None):
+    pass</textarea>
+<template>[[&quot;&quot;,&quot;add_item(\&quot;чай\&quot;)&quot;,&quot;[\&quot;чай\&quot;]&quot;],[&quot;&quot;,&quot;[add_item(1),add_item(2)]&quot;,&quot;[[1],[2]]&quot;],[&quot;bag=[3]; add_item(4,bag)&quot;,&quot;bag&quot;,&quot;[3,4]&quot;]]</template>
+</section>
+
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="scope.html">Следующий урок: Области видимости</a>
+</div>
+</main>
+</body>
+</html>

@@ -1,36 +1,63 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'none'; base-uri 'none'; form-action 'none'" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="lesson-order" content="3" />
-    <meta name="description" content="Кусочек программы с именем: соковыжималка, чёрный ящик и конструктор кода. Учимся создавать и вызывать функции." />
-    <meta name="keywords" content="def, return, параметры, область видимости" />
-    <title>Функции</title>
-    <link rel="stylesheet" href="../assets/css/platform.css" />
-    <script defer src="../assets/js/lessons.js"></script>
-    <script defer src="../assets/js/tasks.js"></script>
-    <script defer src="../assets/js/platform.js"></script>
-    <link rel="stylesheet" href="../assets/css/base.css" />
-    <link rel="stylesheet" href="functions.css" />
-    <script defer src="../assets/js/utils.js"></script>
-    <script defer src="line-puzzle.js"></script>
-    <script defer src="functions.js"></script>
-  </head>
-  <body>
-    <main class="reader">
-      <h1>Функции</h1>
-      <p class="mut">
-        Функция — это кусочек программы с именем, который можно вызывать сколько угодно раз. Соковыжималка,
-        чёрный ящик и конструктор кода ждут.
-      </p>
-      <p>
-        <span class="keyword">def</span> <span class="keyword">return</span>
-        <span class="keyword">параметры</span> <span class="keyword">область видимости</span>
-      </p>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="lesson-order" content="15" />
+<meta name="lesson-block" content="Функции" />
+<meta name="description" content="Функция объединяет действия под именем." />
+<title>Основы функций · Python</title>
+<link rel="stylesheet" href="../assets/css/platform.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/editor.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<script defer src="../assets/js/lessons.js"></script>
+<script defer src="../assets/js/tasks.js"></script>
+<script defer src="../assets/js/interpreter.js"></script>
+<script defer src="../assets/js/code-editor.js"></script>
+<script defer src="../assets/js/python.js"></script>
+<script defer src="../assets/js/practice.js"></script>
+<script defer src="../assets/js/platform.js"></script>
+<script defer src="../assets/js/utils.js"></script>
+<script defer src="../assets/js/missions.js"></script>
+<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="functions.css" />
+<script defer src="line-puzzle.js"></script><script defer src="functions.js"></script>
+</head>
+<body>
+<main class="reader">
+<h1>Основы функций</h1>
+<section class="theory">
+<h2>Контракт функции</h2>
+<p>Функция объединяет действия под именем. Удобно заранее договориться, какие данные она получает, что делает и что возвращает. Это её контракт. В определении def travel(speed, time) имена speed и time — параметры. В вызове travel(6, 3) числа 6 и 3 — аргументы.</p>
+<p>Определение создаёт функцию, но тело запускается только при вызове. return завершает вызов и отдаёт результат вызывающему коду. print выводит текст на экран. Если функция дошла до конца без return, её результат равен None.</p>
+</section>
+<section class="lab" id="experiment">
+<div class="eyebrow">Эксперимент · Python 3.12</div>
+<h2>Запусти и измени</h2>
+<textarea spellcheck="false" aria-label="Пример кода" maxlength="16384">def travel(speed, time):
+    distance = speed * time
+    return distance, distance * 2
 
-      <div class="card">
+one_way, both_ways = travel(6, 3)
+print(one_way)
+print(both_ways + 2)</textarea>
+<label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
+<p>В одном направлении пройдено 18 км, туда и обратно — 36. Ещё два километра прибавляются уже снаружи. Если вместо return только напечатать числа, распаковать None в два имени не получится.</p>
+</section>
+<section class="mission" id="mission"></section>
+<section class="lab" id="assignment">
+<div class="eyebrow">Самостоятельная работа</div>
+<h2>Сдача</h2>
+<p>Напиши change(amount), которая возвращает пару из количества полных десятков и оставшихся единиц. Не печатай ответ внутри функции.</p>
+<pre>change(47) → (4,7)
+change(0) → (0,0)</pre>
+<textarea spellcheck="false" aria-label="Решение" maxlength="16384">def change(amount):
+    pass</textarea>
+<template>[[&quot;&quot;,&quot;change(47)&quot;,&quot;(4,7)&quot;],[&quot;&quot;,&quot;change(0)&quot;,&quot;(0,0)&quot;],[&quot;&quot;,&quot;change(100)&quot;,&quot;(10,0)&quot;]]</template>
+</section>
+<details class="additional"><summary>Дополнительные игры и разборы</summary><div class="card">
         <h2>Что такое функция</h2>
         <p>
           Представь блендер. Кладёшь банан, нажимаешь кнопку — получаешь смузи. Кладёшь яблоко — получаешь
@@ -186,13 +213,11 @@ print(apple() + banana())   # 105</pre>
         </ul>
       </div>
 
-      <div class="card">
-        <h2>Урок пройден</h2>
-        <p class="mut">Выбери, что делать дальше.</p>
-        <a class="nav-link" href="index.html">К урокам Python</a>
-        <button disabled>Следующий урок (скоро)</button>
-        <a class="nav-link sec" href="../index.html">На главную</a>
-      </div>
-    </main>
-  </body>
+      </details>
+<div class="card lesson-end">
+<a class="nav-link" href="index.html">К урокам Python</a>
+<a class="nav-link" href="arguments.html">Следующий урок: Аргументы во всех видах</a>
+</div>
+</main>
+</body>
 </html>
