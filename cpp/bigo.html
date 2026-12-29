@@ -2,15 +2,17 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="lesson-order" content="1" />
+    <meta name="description" content="Что такое Big O, как работают поиск и сортировка, и практика: напиши алгоритм поиска сам." />
+    <meta name="keywords" content="поиск, сортировка, практика" />
+    <meta name="lesson-title" content="Сложность алгоритмов: Big O" />
     <title>Big O: учим алгоритмы</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="../assets/css/platform.css" />
+    <script defer src="../assets/js/lessons.js"></script>
+    <script defer src="../assets/js/tasks.js"></script>
+    <script defer src="../assets/js/platform.js"></script>
     <link rel="stylesheet" href="../assets/css/base.css" />
     <link rel="stylesheet" href="bigo.css" />
     <script defer src="../assets/js/utils.js"></script>
@@ -19,8 +21,7 @@
     <script defer src="bigo.js"></script>
   </head>
   <body>
-    <main>
-      <a class="back" href="index.html">&lt; к урокам C++</a>
+    <main class="reader">
       <h1>Big O: учим алгоритмы</h1>
       <p class="mut">
         План урока: сначала разберёмся, что такое Big O, потом посмотрим, как работают поиск и сортировка, а в
@@ -259,7 +260,7 @@ check(i) возвращает:
         <h2>Урок пройден</h2>
         <p class="mut">Выбери, что делать дальше.</p>
         <a class="nav-link" href="index.html">К урокам C++</a>
-        <a class="nav-link" href="sorting.html">Следующий урок: Сортировка</a>
+        <a class="nav-link" href="sorting.html">Следующий урок: Сортировка массивов</a>
         <a class="nav-link sec" href="../index.html">На главную</a>
       </div>
     </main>

@@ -2,23 +2,21 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>C++</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="../assets/css/platform.css" />
+    <script defer src="../assets/js/lessons.js"></script>
+    <script defer src="../assets/js/tasks.js"></script>
+    <script defer src="../assets/js/platform.js"></script>
     <link rel="stylesheet" href="../assets/css/base.css" />
     <link rel="stylesheet" href="../assets/css/catalog.css" />
   </head>
   <body>
-    <main>
-      <a class="back" href="../index.html">&lt; на главную</a>
+    <main class="catalog">
       <h1>C++</h1>
       <p class="mut">Выбери урок.</p>
+      <!-- lessons:start -->
       <a class="tile lesson cpp" href="bigo.html">
         <div class="num">01</div>
         <div>
@@ -31,12 +29,11 @@
         <div class="num">02</div>
         <div>
           <div class="nm">Сортировка массивов</div>
-          <p>
-            Четыре способа сортировки: пузырьком, выбором, вставками и быстрая. Разбираем, играем и пишем код.
-          </p>
+          <p>Четыре способа сортировки: пузырьком, выбором, вставками и быстрая. Разбираем, играем и пишем код.</p>
           <div class="ft">bubble, selection, insertion, quick</div>
         </div>
       </a>
+      <!-- lessons:end -->
     </main>
   </body>
 </html>

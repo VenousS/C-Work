@@ -1,30 +1,20 @@
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
-  margin: 24px 0;
-}
 .tile {
   display: block;
   text-decoration: none;
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
-  border-top: 2px solid var(--t, var(--acc));
+  border-left: 3px solid var(--acc);
   border-radius: 6px;
   padding: 20px;
   transition: 0.15s;
   cursor: pointer;
 }
 .tile:hover {
-  border-color: var(--t, var(--acc));
-  box-shadow: 0 0 14px rgba(86, 156, 214, 0.2);
+  border-color: var(--acc);
+  background: var(--hover);
 }
-.tile .big {
-  font: 700 28px/1.2 var(--mono);
-  color: var(--t, var(--acc));
-  margin-bottom: 8px;
-}
+
 .tile .nm {
   font: 600 16px var(--mono);
   margin-bottom: 6px;
@@ -46,11 +36,5 @@
 }
 .lesson .num {
   font: 700 24px var(--mono);
-  color: var(--t, var(--acc));
-}
-.cpp {
-  --t: #569cd6;
-}
-.python {
-  --t: #dcdcaa;
+  color: var(--acc);
 }

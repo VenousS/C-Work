@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Практика — C-Work</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../assets/js/lessons.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../index.html"
+        ><svg width="33" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4">
+          <path d="M12 5 2 16l10 11M20 5l10 11-10 11M19 3l-6 26" /></svg
+        >C-Work</a
+      >
+      <nav aria-label="Варианты дизайна">
+        <a href="#a">01 &nbsp; Кабинет</a><a href="#b">02 &nbsp; Учебник</a
+        ><a href="#c">03 &nbsp; Задачник</a>
+      </nav>
+      <a class="exit" href="../index.html">На сайт ↗</a>
+    </header>
+    <div class="layout">
+      <aside>
+        <details open>
+          <summary>Программа курса</summary>
+          <div id="courses"></div>
+        </details>
+        <div class="progress">
+          <div>Решено задач <strong id="score"></strong></div>
+          <progress id="progress"></progress><small>На этом устройстве</small>
+        </div>
+      </aside>
+      <main>
+        <section class="hero">
+          <div class="eyebrow"><span>◆</span> Задача дня</div>
+          <h1>Сигналы на перевале</h1>
+          <p>Маяк зажигается каждые три минуты. Узнай, сколько сигналов увидит путник за время подъёма.</p>
+          <button class="primary" id="start">Решить задачу &nbsp; →</button>
+        </section>
+        <section class="lesson">
+          <div class="eyebrow">Python &nbsp; / &nbsp; Урок 01</div>
+          <h1>Циклы: for и while</h1>
+          <p>
+            Когда известно число повторений, удобно использовать <code>for</code>. Например, маяк мигает
+            каждую третью минуту. Как узнать время каждого сигнала?
+          </p>
+          <pre><b>for</b> minute <b>in</b> range(3, 16, 3):
+    print(minute)</pre>
+          <div class="sequence">
+            <span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><s>16</s>
+          </div>
+          <p>
+            Первый сигнал прозвучит на третьей минуте. Затем каждый раз прибавляем три. Верхняя граница
+            <code>16</code> в последовательность не входит.
+          </p>
+          <a href="../python/loops.html">Весь урок и демонстрации →</a>
+        </section>
+        <section class="bank">
+          <div class="heading">
+            <h2>Задачи</h2>
+            <input id="search" type="search" placeholder="Поиск по задачам" aria-label="Поиск по задачам" />
+          </div>
+          <div class="filters">
+            <button data-lang="" class="active">Все</button><button data-lang="Python">Python</button
+            ><button data-lang="C++">C++</button
+            ><select id="difficulty" aria-label="Сложность">
+              <option value="">Любая сложность</option>
+              <option>Легко</option>
+              <option>Средне</option>
+              <option>Сложно</option>
+            </select>
+          </div>
+          <div id="items"></div>
+        </section>
+        <section id="exercise"></section>
+      </main>
+    </div>
+    <dialog>
+      <button class="close" aria-label="Закрыть">×</button>
+      <div id="popup"></div>
+    </dialog>
+  </body>
+</html>

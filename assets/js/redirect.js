@@ -1,20 +1,14 @@
-const routes = {
-  cpp: 'cpp/index.html',
-  python: 'python/index.html',
-  'python/loops': 'python/loops.html',
-  loops: 'python/loops.html',
-  'python/lists': 'python/lists.html',
-  lists: 'python/lists.html',
-  'python/functions': 'python/functions.html',
-  functions: 'python/functions.html',
-  'cpp/sorting': 'cpp/sorting.html',
-  sorting: 'cpp/sorting.html',
-  'cpp/bigo': 'cpp/bigo.html',
-  bigo: 'cpp/bigo.html',
-};
+const routes = new Map();
+for (const { url } of lessons) {
+  const [folder, slug] = url.slice(0, -5).split('/');
+  routes.set(folder, folder + '/index.html');
+  routes.set(folder + '/' + slug, url);
+  if (!routes.has(slug)) routes.set(slug, url);
+}
+
 function redirectLegacyLink() {
-  const route = location.hash.replace(/^#\/?/, '');
-  if (Object.hasOwn(routes, route)) location.replace(routes[route]);
+  const url = routes.get(location.hash.replace(/^#\/?/, ''));
+  if (url) location.replace(url);
 }
 window.addEventListener('hashchange', redirectLegacyLink);
 redirectLegacyLink();

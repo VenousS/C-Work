@@ -1,0 +1,177 @@
+.hero {
+  padding: 34px 38px;
+  border-radius: 12px;
+  background: #23252a url(../images/pass.svg) right center/auto 100% no-repeat;
+  border: 1px solid #3b3b40;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -1.3px;
+  margin: 17px 0;
+}
+h2 {
+  font-size: 26px;
+  letter-spacing: -0.7px;
+  line-height: 1.25;
+}
+.hero p {
+  max-width: 45%;
+  color: #d4d3d5;
+  line-height: 1.55;
+}
+.hero button {
+  margin-top: 24px;
+}
+.bank {
+  margin-top: 36px;
+}
+.heading input {
+  width: 215px;
+  font-size: 14px;
+}
+.filters {
+  gap: 4px;
+  margin: 18px 0;
+}
+.filters select {
+  margin-left: auto;
+}
+.row {
+  width: 100%;
+  align-items: center;
+  display: grid;
+  grid-template-columns: 18px 25px 1fr 90px 85px 12px;
+  gap: 14px;
+  text-align: left;
+  padding: 15px;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+.row strong {
+  font-weight: 600;
+}
+.status {
+  height: 15px;
+  width: 15px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  font: 12px/13px Arial;
+  text-align: center;
+}
+.done {
+  border-color: var(--good);
+  color: var(--good);
+}
+.lang,
+.arrow {
+  color: var(--muted);
+}
+.lang,
+.level {
+  font-size: 14px;
+}
+.arrow {
+  font-size: 20px;
+  line-height: 1;
+}
+.row:hover {
+  background: var(--hover);
+}
+dialog {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 32px;
+  color: inherit;
+}
+dialog {
+  width: min(92vw, 510px);
+}
+dialog::backdrop {
+  background: #0009;
+}
+.close {
+  position: absolute;
+  right: 10px;
+  top: 7px;
+  font-size: 23px;
+}
+dialog h2 {
+  margin: 20px 0 14px;
+}
+pre {
+  margin: 22px 0;
+  padding: 18px;
+  background: var(--bg);
+  font: 15px/1.7 var(--mono);
+  border-radius: 7px;
+  overflow: auto;
+}
+@media (max-width: 1200px) {
+  .hero {
+    background-position: right -70px center;
+  }
+}
+@media (max-width: 1050px) {
+  .hero {
+    background-position: right -140px center;
+  }
+  .hero p {
+    max-width: 60%;
+  }
+  .row {
+    grid-template-columns: 16px 20px 1fr 55px 58px;
+  }
+  .arrow {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 22px;
+    background-image: linear-gradient(0deg, #23252a 2%, transparent 35%), url(../images/pass.svg);
+    background-position:
+      top,
+      right -55px top;
+    background-size:
+      100% 210px,
+      auto 210px;
+  }
+  .hero .eyebrow {
+    margin-bottom: 178px;
+  }
+  .hero p {
+    max-width: none;
+  }
+  .heading input {
+    width: 45%;
+  }
+  .filters {
+    font-size: 12px;
+  }
+  .filters > * {
+    padding: 8px 5px;
+  }
+  .row {
+    grid-template-columns: 16px 1fr 58px;
+    gap: 5px 12px;
+    font-size: 14px;
+    padding: 12px 5px;
+  }
+  .row small {
+    display: none;
+  }
+  .lang {
+    grid-area: 2/2;
+    font-size: 12px;
+  }
+  dialog {
+    padding: 20px;
+  }
+}
