@@ -35,12 +35,6 @@ function createArenaScene(canvas, game, spec) {
     ctx.lineTo(a, b);
     ctx.stroke();
   }
-  function sky(a, b) {
-    const g = ctx.createLinearGradient(0, 0, 0, 280);
-    g.addColorStop(0, a);
-    g.addColorStop(1, b);
-    rect(0, 0, 640, 320, g);
-  }
   function sparks(x, y, t, color, count = 28) {
     if (t <= 0 || t >= 1) return;
     for (let i = 0; i < count; i++) {
@@ -58,23 +52,29 @@ function createArenaScene(canvas, game, spec) {
       );
     }
   }
-  function floor(y) {
-    rect(0, y, 640, 320 - y, ink);
-    for (let j = 0; j < 4; j++)
-      for (let i = -1; i < 7; i++) {
-        const x = i * 112 + (j % 2) * 56;
-        rect(x, y + j * 22, 110, 20, j ? '#252a40' : '#44455b');
-        rect(x, y + j * 22, 110, 3, j ? '#383950' : '#a48d86');
-        rect(x + 10, y + j * 22 + 8, 26, 2, '#303347');
-      }
-  }
   const stages = new Image(),
-    cast = new Image();
+    cast = new Image(),
+    props = new Image();
   let replay;
   function refresh() {
     if (replay) replay();
   }
-  stages.onload = cast.onload = refresh;
+  props.onload = stages.onload = cast.onload = refresh;
+  props.src = new URL('assets/art/props.png', siteRoot);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let clock = 0,
+    idleFrame,
+    lastDraw = 0;
+  function idle(now) {
+    if (now - lastDraw > 13 && replay) refresh();
+    idleFrame = requestAnimationFrame(idle);
+  }
+  if (canvas.isConnected && !reduced.matches) {
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(idleFrame);
+      if (entry.isIntersecting) idleFrame = requestAnimationFrame(idle);
+    }).observe(canvas);
+  }
   stages.src = new URL('assets/art/stages.png', siteRoot);
   cast.src = new URL('assets/art/cast.png', siteRoot);
   function stage(index) {
@@ -92,14 +92,16 @@ function createArenaScene(canvas, game, spec) {
     rect(0, 0, 640, 320, shade);
   }
   function sprite(index, x, y, size, dir = 1, hue = 0) {
-    if (!cast.naturalWidth) return;
-    const w = cast.naturalWidth / 4;
+    const atlas = index >= 16 ? props : cast;
+    index %= 16;
+    if (!atlas.naturalWidth) return;
+    const w = atlas.naturalWidth / 4;
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(dir, 1);
     if (hue) ctx.filter = 'hue-rotate(' + hue + 'deg)';
     ctx.drawImage(
-      cast,
+      atlas,
       (index % 4) * w + 2,
       Math.floor(index / 4) * w + 2,
       w - 4,
@@ -119,7 +121,17 @@ function createArenaScene(canvas, game, spec) {
   }
   function warrior(x, dir, attack, guard, hurt) {
     shadow(x, 249, 75);
-    sprite(hurt > 0.2 ? 3 : guard > 0.2 ? 1 : attack > 0.25 ? 2 : 0, x, 251, 178, dir, dir < 0 ? 135 : 0);
+    const pose = hurt > 0 ? 3 : guard > 0 ? 1 : 2;
+    const mix = ease(Math.max(hurt, guard, attack) * 1.6);
+    const paint = (id, opacity) => {
+      if (!opacity) return;
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      sprite(id, x, 251, 178, dir, dir < 0 ? 135 : 0);
+      ctx.restore();
+    };
+    paint(0, 1 - mix);
+    paint(pose, mix);
   }
   function duel(s, a, t) {
     stage(0);
@@ -178,23 +190,29 @@ function createArenaScene(canvas, game, spec) {
       ctx.restore();
       sparks(hit ? 430 : 239, 171, (t - 0.43) * 2, parry ? gold : red, 48);
     }
-    for (let i = 0; i < 36; i++) rect((i * 97 + 60 * t) % 640, (i * 47 + 40 * t) % 251, 6, 3, '#ffb09c');
+    for (let i = 0; i < 36; i++)
+      rect((i * 97 + 30 * clock) % 640, (i * 47 + 20 * clock) % 251, 6, 3, '#ffb09c');
   }
   function dungeon(s, a, t, next) {
     stage(1);
     const progress = a === 'light' ? ease(t * 2) : 0;
     const lift = (s.points === 5 ? 1 : next.points === 5 ? ease((t - 0.45) * 2) : 0) * 116;
-    for (let i = 0; i < 6; i++) rect(522 + i * 17, 132, 6, 116 - lift, steel);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(505, 114, 135, 138);
+    ctx.clip();
+    sprite(31, 572, 250 - lift * 1.2, 137);
+    ctx.restore();
 
     for (let i = 1; i <= 5; i++) {
       const x = 58 + i * 98,
         lit = i <= s.points || (i <= next.points && progress > 0.5);
-      const y = 135 + sin(i + t * 6.28) * 5;
+      const y = 135 + sin(i + clock * 2.8) * 5;
       rect(x - 31, 248, 62, 7, lit ? mint : '#716181');
       sprite(15, x, y + 28, 54, 1, lit ? -90 : 0);
       if (lit) {
         for (let k = 0; k < 8; k++) {
-          const phase = (k / 8 + t) % 1;
+          const phase = (k / 8 + clock * 0.6) % 1;
           rect(x + cos(k * 3 + t * PI * 2) * 22, y - 45 * phase, 3, 3, mint);
         }
       }
@@ -204,10 +222,11 @@ function createArenaScene(canvas, game, spec) {
       }
     }
     const walking = a === 'move',
-      stride = walking ? sin(t * PI * 4) : 0;
+      stride = walking ? sin(ease(t) * PI * 4) : 0;
     ctx.save();
-    ctx.translate(58 + 98 * Math.min(5, s.x + (walking ? ease(t) : 0)), 247 - Math.abs(stride) * 8);
+    ctx.translate(58 + 98 * Math.min(5, s.x + (walking ? ease(t) : 0)), 247 - stride * stride * 6);
     shadow(0, 0, 40);
+    ctx.rotate(stride * 0.08);
     sprite(5, 0, 0, 111);
     if (progress) sparks(33, -70, t, gold);
     ctx.restore();
@@ -224,7 +243,7 @@ function createArenaScene(canvas, game, spec) {
     mech(82, 226, 1, blue, second ? 0 : kick);
     mech(189, 268, 1, '#be623e', second ? kick : 0);
     const damage = fire && t > 0.48 ? next.points : s.points;
-    const y = 155 + sin(t * 6.28) * 5 + kick * 9;
+    const y = 155 + sin(clock * 2.8) * 5 + kick * 9;
     if (damage < 3) {
       ctx.save();
       ctx.translate(503 + kick * 16, y);
@@ -269,6 +288,8 @@ function createArenaScene(canvas, game, spec) {
     }
   }
   return function draw(state, action, t, next = state, power = 0) {
+    lastDraw = performance.now();
+    clock = reduced.matches ? 0 : lastDraw / 1000;
     replay = () => draw(state, action, t, next, power);
     ctx.save();
     const impact = action === 'fire' || action === 'strike' || action === 'block';
@@ -276,7 +297,7 @@ function createArenaScene(canvas, game, spec) {
       ctx.translate(sin(t * 130) * 4, cos(t * 117) * 3);
     if (spec.scene) {
       drawArenaWorld(
-        { ctx, rect, disc, line, poly, sparks, sky, floor, ease, clamp, stage, sprite, shadow },
+        { ctx, rect, disc, line, poly, sparks, ease, clamp, stage, sprite, shadow, clock },
         spec,
         state.points,
         action,

@@ -1,5 +1,5 @@
 function drawArenaWorld(brush, spec, n, action, t, payload) {
-  const { stage, sprite, shadow, ctx, rect, disc, line, poly, sparks, sky, floor, ease, clamp } = brush;
+  const { clock, stage, sprite, shadow, ctx, rect, disc, line, poly, sparks, ease, clamp } = brush;
   const { scene, goal, expected } = spec;
   const { sin, cos, PI } = Math;
   const ink = '#11182c',
@@ -59,11 +59,6 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
       x - r * 0.23,
       y - r * 0.23,
     );
-  }
-  function gem(x, y, r, c) {
-    poly(c, x - r, y, x, y - r * 1.35, x + r, y, x, y + r * 1.35);
-    poly('#16183966', x - r, y, x + r, y, x, y + r * 1.35);
-    poly(white, x - r * 0.7, y, x, y - r, x - r * 0.28, y);
   }
   function robot(x, y, c, scale = 1) {
     shadow(x, y + 46 * scale, 47 * scale);
@@ -126,18 +121,15 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
       jump = scene === 'islands';
     if (rover) {
       cosmos();
-      floor(248);
     } else landscape();
     const height = (i) => (jump && i ? 246 - expected[i - 1][1] * 32 : 238);
     for (let i = 0; i <= goal; i++) {
       const x = 68 + i * 166,
         y = height(i);
       if (jump) {
-        poly('#38273e', x - 64, y, x + 64, y, x + 9, y + 74);
-        rect(x - 63, y, 126, 10, mint);
+        sprite(22, x, y + 114, 132);
       } else {
-        rect(x + 26, 120, 7, 119, steel);
-        disc(x + 29, 117, 11, i <= count ? mint : gold);
+        sprite(23, x + 28, 239, 113);
         if (i <= count) for (let k = 1; k < 4; k++) ring(x + 29, 117, 10 * k, mint, 1);
       }
       if (i) text(label(i - 1), x, 278, i <= count ? mint : white);
@@ -162,30 +154,14 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
       rect(x - 67, 71, 134, 146, '#3f385488');
       text(i + 1, x, 103, steel);
       if (!q) continue;
-      local(x, 153 - 78 * sin(q * PI), q, () => {
+      local(x, 153 - 52 * sin(q * PI) + sin(clock * 2 + i) * 3, q, () => {
         if (scene === 'bag') {
-          if (!i) {
-            line(-23, 23, 29, -29, 12, ice);
-            line(-26, 5, -4, 27, 6, gold);
-          }
-          if (i === 1) {
-            poly(steel, -31, -29, 31, -29, 27, 16, 0, 39, -27, 16);
-            gem(0, 0, 17, gold);
-          }
-          if (i === 2) {
-            disc(0, 9, 26, red);
-            rect(-10, -29, 20, 20, white);
-            rect(-13, -34, 26, 9, gold);
-          }
+          sprite(16 + i, 0, 58, 112);
         } else if (scene === 'pets') {
           sprite(12 + i, 0, 59, 119);
         } else if (scene === 'fleet') robot(0, 2, colors[i], 0.67);
-        else if (scene === 'flasks') {
-          rect(-13, -41, 26, 43, steel);
-          disc(0, 6, 32, white);
-          disc(0, 8, 27, i ? violet : ice);
-          disc(-10, -1, 6, white);
-        } else gem(0, 0, 22 + i * 10, colors[i]);
+        else if (scene === 'flasks') sprite(19, 0, 57, 109, 1, i ? 55 : 0);
+        else sprite(15, 0, 51, 80 + i * 29, 1, 55 * i);
       });
       text(label(i), x, 260, colors[i], 21);
       if (n === i) burst(x, 150);
@@ -194,14 +170,20 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
   function orbit() {
     cosmos();
     if (scene === 'rocket') {
-      floor(260);
-      rect(225, 74, 16, 186, steel);
-      for (let i = 0; i < 4; i++) rect(230, 81 + i * 45, 70, 7, steel);
+      sprite(23, 198, 257, 115);
       const y = 235 - 62 * Math.max(0, count - 1);
       local(325, y, 1 - count * 0.113, () => {
-        if (count > 0.4)
+        if (count > 0)
           for (let i = -1; i <= 1; i++)
-            poly(i ? red : gold, i * 16 - 13, 0, i * 16 + 13, 0, i * 16, 38 + 13 * sin(30 * p + i));
+            poly(
+              i ? red : gold,
+              i * 16 - 13,
+              0,
+              i * 16 + 13,
+              0,
+              i * 16,
+              ease(count * 2) * (38 + 13 * sin(26 * clock + i)),
+            );
         sprite(11, 0, 9, 180);
       });
       for (let i = 0; i < 3; i++) {
@@ -209,22 +191,23 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
         text(label(i), 532, 120 + i * 46, white, 20);
       }
     } else if (scene === 'station') {
-      disc(340, 148, 58, steel);
-      disc(340, 148, 40, ink);
-      ring(340, 148, 29, mint, 6);
       for (let i = 0; i < 3; i++) {
-        const f = clamp(count - i),
-          a = (i * PI * 2) / 3;
-        local(340, 148, 1, () => {
-          ctx.rotate(a);
-          const x = 52 + (1 - f) * 200;
-          rect(x, -11, 110, 22, steel);
-          rect(x + 27, -41, 85, 82, '#425faf');
-          for (let j = 0; j < 5; j++) rect(x + 28 + j * 20, -41, 3, 82, ice);
-          rect(x + 28, 0, 83, 3, ice);
-          if (i === n) burst(x, 0);
+        const f = clamp(count - i);
+        const angle = (i * PI * 2) / 3 + clock * 0.12;
+        const x = (i === 1 ? 85 : 548) * (1 - f) + (320 + 84 * cos(angle)) * f;
+        const y = (68 + i * 75) * (1 - f) + (145 + 84 * sin(angle)) * f;
+        local(x, y, 1, () => {
+          ctx.rotate(angle + (1 - f) * 0.65);
+          ctx.globalAlpha = 0.72 + 0.28 * f;
+          sprite(21, 0, 43, 86);
+          if (i === n && ok) sparks(-39, 0, (t - 0.82) * 6, gold);
         });
       }
+      local(320, 145, 1, () => {
+        ctx.rotate(clock * 0.12);
+        sprite(20, 0, 49, 98);
+        ring(0, 0, 11 + sin(clock * 3) * 2, mint, 1.5);
+      });
     } else {
       const nodes = [
         [200, 210],
@@ -260,37 +243,43 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
           for (let k = 0; k < 18; k++) {
             const dx = cos(k * 2.4) * Math.sqrt(k) * 5;
             const dy = sin(k * 2.4) * Math.sqrt(k) * 4;
-            disc(xx + dx, yy + dy, (5 + k % 5) * f, dy > 4 ? '#b54677' : dy > -4 ? '#ec80a2' : '#ffc7ca');
+            disc(xx + dx, yy + dy, (5 + (k % 5)) * f, dy > 4 ? '#b54677' : dy > -4 ? '#ec80a2' : '#ffc7ca');
           }
           star(xx, yy, 7 * f, white);
         }
         if (depth < 4) for (const d of [-1, 1]) branch(xx, yy, angle + d * 0.56, depth + 1);
       }
+      ctx.save();
+      ctx.globalAlpha = 1 - ease(count - 4);
       branch(347, 248, 0, 0);
+      ctx.restore();
+      ctx.save();
+      ctx.globalAlpha = ease(count - 4);
+      sprite(27, 347, 250, 250);
+      ctx.restore();
       burst(350, 110, mint);
     } else if (scene === 'brew') {
-      disc(363, 181, 74, ink);
-      rect(274, 136, 178, 22, steel);
-      rect(281, 139, 164, 9, count > 1 ? mint : violet);
-      for (let i = 0; i < 9; i++) ring(313 + i * 13, 136 - ((i * 37 + p * 89) % 89), 5 + (i % 4), mint);
+      sprite(24, 363, 254, 175);
+      for (let i = 0; i < 9; i++) ring(313 + i * 13, 136 - ((i * 37 + clock * 38) % 89), 5 + (i % 4), mint);
       if (ok) {
-        gem(359, 20 + p * 132, 18, colors[n]);
+        sprite(15, 359, 42 + p * 96, 44 * (1 - ease((p - 0.8) * 5)), 1, n * 90);
         burst(357, 146);
       }
     } else {
       const forge = scene === 'forge';
       if (forge) {
-        rect(285, 177, 200, 30, steel);
-        rect(335, 200, 100, 45, ink);
-        line(460, 48, 415, 63 + beat * 90, 19, gold);
-        rect(365, 45 + beat * 90, 74, 38, ink);
+        sprite(25, 351, 255, 170);
+        local(440, 50 + beat * 80, 1, () => {
+          ctx.rotate(-0.8 + beat * 0.55);
+          sprite(26, 0, 62, 118, -1);
+        });
       }
       for (let i = 0; i < goal; i++) {
         const f = clamp(count - i),
           x = 280 + i * 115;
         ring(x, 129, 48, steel);
         if (f) {
-          gem(x, 129, 28 * f, colors[i]);
+          sprite(29, x, 129 + 42 * f, 84 * f, 1, i * 65);
           text(label(i), x, 234, white, 20);
         }
         if (i === n && ok) {
@@ -303,18 +292,18 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
   function dashboard() {
     lab();
     if (scene === 'terminal') {
-      rect(56, 32, 528, 217, ink);
-      rect(70, 46, 500, 186, '#183739');
+      sprite(30, 320, 298, 295);
+      rect(208, 46, 161, 130, '#183739');
       for (let i = 0; i < 3; i++) {
         text(
           '0' + (i + 1) + '   ' + (i < count ? label(i) : '••••'),
-          310,
-          98 + i * 51,
+          287,
+          79 + i * 37,
           i < count ? mint : steel,
-          31,
+          22,
         );
       }
-      rect(72, 49 + (178 * count) / 3, 496, 3, mint);
+      rect(208, 48 + (124 * count) / 3, 161, 2, mint);
     } else if (scene === 'dome') {
       robot(320, 180, gold);
       const energy = (n ? expected[n - 1][0] : 0) * (1 - p) + (ok ? expected[n][0] * p : 0);
@@ -347,15 +336,7 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
       const f = clamp(count - i);
       if (f) {
         const top = y - (1 - f) * 210;
-        rect(x, top, 96, 73, '#544d6b');
-        for (let row = 0; row < 3; row++) {
-          const split = row % 2 ? 31 : 62;
-          for (const [offset, width] of [[0, split], [split, 96 - split]]) {
-            rect(x + offset, top + row * 24, width - 2, 22, '#91899b');
-            rect(x + offset, top + row * 24, width - 2, 4, '#d4c6c1');
-            rect(x + offset, top + row * 24 + 18, width - 2, 4, '#726378');
-          }
-        }
+        sprite(28, x + 48, top + 80, 108);
         text(label(i), x + 48, top + 45, white);
         if (n === i) burst(x + 48, top + 57);
       }
@@ -370,7 +351,7 @@ function drawArenaWorld(brush, spec, n, action, t, payload) {
       for (let j = 0; j < 10; j++) rect(j * 70, y + 30, 29, 3, steel);
       const x = 80 + 445 * f;
       line(x - 60, y + 22, x + 53, y + 22, 9, colors[i]);
-      robot(x, y - 1, colors[i], 0.51);
+      robot(x, y - 1 + sin(clock * 3 + i) * 3, colors[i], 0.51);
       text(label(i), x + 71, y + 11);
       if (i === n) burst(x, y);
     }
