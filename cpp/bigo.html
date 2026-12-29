@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Big O: учим алгоритмы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="bigo.css" />
+    <script defer src="../assets/js/utils.js"></script>
+    <script defer src="interpreter.js"></script>
+    <script defer src="code-editor.js"></script>
+    <script defer src="bigo.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html">&lt; к урокам C++</a>
+      <h1>Big O: учим алгоритмы</h1>
+      <p class="mut">
+        План урока: сначала разберёмся, что такое Big O, потом посмотрим, как работают поиск и сортировка, а в
+        конце ты напишешь алгоритм сам.
+      </p>
+      <div class="card">
+        <h2>Что такое Big O</h2>
+        <p>
+          Представь, что нужно найти слово в словаре. Можно листать с первой страницы, а можно открыть словарь
+          посередине и сразу понять, в какой он половине. Оба способа найдут слово, но второй сделает гораздо
+          меньше шагов.
+        </p>
+        <p>
+          <b>Big O</b> (читается «О большое») показывает, как быстро растёт число шагов алгоритма, когда
+          растёт размер данных. Размер данных обозначают буквой <b>n</b>: это число домиков, элементов массива
+          или слов в словаре.
+        </p>
+        <p>Есть три важных договорённости:</p>
+        <ul>
+          <li>Мы считаем <b>шаги</b>, а не секунды. Секунды зависят от компьютера, шаги не зависят.</li>
+          <li>Мы смотрим на <b>худший случай</b>: клад оказался в самом последнем домике.</li>
+          <li>
+            Мелочи отбрасываем. Если алгоритм делает 3n шагов, мы всё равно пишем O(n), потому что важна форма
+            роста, а не множитель.
+          </li>
+        </ul>
+        <table class="l">
+          <tr>
+            <th>Запись</th>
+            <th>Название</th>
+            <th>Пример</th>
+            <th>Шагов при n = 1000</th>
+          </tr>
+          <tr>
+            <td>O(1)</td>
+            <td>константная</td>
+            <td>взять элемент массива по номеру</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>O(log n)</td>
+            <td>логарифмическая</td>
+            <td>бинарный поиск</td>
+            <td>около 10</td>
+          </tr>
+          <tr>
+            <td>O(n)</td>
+            <td>линейная</td>
+            <td>один цикл по всем элементам</td>
+            <td>1000</td>
+          </tr>
+          <tr>
+            <td>O(n log n)</td>
+            <td>линеарифмическая</td>
+            <td>сортировка слиянием</td>
+            <td>около 10 000</td>
+          </tr>
+          <tr>
+            <td>O(n²)</td>
+            <td>квадратичная</td>
+            <td>цикл в цикле, пузырьковая сортировка</td>
+            <td>1 000 000</td>
+          </tr>
+        </table>
+        <h3>Как оценить сложность по коду</h3>
+        <ul>
+          <li>Просто обратились к элементу по номеру: O(1).</li>
+          <li>Один цикл от 1 до n: O(n).</li>
+          <li>Цикл внутри цикла, оба до n: O(n²).</li>
+          <li>На каждом шаге отбрасываем половину данных: O(log n).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Часть 1. Поиск: забег алгоритмов</h2>
+        <p class="mut">
+          Клад спрятан в одном из домиков, они пронумерованы по порядку. Сколько шагов нужно герою, чтобы его
+          найти?
+        </p>
+        <label>Домиков: <b id="nv">16</b></label>
+        <input type="range" id="n" min="8" max="64" step="8" value="16" />
+        <div class="row" id="row1"></div>
+        <div>
+          <button id="b1">Телепорт O(1)</button>
+          <button id="b2">По очереди O(n)</button>
+          <button id="b3">Пополам O(log n)</button>
+          <button class="sec" id="bn">Спрятать клад заново</button>
+        </div>
+        <div class="stat">Шагов: <span id="steps">0</span></div>
+        <div class="mut" id="expl">Выбери алгоритм и смотри, как идёт герой</div>
+        <pre id="code">// код появится здесь</pre>
+        <table id="hist">
+          <tr>
+            <th>Алгоритм</th>
+            <th>Домиков</th>
+            <th>Шагов</th>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Игра: ты против алгоритма</h2>
+        <p class="mut">
+          Клад в одном из 32 домиков. Нажимай на номер, а я подскажу «больше» или «меньше». Попробуй уложиться
+          в 5 попыток!
+        </p>
+        <div id="game"></div>
+        <div class="msg" id="gmsg"></div>
+        <div class="stat">Попыток: <span id="att">0</span></div>
+        <button id="gnew">Новая игра</button>
+        <p class="mut">
+          Хитрость: всегда выбирай середину оставшихся домиков. Каждый раз половина отпадает. 32 → 16 → 8 → 4
+          → 2 → 1. Это и есть log₂(32) = 5.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Часть 2. Сортировка: расставь по порядку</h2>
+        <p>
+          Сортировка — это расстановка элементов по порядку, например от меньшего к большему. Она нужна, чтобы
+          работал бинарный поиск: он умеет искать только в упорядоченных данных. Способов сортировки много, мы
+          разберём два.
+        </p>
+        <h3>Пузырьковая сортировка</h3>
+        <p>
+          Идём по массиву и сравниваем двух соседей. Если левый больше правого, меняем их местами. После
+          первого прохода самый большой элемент оказывается в конце, как всплывший пузырёк. Повторяем проходы,
+          пока всё не встанет по порядку.
+        </p>
+        <pre>
+[4, 2, 5, 1]   сравниваем 4 и 2, меняем   -> [2, 4, 5, 1]
+[2, 4, 5, 1]   сравниваем 4 и 5, не меняем
+[2, 4, 5, 1]   сравниваем 5 и 1, меняем   -> [2, 4, 1, 5]
+пятёрка встала на место, начинаем новый проход</pre>
+        <p>Нужно примерно n проходов, и в каждом около n сравнений. Поэтому сложность O(n²).</p>
+        <h3>Сортировка слиянием</h3>
+        <p>
+          Две уже отсортированные кучки легко слить в одну: смотрим на первые элементы кучек и каждый раз
+          берём меньший.
+        </p>
+        <pre>[2, 4] и [1, 5]:  берём 1, потом 2, потом 4, потом 5  -> [1, 2, 4, 5]</pre>
+        <p>
+          Но откуда взять отсортированные кучки? Делим массив пополам и сортируем каждую половину тем же
+          способом. Так делим, пока в куче не останется один элемент, а один элемент уже отсортирован. Деление
+          пополам даёт log n уровней, а на каждом уровне слияние проходит по всем n элементам. Итого O(n log
+          n).
+        </p>
+        <p>
+          Для 24 столбиков разница небольшая. Но для 1000 элементов пузырёк сделает около миллиона сравнений,
+          а слияние около десяти тысяч.
+        </p>
+        <p class="mut">Запусти оба способа на одной и той же расстановке и сравни число сравнений.</p>
+        <label>Столбиков: <b id="sv">16</b></label>
+        <input type="range" id="sn" min="8" max="24" step="2" value="16" />
+        <div id="bars"></div>
+        <div>
+          <button id="sb1">Пузырьком O(n²)</button>
+          <button id="sb2">Слиянием O(n log n)</button>
+          <button class="sec" id="sbm">Перемешать</button>
+        </div>
+        <div class="stat">Сравнений: <span id="scmp">0</span></div>
+        <div class="mut" id="sexpl">Выбери сортировку и нажми кнопку.</div>
+        <pre id="scode">// код появится здесь</pre>
+        <table id="shist">
+          <tr>
+            <th>Сортировка</th>
+            <th>Столбиков</th>
+            <th>Сравнений</th>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Почему Big O так важен?</h2>
+        <label>Сколько домиков: <b id="mv">100</b></label>
+        <input type="range" id="m" min="1" max="1000" value="100" />
+        <table>
+          <tr>
+            <th>Сложность</th>
+            <th>Шагов в худшем случае</th>
+          </tr>
+          <tr>
+            <td>O(1) телепорт</td>
+            <td id="t1">1</td>
+          </tr>
+          <tr>
+            <td>O(log n) пополам</td>
+            <td id="t2"></td>
+          </tr>
+          <tr>
+            <td>O(n) по очереди</td>
+            <td id="t3"></td>
+          </tr>
+          <tr>
+            <td>O(n log n) сортировка слиянием</td>
+            <td id="t5"></td>
+          </tr>
+          <tr>
+            <td>O(n²) пузырёк, или все со всеми здороваются</td>
+            <td id="t4"></td>
+          </tr>
+        </table>
+        <p class="mut">Подвигай ползунок: O(n²) растёт очень быстро, а O(log n) почти не меняется.</p>
+        <pre>
+// O(n²): каждый здоровается с каждым
+for (int i = 0; i &lt; n; i++)
+    for (int j = 0; j &lt; n; j++)
+        cout &lt;&lt; i &lt;&lt; " жмёт руку " &lt;&lt; j &lt;&lt; "\n";</pre>
+      </div>
+      <h2 class="part-heading">Часть 3. Теперь ты программист!</h2>
+      <p class="mut">
+        Ты уже видел, как работают поиски. Теперь напиши алгоритм сам: герой пойдёт ровно так, как скажет твой
+        код.
+      </p>
+      <div class="card">
+        <div id="tabs"></div>
+        <h3 id="title"></h3>
+        <div id="task"></div>
+        <pre>
+check(i) возвращает:
+  0  — клад в доме i, ты его нашёл!
+  1  — клад в доме с БОЛЬШИМ номером (правее)
+ -1  — клад в доме с МЕНЬШИМ номером (левее)</pre>
+        <textarea maxlength="16384" id="src" spellcheck="false"></textarea>
+        <div>
+          <button id="run">Запустить</button>
+          <button class="sec" id="hint">Подсказка</button>
+          <button class="sec" id="rst">Сначала</button>
+        </div>
+        <div class="mut" id="hbox"></div>
+        <div class="row" id="row"></div>
+        <div id="log"></div>
+        <div class="res" id="out"></div>
+      </div>
+      <div class="card">
+        <h2>Урок пройден</h2>
+        <p class="mut">Выбери, что делать дальше.</p>
+        <a class="nav-link" href="index.html">К урокам C++</a>
+        <a class="nav-link" href="sorting.html">Следующий урок: Сортировка</a>
+        <a class="nav-link sec" href="../index.html">На главную</a>
+      </div>
+    </main>
+  </body>
+</html>

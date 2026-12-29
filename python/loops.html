@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Циклы: for и while</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <script defer src="../assets/js/utils.js"></script>
+    <script defer src="line-puzzle.js"></script>
+    <script defer src="loops.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html">&lt; к урокам Python</a>
+      <h1>Циклы: for и while</h1>
+      <p class="mut">
+        Цикл повторяет кусок кода столько раз, сколько нужно. Не надо писать одно и то же вручную.
+      </p>
+
+      <div class="card">
+        <h2>Зачем нужен цикл</h2>
+        <p>
+          Допустим, надо пять раз вывести слово «привет». Можно написать print пять раз подряд. А если сто
+          раз? Или тысячу? Писать это руками долго и скучно. Цикл сделает это за тебя:
+        </p>
+        <pre>
+for i in range(5):
+    print("привет")</pre>
+        <p>
+          Читается так: «для каждого i из пяти чисел напечатай привет». Переменная i по очереди становится 0,
+          1, 2, 3, 4. Значений пять, значит, и повторов пять.
+        </p>
+        <p>
+          Перед print стоит отступ из четырёх пробелов. Всё, что с отступом под for, входит в цикл. Если
+          отступ забыть, Python покажет ошибку.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>for и range</h2>
+        <p>
+          range(start, stop, step) выдаёт числа. <b>start</b> — с какого числа начать. <b>stop</b> — на каком
+          остановиться, но само это число не берётся. <b>step</b> — на сколько прибавлять каждый раз. Если
+          start и step не писать, start будет 0, а step будет 1.
+        </p>
+        <p>Подвигай ползунки и нажми «Запустить». Лягушка прыгает по тем числам, которые выдал range.</p>
+        <div class="ctl">
+          <label>start: <b id="rsv">0</b></label
+          ><input type="range" id="rs" min="0" max="10" value="0" />
+        </div>
+        <div class="ctl">
+          <label>stop: <b id="rev">12</b></label
+          ><input type="range" id="re" min="1" max="30" value="12" />
+        </div>
+        <div class="ctl">
+          <label>step: <b id="rpv">3</b></label
+          ><input type="range" id="rp" min="1" max="5" value="3" />
+        </div>
+        <pre id="rcode"></pre>
+        <div class="row" id="pyLane"></div>
+        <button id="rrun">Запустить</button>
+        <pre id="rout" class="output"></pre>
+        <div class="mut" id="rnote"></div>
+      </div>
+
+      <div class="card">
+        <h2>Игра: что напечатает цикл</h2>
+        <p>
+          Посмотри на цикл и скажи, какое число напечатается последним. Подсказка: stop в список не попадает.
+        </p>
+        <pre id="qcode"></pre>
+        <div class="ctl">
+          <input type="number" id="qans" placeholder="твой ответ" /><button id="qchk">Проверить</button
+          ><button class="sec" id="qnext">Другой пример</button>
+        </div>
+        <div class="res" id="qmsg"></div>
+        <div class="mut" id="qscore">Верных ответов подряд: 0</div>
+      </div>
+
+      <div class="card">
+        <h2>Цикл while</h2>
+        <p>
+          Слово while значит «пока». Цикл повторяется, пока условие верно. Как только условие стало неверным,
+          цикл заканчивается. Его берут, когда заранее не знаешь, сколько будет повторов. Например, копишь
+          деньги на игру: откладываешь каждый день и каждый раз смотришь, хватает ли уже.
+        </p>
+        <p>Поменяй цель и сумму в день, потом запусти.</p>
+        <div class="ctl">
+          <label>цель: <b id="wgv">100</b></label
+          ><input type="range" id="wg" min="20" max="200" step="10" value="100" />
+        </div>
+        <div class="ctl">
+          <label>в день: <b id="wdv">15</b></label
+          ><input type="range" id="wd" min="5" max="50" step="5" value="15" />
+        </div>
+        <label><input type="checkbox" id="wf" /> забыть прибавлять деньги</label>
+        <pre id="wcode"></pre>
+        <div class="pbar"><div id="pyFill"></div></div>
+        <button id="wrun">Запустить</button>
+        <pre id="wlog" class="output"></pre>
+        <div class="mut" id="wnote"></div>
+        <p>
+          Внутри while что-то обязательно должно меняться. Если деньги не прибавляются, условие всегда
+          остаётся верным, и цикл никогда не закончится. Это называется бесконечный цикл. Поставь галочку и
+          посмотри, что будет.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Игра: собери программу</h2>
+        <p>
+          Строки перемешаны. Нажимай на строки внизу, чтобы поставить их в программу по порядку. Нажми на
+          строку в программе, чтобы убрать её обратно. Следи за отступами: они часть кода.
+        </p>
+        <div class="mut">Программа:</div>
+        <div class="pzbox" id="pzAns"></div>
+        <div class="mut">Строки:</div>
+        <div class="pzbox" id="pzPool"></div>
+        <button id="pzChk">Проверить</button><button class="sec" id="pzNext">Другая задача</button>
+        <div class="res" id="pzMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Частые ошибки</h2>
+        <ul>
+          <li>Забыл двоеточие в конце строки с for или while.</li>
+          <li>Забыл отступ у строк внутри цикла.</li>
+          <li>
+            В while ничего не меняется, и цикл не заканчивается. Остановить программу можно кнопкой Stop или
+            клавишами Ctrl+C.
+          </li>
+          <li>Думаешь, что range(5) даст 1, 2, 3, 4, 5. На самом деле он даст 0, 1, 2, 3, 4.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Урок пройден</h2>
+        <p class="mut">Выбери, что делать дальше.</p>
+        <a class="nav-link" href="index.html">К урокам Python</a>
+        <a class="nav-link" href="lists.html">Следующий урок: Списки</a>
+        <a class="nav-link sec" href="../index.html">На главную</a>
+      </div>
+    </main>
+  </body>
+</html>

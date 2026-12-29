@@ -1,0 +1,35 @@
+.bars2 {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 160px;
+  margin: 14px 0;
+  padding: 8px 8px 0;
+  background: var(--code);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.bars2 .bar {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font: 11px var(--mono);
+  color: var(--mut);
+  background: var(--cell);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  transition: height 0.1s;
+}
+.bar.mv {
+  background: var(--str);
+  border-color: var(--str);
+  color: var(--accfg);
+}
+.bar.sel {
+  outline: 2px solid var(--fn);
+  outline-offset: 1px;
+}
+.bars2.pick .bar {
+  cursor: pointer;
+}

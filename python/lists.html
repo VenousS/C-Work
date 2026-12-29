@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Списки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <script defer src="../assets/js/utils.js"></script>
+    <script defer src="lists.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html">&lt; к урокам Python</a>
+      <h1>Списки</h1>
+      <p class="mut">Список хранит много значений под одним именем.</p>
+
+      <div class="card">
+        <h2>Что такое список</h2>
+        <p>
+          Представь полку с пронумерованными ячейками. В каждой лежит один предмет. Вся полка — это список.
+        </p>
+        <pre>fruits = ["яблоко", "груша", "слива"]</pre>
+        <p>
+          Номера ячеек начинаются с нуля, а не с единицы. Поэтому первый элемент — fruits[0], второй —
+          fruits[1]. Последний можно взять с конца: fruits[-1]. Сколько в списке элементов, скажет
+          len(fruits).
+        </p>
+        <pre>
+fruits[0]     # "яблоко"
+fruits[2]     # "слива"
+fruits[-1]    # "слива"
+len(fruits)   # 3</pre>
+      </div>
+
+      <div class="card">
+        <h2>Рюкзак</h2>
+        <p>
+          Напиши название предмета и нажми кнопку. Внизу видно, какую команду выполнил Python. Чтобы убрать
+          конкретный предмет, нажми на него. Над предметом написан его номер.
+        </p>
+        <div class="ctl">
+          <input type="text" id="bi" value="зелье" maxlength="14" /> <button id="badd">append</button
+          ><button id="bins">insert в начало</button><button class="sec" id="bpop">pop()</button
+          ><button class="sec" id="bclr">clear()</button>
+        </div>
+        <div class="bag" id="bag"></div>
+        <pre id="brepr"></pre>
+        <div class="res bad" id="bmsg"></div>
+        <div class="mut">Команды, которые уже выполнены:</div>
+        <pre id="blog" class="output"></pre>
+        <ul>
+          <li><b>append(x)</b> добавляет в конец.</li>
+          <li><b>insert(0, x)</b> ставит x на место с номером 0, остальные сдвигаются вправо.</li>
+          <li><b>pop()</b> убирает последний элемент и отдаёт его.</li>
+          <li><b>remove(x)</b> убирает первый элемент, равный x.</li>
+          <li><b>clear()</b> очищает список.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Игра: достань элемент</h2>
+        <p>
+          Нажми на ячейку, которую выведет print. Сверху у ячейки обычный номер, снизу номер с конца. Бывают и
+          отрицательные номера, будь внимателен.
+        </p>
+        <pre id="icode"></pre>
+        <div class="bag" id="ibox"></div>
+        <div class="res" id="imsg"></div>
+        <button id="inext">Следующий вопрос</button>
+        <div class="mut" id="iscore">Верных ответов: 0 из 0</div>
+      </div>
+
+      <div class="card">
+        <h2>Цикл for по списку</h2>
+        <p>
+          Цикл for умеет сам идти по списку. Не нужны ни range, ни номера: переменная x по очереди становится
+          каждым элементом.
+        </p>
+        <p>Впиши свои числа через запятую (не больше восьми), выбери, что считать, и запусти.</p>
+        <div class="ctl">
+          <input type="text" id="lin" maxlength="1024" value="3, 7, 2, 9, 4" />
+          <select id="lop">
+            <option value="sum">сумма</option>
+            <option value="max">максимум</option>
+            <option value="even">сколько чётных</option>
+          </select>
+        </div>
+        <pre id="lcode"></pre>
+        <div class="bag" id="lbox"></div>
+        <button id="lrun">Запустить</button>
+        <pre id="lstate" class="output"></pre>
+        <div class="res" id="lres"></div>
+      </div>
+
+      <div class="card">
+        <h2>Частые ошибки</h2>
+        <ul>
+          <li>Счёт идёт с нуля. У списка из трёх элементов номера 0, 1, 2.</li>
+          <li>
+            Если взять номер, которого нет, будет ошибка IndexError. Например, у списка из трёх элементов нет
+            numbers[3].
+          </li>
+          <li>pop() у пустого списка тоже даёт IndexError. Попробуй в рюкзаке.</li>
+          <li>remove(x) даёт ошибку ValueError, если такого элемента в списке нет.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Урок пройден</h2>
+        <p class="mut">Выбери, что делать дальше.</p>
+        <a class="nav-link" href="index.html">К урокам Python</a>
+        <a class="nav-link" href="functions.html">Следующий урок: Функции</a>
+        <a class="nav-link sec" href="../index.html">На главную</a>
+      </div>
+    </main>
+  </body>
+</html>

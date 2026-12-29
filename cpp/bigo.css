@@ -1,0 +1,20 @@
+#bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 150px;
+  margin: 14px 0;
+  padding: 8px 8px 0;
+  background: var(--code);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+#log {
+  font: 12px/1.6 var(--mono);
+  max-height: 140px;
+  overflow: auto;
+  color: var(--mut);
+}
+.part-heading {
+  margin-top: 28px;
+}

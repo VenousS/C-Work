@@ -1,0 +1,53 @@
+.fdot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+.glass {
+  display: inline-block;
+  width: 22px;
+  height: 32px;
+  border: 2px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(to bottom, transparent 18%, var(--c) 18%);
+  position: relative;
+  margin: 0 4px 4px;
+  vertical-align: bottom;
+  animation: glassIn 0.35s ease;
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  width: 3px;
+  height: 14px;
+  background: var(--mut);
+  transform: rotate(25deg);
+  border-radius: 2px;
+}
+@keyframes glassIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.keyword {
+  font: 600 12px var(--mono);
+  color: var(--acc);
+}
+#fBoxLog {
+  min-height: 48px;
+}
+#fBoxCode {
+  display: none;
+}
