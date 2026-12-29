@@ -1,0 +1,129 @@
+#arena {
+  scroll-margin-top: 85px;
+  padding: 20px;
+}
+
+#arena .arena-editor textarea[aria-invalid='true'] {
+  background-image: linear-gradient(#77313b, #77313b);
+}
+
+.arena-board {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  background: #14161f;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 18px 0;
+}
+.arena-editor {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 38px minmax(0, 1fr);
+  height: 100%;
+  min-height: 254px;
+  min-width: 0;
+}
+#arena .arena-editor :is(textarea, pre) {
+  font:
+    14px/23px Consolas,
+    monospace;
+  padding: 10px 6px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  white-space: pre;
+  tab-size: 4;
+  box-sizing: border-box;
+}
+#arena .arena-editor pre {
+  background: #20222c;
+  text-align: right;
+  color: #9498aa;
+  overflow: hidden;
+  position: relative;
+}
+#arena .arena-editor textarea {
+  width: 100%;
+  resize: none;
+  background: linear-gradient(#58432a, #58432a) 0 var(--row) / 100% 23px no-repeat #14161f;
+  color: #f8e6c9;
+  outline-offset: -2px;
+}
+.arena-screen {
+  min-width: 0;
+  background: #22242f;
+}
+.arena-screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arena-screen code,
+.arena-score {
+  display: block;
+  font:
+    14px/20px Consolas,
+    monospace;
+  padding: 6px 12px;
+  color: #edce95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.arena-screen code {
+  color: #c6dadd;
+  min-height: 52px;
+}
+.arena-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.arena-tools :is(button, select) {
+  padding: 9px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  background: #323440;
+  color: #eee;
+  border: 1px solid #494b58;
+  font: inherit;
+  font-size: 14px;
+}
+.arena-tools button.primary {
+  background: #edbd7e;
+  color: #171923;
+  font-weight: 600;
+}
+.arena-tools button:hover {
+  border-color: #edbd7e;
+}
+.arena-tools button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#arena [role='status'] {
+  white-space: pre-wrap;
+  margin-top: 12px;
+  color: #e0dace;
+  font-size: 15px;
+  max-height: 160px;
+  overflow: auto;
+}
+@media (max-width: 850px) {
+  .arena-board {
+    grid-template-columns: 100%;
+  }
+  .arena-editor {
+    height: 194px;
+    min-height: 0;
+  }
+  #arena {
+    padding: 12px;
+  }
+  .arena-tools :is(button, select) {
+    padding: 7px;
+  }
+}

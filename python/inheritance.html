@@ -2,34 +2,40 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="lesson-order" content="26" />
 <meta name="lesson-block" content="Объектно-ориентированное программирование" />
 <meta name="description" content="Наследование позволяет дочернему классу использовать и уточнять поведение базового." />
 <title>Наследование · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/platform.css?v=5450040b60fa" />
 <link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
 <link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
 <link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<link rel="stylesheet" href="../assets/css/arena.css?v=9e6f5047baf3" />
 <script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
 <script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
 <script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
 <script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
 <script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
 <script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
-<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/platform.js?v=41ce7124b65a"></script>
 <script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
 <script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
 <script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
 <script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
+<script defer src="../assets/js/arena-games.js?v=6ecb821eacc1"></script>
+<script defer src="../assets/js/arena-worlds.js?v=013d7083f4d2"></script>
+<script defer src="../assets/js/arena-art.js?v=2e147489f126"></script>
+<script defer src="../assets/js/arena.js?v=eb5cc0f1ccb8"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Наследование</h1>
-<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
+<div class="jump"><a href="#arena">Python-игра</a><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
+<section id="arena" class="lab" data-game="inheritance"></section>
 <section class="theory">
 <h2>От общего к частному</h2>
 <p>Наследование позволяет дочернему классу использовать и уточнять поведение базового. Собака является животным, поэтому ей подходит общий метод знакомства. При этом звук у неё свой. Переопределение — реализация метода с тем же именем в дочернем классе.</p>

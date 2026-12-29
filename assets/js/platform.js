@@ -218,3 +218,111 @@ function setupPlatform() {
     });
 }
 setupPlatform();
+function setupSnow() {
+  const button = document.createElement('button');
+  button.className = 'snow-switch';
+  button.type = 'button';
+  button.innerHTML =
+    '<svg width="24" height="24" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">' +
+    Array.from(
+      { length: 6 },
+      (_, i) => '<path transform="rotate(' + 60 * i + ')" d="M0 0V-10M-3 -8L0 -5L3 -8"/>',
+    ).join('') +
+    '</svg>';
+  document.querySelector('header').append(button);
+  const layer = document.createElement('canvas');
+  layer.className = 'snowfall';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+  const ctx = layer.getContext('2d');
+  let enabled = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try {
+    const saved = localStorage.getItem('cw.snow');
+    if (saved !== null) enabled = saved === 'on';
+  } catch {}
+  let flakes = [],
+    frame,
+    previous = 0;
+  function resize() {
+    layer.width = innerWidth;
+    layer.height = innerHeight;
+    flakes = Array.from({ length: Math.min(130, Math.ceil((innerWidth * innerHeight) / 12000)) }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: 0.7 + Math.random() * 2,
+      phase: Math.random() * 6,
+      vx: 0,
+      vy: 0,
+    }));
+  }
+  function animate(now) {
+    frame = requestAnimationFrame(animate);
+    if (now - previous < 32) return;
+    const dt = Math.min(0.06, (now - previous) / 1000);
+    previous = now;
+    ctx.clearRect(0, 0, layer.width, layer.height);
+    ctx.fillStyle = ctx.strokeStyle = '#e2f5ff';
+    for (const f of flakes) {
+      f.x += dt * (Math.sin(now * 0.001 + f.phase) * 14 + 6 + f.vx);
+      f.y += dt * (12 + 14 * f.r + f.vy);
+      f.vx *= 0.91;
+      f.vy *= 0.91;
+      if (f.y > innerHeight + 6) {
+        f.y = -6;
+        f.x = Math.random() * innerWidth;
+      }
+      if (f.x > innerWidth + 6) f.x = -5;
+      if (f.x < -6) f.x = innerWidth + 5;
+      ctx.globalAlpha = f.r * 0.23;
+      ctx.beginPath();
+      if (f.r > 2.42) {
+        for (let i = 0; i < 3; i++) {
+          const angle = (i * Math.PI) / 3 + now * 0.0006 + f.phase,
+            dx = 5 * Math.cos(angle),
+            dy = 5 * Math.sin(angle);
+          ctx.moveTo(f.x - dx, f.y - dy);
+          ctx.lineTo(f.x + dx, f.y + dy);
+        }
+        ctx.stroke();
+      } else {
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  function gust(event) {
+    if (!enabled) return;
+    const radius = event.type === 'pointerdown' ? 210 : 105;
+    for (const f of flakes) {
+      const dx = f.x - event.clientX,
+        dy = f.y - event.clientY,
+        d = Math.hypot(dx, dy) || 1;
+      if (d >= radius) continue;
+      const impulse = (2 * (radius - d)) / d;
+      f.vx = dx * impulse;
+      f.vy = dy * impulse;
+    }
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    layer.hidden = !enabled;
+    button.title = enabled ? 'Выключить снег' : 'Включить снег';
+    button.setAttribute('aria-label', 'Снег');
+    button.setAttribute('aria-pressed', String(enabled));
+    if (enabled && !document.hidden) frame = requestAnimationFrame(animate);
+  }
+  button.onclick = () => {
+    enabled = !enabled;
+    try {
+      localStorage.setItem('cw.snow', enabled ? 'on' : 'off');
+    } catch {}
+    sync();
+  };
+  window.addEventListener('pointermove', gust, { passive: true });
+  window.addEventListener('pointerdown', gust, { passive: true });
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', sync);
+  resize();
+  sync();
+}
+setupSnow();

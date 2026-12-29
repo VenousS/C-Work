@@ -537,3 +537,41 @@ body.tracking {
     animation: none !important;
   }
 }
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+}
+.snow-switch {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: #9297a3;
+  cursor: pointer;
+  padding: 0;
+}
+.snow-switch[aria-pressed='true'] {
+  background: #263747;
+  color: #c2e6ff;
+  border-color: #43566d;
+}
+.snow-switch:hover {
+  border-color: #b4d7ed;
+}
+@media (max-width: 370px) {
+  header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  header nav {
+    gap: 0;
+  }
+}

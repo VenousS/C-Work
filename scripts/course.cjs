@@ -68,6 +68,7 @@ for (const file of fs
     const fix = fixes.get(slug);
     const extra = 'course/' + slug + '.html';
     const activities = fs.existsSync(extra) ? read(extra) : '';
+    const styles = ['platform', 'base', 'editor', 'lab', 'arena'];
     const scripts = [
       'lessons',
       'tasks',
@@ -80,18 +81,22 @@ for (const file of fs
       'missions',
       'lab',
       'walkthrough',
+      'arena-games',
+      'arena-worlds',
+      'arena-art',
+      'arena',
     ];
     const html = `<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="lesson-order" content="${number}" />
 <meta name="lesson-block" content="${block}" />
 <meta name="description" content="${escape(theory[1].split('. ')[0])}." />
 <title>${title} · Python</title>
-${['platform', 'base', 'editor', 'lab'].map((name) => '<link rel="stylesheet" href="../assets/css/' + name + '.css" />').join('\n')}
+${styles.map((name) => '<link rel="stylesheet" href="../assets/css/' + name + '.css" />').join('\n')}
 ${scripts.map((name) => '<script defer src="../assets/js/' + name + '.js"></script>').join('\n')}
 ${slug === 'functions' ? '<link rel="stylesheet" href="functions.css" />' : ''}
 ${activities ? (slug === 'lists' ? '' : '<script defer src="line-puzzle.js"></script>') + '<script defer src="' + slug + '.js"></script>' : ''}
@@ -99,7 +104,8 @@ ${activities ? (slug === 'lists' ? '' : '<script defer src="line-puzzle.js"></sc
 <body>
 <main class="reader">
 <h1>${title}</h1>
-<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
+<div class="jump"><a href="#arena">Python-игра</a><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
+<section id="arena" class="lab" data-game="${slug}"></section>
 <section class="theory">
 ${paragraphs(theory.slice(0, 2).join('\n'))}
 </section>
