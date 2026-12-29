@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Объектно-ориентированное программирование" />
 <meta name="description" content="Специальные методы с двумя подчёркиваниями с обеих сторон позволяют классу участвовать в протоколах языка." />
 <title>Магические методы · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Магические методы</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Обычные операции для своих объектов</h2>
 <p>Специальные методы с двумя подчёркиваниями с обеих сторон позволяют классу участвовать в протоколах языка. Это похоже на стандартный разъём: если класс реализует нужный метод, знакомые функции и операторы знают, как с ним работать.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Почему два билета равны</h2>
+<template>{&quot;title&quot;:&quot;Почему два билета равны&quot;,&quot;code&quot;:&quot;class Ticket:\n    def __init__(self, seat):\n        self.seat = seat\n    def __eq__(self, other):\n        return isinstance(other, Ticket) and self.seat == other.seat\na = Ticket(12)\nb = Ticket(12)\nprint(a is b, a == b)&quot;,&quot;steps&quot;:[{&quot;line&quot;:6,&quot;state&quot;:&quot;Билет A:место 12&quot;,&quot;comment&quot;:&quot;Первый экземпляр создан. В этой упрощённой модели есть только номер места. Для настоящего билета пришлось бы учесть также сеанс и зал.&quot;},{&quot;line&quot;:7,&quot;state&quot;:&quot;Билет A:12;Билет B:12&quot;,&quot;comment&quot;:&quot;Конструктор вызван дважды. Это два самостоятельных объекта с одинаковым состоянием. Такое различие важно для проверки is.&quot;},{&quot;line&quot;:8,&quot;state&quot;:&quot;a is b:False&quot;,&quot;comment&quot;:&quot;Проверка идентичности спрашивает, один ли это объект. Её поведение не меняется от определения __eq__. Вторая часть выражения выполняется отдельно.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;Тип:Ticket;Места:12 == 12&quot;,&quot;comment&quot;:&quot;Для == запускается сравнение по смыслу. Сначала проверяется тип второго объекта. Если тип не подходит, and не вычисляет правую часть, и обращение к отсутствующему seat не происходит.&quot;},{&quot;line&quot;:8,&quot;state&quot;:&quot;Экран:False True&quot;,&quot;comment&quot;:&quot;Одинаковое место даёт равенство по выбранному правилу. Замени второй номер на 13. Объясни, почему первое значение при этом осталось прежним.&quot;}],&quot;question&quot;:&quot;Какой метод определяет поведение a &lt; b?&quot;,&quot;answers&quot;:[&quot;__lt__&quot;,&quot;__eq__&quot;,&quot;__len__&quot;],&quot;explain&quot;:&quot;Для упорядочивания нужен критерий «меньше». У билетов им может быть номер места. Одного равенства недостаточно, чтобы определить порядок сортировки.&quot;}</template>
+</section>
+<section class="theory">
 <p>__str__ даёт строку для человека, __repr__ — полезное представление для отладки. Когда печатается список объектов, у элементов обычно виден repr. __len__ задаёт неотрицательную целую длину. __eq__ отвечает за ==, __lt__ — за &lt; и порядок при sorted().</p>
 <h2>Перегрузка сложения</h2>
 <p>Запись a + b вызывает механизм сложения через __add__. Определи для своего типа осмысленное действие. Две стопки можно объединить в новую, сохранив исходные. Если операция не подходит для второго объекта, верни NotImplemented, чтобы Python мог попробовать другой вариант.</p>
@@ -62,8 +71,21 @@ print(sorted([a, b]))</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Сумма печатается как «Блоков: 7», а внутри списка видны Stack(2) и Stack(5). Измени размер второй стопки на 5. Равенство теперь определяется содержимым, хотя экземпляры разные.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Длина в виде строки</h2>
+<p>len(Box(5)) должна вернуть целое число. Сейчас число превращается в текст и встроенная функция отклоняет результат. Исправь протокол.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">class Box:
+    def __init__(self, n):
+        self.n = n
+    def __len__(self):
+        return str(self.n)</textarea>
+<template>[[&quot;&quot;,&quot;len(Box(5))&quot;,&quot;5&quot;],[&quot;&quot;,&quot;len(Box(0))&quot;,&quot;0&quot;]]</template>
+<details><summary>Подсказка</summary><p>За текстовое представление отвечает __str__. Для длины требуется неотрицательное целое число.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Шагомер</h2>
 <p>Определи сложение двух Step. Результат — новый Step с суммой расстояний. Метод __str__ должен выдавать, например, «7 м». Исходные значения не меняй.</p>

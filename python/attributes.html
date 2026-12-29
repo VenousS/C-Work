@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Объектно-ориентированное программирование" />
 <meta name="description" content="Атрибут класса хранится на самом классе." />
 <title>Атрибуты экземпляра и класса · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Атрибуты экземпляра и класса</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Что общее у всех роботов</h2>
 <p>Атрибут класса хранится на самом классе. Атрибут экземпляра принадлежит конкретному объекту. Представь табло завода и наклейку с серийным номером на корпусе. Число выпущенных машин меняется на табло, а номер каждого корпуса остаётся прежним.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Общая частота связи</h2>
+<template>{&quot;title&quot;:&quot;Общая частота связи&quot;,&quot;code&quot;:&quot;class Radio:\n    channel = 1\na = Radio()\nb = Radio()\na.channel = 7\nRadio.channel = 3\nprint(a.channel, b.channel)&quot;,&quot;steps&quot;:[{&quot;line&quot;:2,&quot;state&quot;:&quot;Radio.channel:1&quot;,&quot;comment&quot;:&quot;Создан атрибут класса. Он хранит общую настройку радиостанций, пока конкретная станция не получила собственное значение.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;a.__dict__:{};a.channel:1&quot;,&quot;comment&quot;:&quot;В экземпляре нет записи channel. Для такого обычного атрибута поиск продолжится в классе. Чтение ещё не создало копию настройки.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;a.channel:1;b.channel:1&quot;,&quot;comment&quot;:&quot;У обеих станций пустые словари экземпляров. Каждое чтение channel получает одно и то же значение из класса.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;a.__dict__:{channel = 7};b.channel:1&quot;,&quot;comment&quot;:&quot;Запись через a создаёт отдельное поле. Значение класса остаётся 1. Внешне запись и чтение выглядят похожими, но место хранения изменилось.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;Radio.channel:3;a.channel:7;b.channel:3&quot;,&quot;comment&quot;:&quot;Теперь меняется общий канал. Для b продолжает работать поиск в классе. У a есть более близкое значение, поэтому новая настройка на него не влияет.&quot;},{&quot;line&quot;:7,&quot;state&quot;:&quot;Экран:7 3&quot;,&quot;comment&quot;:&quot;Попробуй del a.channel и снова выведи a.channel. Локальная настройка исчезнет, и станет видна общая. Так можно отличить собственное поле от доступного через класс.&quot;}],&quot;question&quot;:&quot;Что находится в b.__dict__ в конце программы?&quot;,&quot;answers&quot;:[&quot;Пустой словарь&quot;,&quot;Канал 1&quot;,&quot;Канал 3&quot;],&quot;explain&quot;:&quot;У b свойство лишь читали. В этом примере запись шла в a и в Radio. Пустой словарь экземпляра не означает, что объект лишён доступных атрибутов.&quot;}</template>
+</section>
+<section class="theory">
 <p>Для обычного атрибута Python ищет значение у экземпляра, затем в классе и его предках. Присваивание self.count = 1 создаст собственный атрибут и скроет общий. Чтобы обновить общий счётчик, явно укажи Robot.count.</p>
 <h2>Общий список инструментов</h2>
 <p>Если написать tools = [] в теле класса, вызов a.tools.append изменит список, доступный и через b. Для отдельного рюкзака создавай self.tools = [] в __init__. У обычного экземпляра __dict__ показывает его собственные атрибуты. В отличие от фиксированного набора полей обычной структуры C++, в Python часто можно добавить атрибут уже после создания. Классы с __slots__ могут это ограничивать.</p>
@@ -53,8 +62,20 @@ print(a.__dict__, b.__dict__)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Ключ виден второму роботу, а цвет есть только у первого. Перенеси строку tools = [] в __init__, добавив self. перед tools. Теперь сравни содержимое обоих словарей экземпляров.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Инвентарь на весь класс</h2>
+<p>Все игроки видят находки друг друга. Измени Player так, чтобы у каждого экземпляра был свой список tools.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">class Player:
+    tools = []
+    def take(self, item):
+        self.tools.append(item)</textarea>
+<template>[[&quot;a=Player(); b=Player(); a.take(3)&quot;,&quot;(a.tools,b.tools)&quot;,&quot;([3],[])&quot;],[&quot;a=Player(); b=Player()&quot;,&quot;a.tools is b.tools&quot;,&quot;False&quot;]]</template>
+<details><summary>Подсказка</summary><p>Пустой список нужно создавать при каждом вызове конструктора. Проверь, где выполняется выражение [].</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Личные карманы</h2>
 <p>При создании каждого Scout увеличивай Scout.count. Дай каждому разведчику собственный пустой список items. Создание второго объекта не должно стирать данные первого.</p>

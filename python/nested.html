@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Старт и базовый синтаксис" />
 <meta name="description" content="Цикл внутри другого цикла называют вложенным." />
 <title>Вложенные циклы и базовые алгоритмы · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Вложенные циклы и базовые алгоритмы</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Ряд за рядом</h2>
 <p>Цикл внутри другого цикла называют вложенным. Представь зал с тремя рядами по четыре места. Внешний цикл выбирает ряд, внутренний заново обходит места от 1 до 4. Всего получится 3 × 4 проверки. Если размеры равны n, число проверок растёт как n².</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Самая холодная станция</h2>
+<template>{&quot;title&quot;:&quot;Самая холодная станция&quot;,&quot;code&quot;:&quot;data = [[-4, -2], [-7, -3]]\ncold = data[0][0]\nfor row in data:\n    for t in row:\n        if t &lt; cold:\n            cold = t\nprint(cold)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;Север:−4, −2;Юг:−7, −3&quot;,&quot;comment&quot;:&quot;У каждой станции по два измерения. Один внешний шаг выбирает целую строку. Внутренние шаги перебирают только значения этой строки.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;cold:−4&quot;,&quot;comment&quot;:&quot;Начальный рекорд берём из данных. Так в ответ не сможет попасть температура, которой никогда не измеряли. Для пустого набора понадобилось бы отдельное решение.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;t:−4;cold:−4&quot;,&quot;comment&quot;:&quot;Первое измерение равно рекорду. Условие строгое, поэтому обновление не требуется.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;t:−2;cold:−4&quot;,&quot;comment&quot;:&quot;Число −2 правее −4 на числовой прямой. Минимум остаётся прежним. Внутренний цикл заканчивается и внешний выбирает другую станцию.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;t:−7;cold:−7&quot;,&quot;comment&quot;:&quot;Новое измерение меньше прежнего минимума. После присваивания cold хранит наименьшее из всех уже увиденных значений.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;t:−3;cold:−7&quot;,&quot;comment&quot;:&quot;Последняя температура не меняет рекорд. Всего проверили четыре элемента, хотя переменная cold изменилась в цикле только один раз.&quot;},{&quot;line&quot;:7,&quot;state&quot;:&quot;Экран:−7&quot;,&quot;comment&quot;:&quot;Чтобы искать максимум, поменяй знак сравнения. Проверь обе версии на наборе из одинаковых значений и наборе с единственным измерением.&quot;}],&quot;question&quot;:&quot;Если искать максимум, ошибочно начав с 0, что получится для этих данных?&quot;,&quot;answers&quot;:[&quot;0&quot;,&quot;−2&quot;,&quot;−7&quot;],&quot;explain&quot;:&quot;Ни одна отрицательная температура не больше нуля. Ложный начальный рекорд так и останется в ответе. Начинать с первого элемента надёжнее.&quot;}</template>
+</section>
+<section class="theory">
 <p>Сумму начинают с нуля, произведение с единицы: эти значения не изменяют первый результат. Чтобы найти минимум или максимум в непустом наборе, бери первый элемент за начальный рекорд. Ноль даст неверный максимум для набора из одних отрицательных чисел. Для подсчёта подходящих мест увеличивай счётчик только при выполнении условия.</p>
 <h2>Поиск с запасным выходом</h2>
 <p>Блок else у цикла выполняется при обычном завершении без break, даже когда элементов не было. Это удобно для сообщения «не найдено». Вложенный break прекращает только внутренний поиск.</p>
@@ -54,8 +63,20 @@
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>В первом ряду произведение не достигает 6. Во втором подходит третье место, в третьем — второе. Перенеси total = 0 перед внешним циклом и сравни накопительный итог с суммой отдельного ряда.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Склад посчитал только последний ряд</h2>
+<p>В каждом ряду находится несколько коробок. Числа задают количество деталей в каждой коробке. Найди, почему total хранит сумму только последнего ряда, и исправь код.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">for row in boxes:
+    total = 0
+    for value in row:
+        total += value</textarea>
+<template>[[&quot;boxes=[[1,2],[5]]&quot;,&quot;total&quot;,&quot;8&quot;],[&quot;boxes=[[3],[]]&quot;,&quot;total&quot;,&quot;3&quot;],[&quot;boxes=[]&quot;,&quot;total&quot;,&quot;0&quot;]]</template>
+<details><summary>Подсказка</summary><p>Спроси себя, сколько раз нужно обнулять общий счётчик. Для пустого склада результат тоже должен существовать.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Шахматный зал</h2>
 <p>В прямоугольнике rows на cols клетки пронумерованы с 1 по обеим осям. Закрашены клетки с чётной суммой номеров ряда и столбца. Двумя циклами посчитай их в count.</p>

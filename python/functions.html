@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Функции" />
 <meta name="description" content="Функция объединяет действия под именем." />
 <title>Основы функций · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
-<link rel="stylesheet" href="functions.css" />
-<script defer src="line-puzzle.js"></script><script defer src="functions.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
+<link rel="stylesheet" href="functions.css?v=7af34fc7caa8" />
+<script defer src="line-puzzle.js?v=6a030521b46d"></script><script defer src="functions.js?v=7edf3ab23ef1"></script>
 </head>
 <body>
 <main class="reader">
 <h1>Основы функций</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Контракт функции</h2>
 <p>Функция объединяет действия под именем. Удобно заранее договориться, какие данные она получает, что делает и что возвращает. Это её контракт. В определении def travel(speed, time) имена speed и time — параметры. В вызове travel(6, 3) числа 6 и 3 — аргументы.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Куда пропал ответ</h2>
+<template>{&quot;title&quot;:&quot;Куда пропал ответ&quot;,&quot;code&quot;:&quot;def show(x):\n    print(x * 2)\ndef give(x):\n    return x * 2\na = show(4)\nb = give(4)\nprint(a, b)&quot;,&quot;steps&quot;:[{&quot;line&quot;:5,&quot;state&quot;:&quot;Вызов:show(4);x:4&quot;,&quot;comment&quot;:&quot;После двух определений Python дошёл до присваивания. Прежде чем связать a с результатом, нужно выполнить тело show. Вызов временно получает собственное имя x.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;Экран:8;Результат:None&quot;,&quot;comment&quot;:&quot;Восьмёрку видит человек. Вызов print завершается, а в show больше нет строк. Достигнув конца без return, функция возвращает None.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;a:None;Вызов:give(4)&quot;,&quot;comment&quot;:&quot;Переходим ко второму вычислению. Выражение то же, но теперь нам нужен результат для дальнейших действий программы.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;x:4;Возврат:8&quot;,&quot;comment&quot;:&quot;return завершает функцию и передаёт число месту вызова. В этот момент новой строки в консоли не появляется.&quot;},{&quot;line&quot;:7,&quot;state&quot;:&quot;a:None;b:8;Экран:None 8&quot;,&quot;comment&quot;:&quot;С числом b можно складывать и умножать. Попытка прибавить единицу к a даст TypeError. При отладке отличай напечатанный текст от значения выражения.&quot;}],&quot;question&quot;:&quot;Что выведет print(give(4) + 1)?&quot;,&quot;answers&quot;:[&quot;9&quot;,&quot;8 и затем 9&quot;,&quot;None&quot;],&quot;explain&quot;:&quot;give вернёт число 8 без печати. Затем выполняется сложение. Только внешний print выводит результат 9.&quot;}</template>
+</section>
+<section class="theory">
 <p>Определение создаёт функцию, но тело запускается только при вызове. return завершает вызов и отдаёт результат вызывающему коду. print выводит текст на экран. Если функция дошла до конца без return, её результат равен None.</p>
 </section>
 <section class="lab" id="experiment">
@@ -46,8 +55,18 @@ print(both_ways + 2)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>В одном направлении пройдено 18 км, туда и обратно — 36. Ещё два километра прибавляются уже снаружи. Если вместо return только напечатать числа, распаковать None в два имени не получится.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Ответ виден только на экране</h2>
+<p>Функция perimeter должна вернуть периметр прямоугольника. Код печатает правильное число, но другая функция не может им воспользоваться. Исправь передачу результата.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">def perimeter(a, b):
+    print(2 * (a + b))</textarea>
+<template>[[&quot;&quot;,&quot;perimeter(2,3)&quot;,&quot;10&quot;],[&quot;&quot;,&quot;perimeter(4,4) + 1&quot;,&quot;17&quot;]]</template>
+<details><summary>Подсказка</summary><p>Проверь, что получит переменная p при присваивании p = perimeter(2, 3). Нужен оператор выхода с результатом.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Сдача</h2>
 <p>Напиши change(amount), которая возвращает пару из количества полных десятков и оставшихся единиц. Не печатай ответ внутри функции.</p>

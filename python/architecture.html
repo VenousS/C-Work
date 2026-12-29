@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Объектно-ориентированное программирование" />
 <meta name="description" content="Архитектура описывает части программы, их обязанности и связи." />
 <title>Архитектура проекта на классах · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Архитектура проекта на классах</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Разделяем причины изменений</h2>
 <p>Архитектура описывает части программы, их обязанности и связи. Представь склад: карточка товара хранит остаток, сотрудник выдачи применяет правила, кассир сообщает результат. Изменение формата сообщения не должно менять расчёт остатка.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Покупка последнего места</h2>
+<template>{&quot;title&quot;:&quot;Покупка последнего места&quot;,&quot;code&quot;:&quot;class SoldOut(Exception):\n    pass\ndef sell(free):\n    if free &lt; 1:\n        raise SoldOut(\&quot;Мест нет\&quot;)\n    return free - 1\nfree = 1\ntry:\n    free = sell(free)\n    free = sell(free)\nexcept SoldOut as error:\n    print(error, free)&quot;,&quot;steps&quot;:[{&quot;line&quot;:7,&quot;state&quot;:&quot;Свободно:1&quot;,&quot;comment&quot;:&quot;Назовём контракт операции. Если есть хотя бы одно место, вернём новый остаток. Иначе сообщим о невозможности продажи. Код интерфейса решит, какой текст показать.&quot;},{&quot;line&quot;:9,&quot;state&quot;:&quot;Первая продажа:1 место&quot;,&quot;comment&quot;:&quot;Вычисление правой части происходит до присваивания. Пока sell работает, внешнее значение free остаётся прежним.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;Результат:0&quot;,&quot;comment&quot;:&quot;Проверка free &lt; 1 дала False. Возвращаем ноль. Это нормальный результат: последнее место успешно продано, и остаток обновился.&quot;},{&quot;line&quot;:10,&quot;state&quot;:&quot;Вторая продажа:0 мест&quot;,&quot;comment&quot;:&quot;Повторно вызываем функцию с новым остатком. Нельзя позволить ей получить −1: тогда модель обещала бы продать несуществующий билет.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;Исключение:SoldOut;Свободно:0&quot;,&quot;comment&quot;:&quot;raise прекращает обычное выполнение. Значение из второго вызова не вернулось, поэтому присваивание не состоялось. Управление передаётся подходящему обработчику.&quot;},{&quot;line&quot;:12,&quot;state&quot;:&quot;Экран:Мест нет 0&quot;,&quot;comment&quot;:&quot;Интерфейс показал понятное сообщение. Исключения других типов не скрыты. Замени начальный запас на 2 и добавь print после блока try/except, чтобы увидеть успешный итог.&quot;}],&quot;question&quot;:&quot;Почему здесь не следует перехватывать вообще все ошибки?&quot;,&quot;answers&quot;:[&quot;Можно скрыть ошибку программы&quot;,&quot;Исключения всегда завершают Python&quot;,&quot;Тогда нельзя вызвать print&quot;],&quot;explain&quot;:&quot;Отсутствие мест — ожидаемая ситуация. Опечатка в имени или неверный тип требуют исправления кода. Отдельный тип исключения позволяет различить эти случаи.&quot;}</template>
+</section>
+<section class="theory">
 <p>Для небольшого приложения можно вынести Item в models.py, логику выдачи в stock.py, а запуск и печать в main.py. В stock.py класс подключают строкой from models import Item. Пусть main знает про склад, а склад ничего не знает о кнопках интерфейса. В тренажёре все части находятся в одном файле, чтобы их было удобно запускать.</p>
 <h2>Данные и ошибки</h2>
 <p>Декоратор @dataclass по аннотированным полям создаёт в том числе __init__, __repr__ и сравнение на равенство. Это удобно для записей с данными. Для личного списка используй field(default_factory=list). Собственное исключение class OutOfStock(Exception) помогает отличить нехватку товара от других ошибок. raise сообщает о проблеме, а except обрабатывает именно ожидаемый случай.</p>
@@ -67,8 +76,33 @@ print(part)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>После первой выдачи остался один датчик. Вторая выдача отклонена до списания. Замени 5 на 1, затем на 0. Почему ValueError не перехватывается? Это отдельная ситуация, для которой интерфейс может показать другое сообщение.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Списание до проверки</h2>
+<p>При недостатке средств должен возникнуть NoMoney, а баланс должен остаться прежним. Перемести проверку так, чтобы ошибка не оставляла объект в испорченном состоянии.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">class NoMoney(Exception):
+    pass
+
+class Wallet:
+    def __init__(self, balance):
+        self.balance = balance
+    def pay(self, amount):
+        self.balance -= amount
+        if self.balance &lt; 0:
+            raise NoMoney()
+
+def try_pay(wallet, amount):
+    try:
+        wallet.pay(amount)
+    except NoMoney:
+        return wallet.balance
+    return wallet.balance</textarea>
+<template>[[&quot;&quot;,&quot;try_pay(Wallet(4), 6)&quot;,&quot;4&quot;],[&quot;&quot;,&quot;try_pay(Wallet(9), 3)&quot;,&quot;6&quot;],[&quot;&quot;,&quot;Wallet(1).pay(2)&quot;,&quot;!NoMoney&quot;]]</template>
+<details><summary>Подсказка</summary><p>Сначала сравни сумму с текущим остатком. Лишь после успешной проверки меняй поле. В случае отказа проверь и исключение, и значение после него.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Бронирование</h2>
 <p>Допиши reserve(ticket, n) для положительного n. Если мест хватает, уменьши ticket.free на n и верни остаток. Иначе подними NoSeats, не меняя объект.</p>

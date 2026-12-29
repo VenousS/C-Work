@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Старт и базовый синтаксис" />
 <meta name="description" content="Ветвление выбирает действия по значению условия." />
 <title>Условия · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Условия</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Развилка на маршруте</h2>
 <p>Ветвление выбирает действия по значению условия. if открывает первую проверку, elif проверяет следующую возможность, если предыдущие не подошли, else обрабатывает всё остальное. Выполняется только одна ветвь цепочки. Два самостоятельных if могут сработать оба.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Кому выдавать медаль</h2>
+<template>{&quot;title&quot;:&quot;Кому выдавать медаль&quot;,&quot;code&quot;:&quot;score = 85\nif score &gt;= 90:\n    medal = \&quot;золото\&quot;\nelif score &gt;= 70:\n    medal = \&quot;серебро\&quot;\nelse:\n    medal = \&quot;бронза\&quot;\nprint(medal)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;score:85&quot;,&quot;comment&quot;:&quot;Перед проверкой определим границы. На золото нужно хотя бы 90, на серебро хотя бы 70. Условия пересекаются: обладатель 95 очков удовлетворяет обоим.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;score:85;85 ≥ 90:False&quot;,&quot;comment&quot;:&quot;Первая проверка ложна. Всё тело с отступом под if пропускается, переменная medal пока не получила значения.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;85 ≥ 70:True&quot;,&quot;comment&quot;:&quot;Дошли до elif. Уже известно, что результат меньше 90. Поэтому вторую границу сверху можно не писать.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;medal:серебро&quot;,&quot;comment&quot;:&quot;Выбрана первая подходящая ветвь. После неё управление перейдёт за всю цепочку. Бронза не перезапишет уже выбранное серебро.&quot;},{&quot;line&quot;:8,&quot;state&quot;:&quot;Экран:серебро&quot;,&quot;comment&quot;:&quot;Замени elif на отдельный if и поставь 95. Появятся два независимых решения. Второе перезапишет первое и покажет, зачем понадобился elif.&quot;}],&quot;question&quot;:&quot;Какую медаль получит участник ровно с 90 очками в исходном коде?&quot;,&quot;answers&quot;:[&quot;Золото&quot;,&quot;Серебро&quot;,&quot;Бронзу&quot;],&quot;explain&quot;:&quot;Сравнение &gt;= включает равенство. При проектировании порогов проверяй число перед границей, саму границу и число сразу после неё.&quot;}</template>
+</section>
+<section class="theory">
 <p>Для проверки чётности сравни n % 2 с нулём. Если решение зависит ещё и от знака, помести второй if внутрь первого. Вложенное условие похоже на вторую дверь, до которой можно дойти только через первую. Для короткого выбора значения подойдёт выражение &quot;чётное&quot; if n % 2 == 0 else &quot;нечётное&quot;.</p>
 <h2>Калькулятор с защитой</h2>
 <p>В Python 3.10 появился match. Он сопоставляет значение с образцами case по порядку. Образец _ подходит ко всему оставшемуся. Для диапазонов обычно проще if, для фиксированного набора знаков удобно сопоставление.</p>
@@ -57,8 +66,22 @@ print(&quot;чётное&quot; if a % 2 == 0 else &quot;нечётное&quot;)<
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Проверь деление при b = 0, затем подставь знак % и добавь для него case с проверкой делителя. Измени a на 13. Обрати внимание, что вывод чётности происходит при любом знаке операции.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Двойной тариф</h2>
+<p>За поездку дети младше 7 лет платят 0, дети от 7 до 15 включительно — 30, остальные — 60. Сейчас даже трёхлетний пассажир платит 30. Исправь ветвление.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">if age &lt; 7:
+    price = 0
+if age &lt; 16:
+    price = 30
+else:
+    price = 60</textarea>
+<template>[[&quot;age=3&quot;,&quot;price&quot;,&quot;0&quot;],[&quot;age=7&quot;,&quot;price&quot;,&quot;30&quot;],[&quot;age=15&quot;,&quot;price&quot;,&quot;30&quot;],[&quot;age=16&quot;,&quot;price&quot;,&quot;60&quot;]]</template>
+<details><summary>Подсказка</summary><p>Выполни вручную обе проверки для возраста 3. После первой цена уже правильная. Нужно сделать так, чтобы вторая проверка её не переписала.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Високосный год</h2>
 <p>Запиши в leap логическое значение. Год високосный, если делится на 4, кроме кратных 100. Но кратные 400 всё же високосные. Проверь разницу между 1900 и 2000.</p>

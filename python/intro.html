@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Старт и базовый синтаксис" />
 <meta name="description" content="Программа — точная последовательность команд." />
 <title>Введение и окружение · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Введение и окружение</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Как текст превращается в действие</h2>
 <p>Программа — точная последовательность команд. Представь, что ты даёшь указания диктору на вокзале. Слова в кавычках он произносит, а команду «объяви» вслух не читает. В Python роль диктора играет функция print().</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Пульт запуска ракеты</h2>
+<template>{&quot;title&quot;:&quot;Пульт запуска ракеты&quot;,&quot;code&quot;:&quot;print(\&quot;Три\&quot;)\nprint(\&quot;Два\&quot;)\n# Проверяем связь\nprint(\&quot;Один\&quot;, \&quot;Старт!\&quot;, sep=\&quot;… \&quot;)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;Экран:Три&quot;,&quot;comment&quot;:&quot;Первая строка — вызов функции. Кавычки указывают, где начинается и заканчивается текст. На экран попадает только слово, без кавычек. После него print переводит курсор на новую строку.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;Строка 1:Три;Строка 2:Два&quot;,&quot;comment&quot;:&quot;Второй вызов добавляет сообщение ниже предыдущего. Заметь, что перед словом «Два» не нужен специальный символ перехода. Такое поведение задаёт параметр end, который по умолчанию равен переводу строки.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Строка 1:Три;Строка 2:Два;Строка 3:Один… Старт!&quot;,&quot;comment&quot;:&quot;Строка с решёткой пропущена. В последнем вызове два сообщения. Между ними print вставляет разделитель sep. Когда его не задают явно, используется один пробел. Попробуй заменить многоточие на три дефиса.&quot;}],&quot;question&quot;:&quot;Что появится после print(\&quot;А\&quot;, \&quot;Б\&quot;, sep=\&quot;\&quot;)?&quot;,&quot;answers&quot;:[&quot;АБ&quot;,&quot;А Б&quot;,&quot;А, Б&quot;],&quot;explain&quot;:&quot;Пустой разделитель склеивает части вплотную. Запятая в коде отделяет аргументы и сама на экран не попадает. Сравни с print(\&quot;А, Б\&quot;), где запятая внутри кавычек.&quot;}</template>
+</section>
+<section class="theory">
 <p>Язык задаёт правила записи, интерпретатор выполняет программу. Обычно перед запуском C++ компилятор переводит исходники в машинный код. В CPython тоже есть компиляция: сначала получается промежуточный байт-код, затем его выполняет виртуальная машина. Отдельно собирать исполняемый файл новичку не приходится.</p>
 <h2>Первый запуск</h2>
 <p>На компьютере установи Python 3 с python.org/downloads. В Windows проверь версию командой py --version, в macOS или Linux — python3 --version. Если команда не найдена, проверь установку и перезапусти терминал. В тренажёре ниже установка не нужна.</p>
@@ -49,8 +58,19 @@ print(&quot;Конец связи&quot;)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>За знаком # идёт комментарий. Четыре пробела объединяют строки в блок вместо фигурных скобок C++. Замени True на False. Две строки внутри блока исчезнут, а последнее сообщение останется. Удали отступ только перед строкой про путь и проверь свою догадку.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Пропал отступ</h2>
+<p>Табло должно показать слово «Посадка» только при открытой двери, а «Готово» — всегда. Почини отступ. Проверка запустит код дважды, с разными значениями door_open.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">if door_open:
+print(&quot;Посадка&quot;)
+print(&quot;Готово&quot;)</textarea>
+<template>[[&quot;door_open=True&quot;,&quot;OUTPUT&quot;,&quot;\&quot;Посадка\\nГотово\&quot;&quot;],[&quot;door_open=False&quot;,&quot;OUTPUT&quot;,&quot;\&quot;Готово\&quot;&quot;]]</template>
+<details><summary>Подсказка</summary><p>Внутри if должна быть хотя бы одна строка с отступом. Чтобы следующее сообщение появилось независимо от условия, вернись к левому краю.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Радиосвязь</h2>
 <p>Выведи на первой строке «База», на второй — «Старт 3». Кавычки выводить не нужно. Используй два вызова print().</p>

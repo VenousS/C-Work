@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Объектно-ориентированное программирование" />
 <meta name="description" content="Наследование позволяет дочернему классу использовать и уточнять поведение базового." />
 <title>Наследование · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Наследование</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>От общего к частному</h2>
 <p>Наследование позволяет дочернему классу использовать и уточнять поведение базового. Собака является животным, поэтому ей подходит общий метод знакомства. При этом звук у неё свой. Переопределение — реализация метода с тем же именем в дочернем классе.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Настройка курьерского дрона</h2>
+<template>{&quot;title&quot;:&quot;Настройка курьерского дрона&quot;,&quot;code&quot;:&quot;class Drone:\n    def __init__(self, name):\n        self.name = name\nclass Cargo(Drone):\n    def __init__(self, name, kg):\n        super().__init__(name)\n        self.kg = kg\nd = Cargo(\&quot;Рэй\&quot;, 8)\nprint(d.name, d.kg)&quot;,&quot;steps&quot;:[{&quot;line&quot;:8,&quot;state&quot;:&quot;Создаём:Cargo;name:Рэй;kg:8&quot;,&quot;comment&quot;:&quot;Вызван дочерний класс. Он описывает частный вид дрона с собственной грузоподъёмностью. Новый экземпляр пока один.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;self:Cargo;Далее:Drone.__init__&quot;,&quot;comment&quot;:&quot;super находит следующий инициализатор. Значение name передаём явно, а получатель остаётся тем же. Отдельный базовый дрон не создаётся.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;d.name:Рэй&quot;,&quot;comment&quot;:&quot;Базовая часть записывает имя прямо в экземпляр Cargo. Родительский метод работает и с объектом наследника благодаря общему интерфейсу.&quot;},{&quot;line&quot;:7,&quot;state&quot;:&quot;d.name:Рэй;d.kg:8&quot;,&quot;comment&quot;:&quot;Управление вернулось в дочерний метод. Здесь добавляем грузоподъёмность, о которой обычному дрону знать не нужно.&quot;},{&quot;line&quot;:9,&quot;state&quot;:&quot;Экран:Рэй 8&quot;,&quot;comment&quot;:&quot;Проверь isinstance(d, Drone) и isinstance(d, Cargo). Обе проверки истинны. А экземпляр Drone не обязан уметь перевозить груз.&quot;}],&quot;question&quot;:&quot;Что произойдёт при удалении строки с super в этом примере?&quot;,&quot;answers&quot;:[&quot;Чтение d.name вызовет AttributeError&quot;,&quot;Имя установится само&quot;,&quot;Пропадёт d.kg&quot;],&quot;explain&quot;:&quot;У Cargo определён собственный __init__, поэтому родительский автоматически уже не выполняется. Поле kg заполнится, а строка создания name не будет вызвана.&quot;}</template>
+</section>
+<section class="theory">
 <p>Если у дочернего класса нет __init__, он наследует родительский. Если определил свой, вызови super().__init__(...) для общей части настройки. super() продолжает поиск по порядку разрешения методов. При одном родителе это удобно представлять как обращение к базовому классу.</p>
 <h2>Объект или класс</h2>
 <p>isinstance(dog, Animal) спрашивает, является ли объект экземпляром Animal или его потомка. issubclass(Dog, Animal) проверяет отношение двух классов. Обрати внимание на отсутствие скобок после Dog во втором вызове.</p>
@@ -61,8 +70,23 @@ print(isinstance(dog, Animal), issubclass(Cat, Animal))</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Метод hello написан один раз, но вызов self.sound() находит разные методы. Удали вызов super и проверь, почему у собаки исчезает name. Добавь ещё одно животное со своим звуком.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Потерянная настройка</h2>
+<p>У наследника заполнена вместимость, но отсутствует имя. Вызови родительский инициализатор из Cargo, сохранив собственные поля.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">class Vehicle:
+    def __init__(self, name):
+        self.name = name
+
+class Cargo(Vehicle):
+    def __init__(self, name, capacity):
+        self.capacity = capacity</textarea>
+<template>[[&quot;c=Cargo(\&quot;Луч\&quot;,8)&quot;,&quot;(c.name,c.capacity)&quot;,&quot;(\&quot;Луч\&quot;,8)&quot;],[&quot;&quot;,&quot;Cargo(\&quot;Б\&quot;,0).name&quot;,&quot;\&quot;Б\&quot;&quot;]]</template>
+<details><summary>Подсказка</summary><p>Наличие метода __init__ у наследника означает, что именно он отвечает за вызов общей части через super().</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Скоростная доставка</h2>
 <p>Создай Express как подкласс Delivery. Переопредели cost так, чтобы к базовой стоимости добавлялось 30. Используй super().cost().</p>

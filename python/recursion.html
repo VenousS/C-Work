@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Функции" />
 <meta name="description" content="Рекурсия возникает, когда функция прямо или косвенно вызывает себя." />
 <title>Рекурсия · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Рекурсия</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Подзадача поменьше</h2>
 <p>Рекурсия возникает, когда функция прямо или косвенно вызывает себя. Представь стопку коробок. Пока коробка не пустая, откладываем её крышку и открываем следующую. Базовый случай даёт ответ без нового вызова. Рекурсивный шаг обязан приближаться к нему.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Стек вызовов для 3!</h2>
+<template>{&quot;title&quot;:&quot;Стек вызовов для 3!&quot;,&quot;code&quot;:&quot;def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\nprint(fact(3))&quot;,&quot;steps&quot;:[{&quot;line&quot;:5,&quot;state&quot;:&quot;Стек:fact(3)&quot;,&quot;comment&quot;:&quot;Чтобы напечатать результат, сначала нужно вычислить вызов. Каждый вызов имеет свою область с собственным значением n.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Ждёт:3 × ?;Новый вызов:fact(2)&quot;,&quot;comment&quot;:&quot;Тройка известна, но второго множителя пока нет. Вычисление в этом вызове приостанавливается. Число 3 понадобится при возвращении.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Ждут:3 × ? → 2 × ?;Новый вызов:fact(1)&quot;,&quot;comment&quot;:&quot;Новый вызов уменьшил n ещё на единицу. Если бы он снова передал прежнее n, базовый случай не стал бы ближе.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;Стек:3 → 2 → 1 → 0;Возврат:1&quot;,&quot;comment&quot;:&quot;Вызов с единицей запросил fact(0). Здесь впервые не нужен следующий вызов. Единица выбрана потому, что умножение на неё сохраняет результат.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;n = 1:1 × 1 = 1;n = 2:2 × 1 = 2&quot;,&quot;comment&quot;:&quot;Разворачиваем стек с последнего запроса. Вызов с n = 1 возвращает единицу, поэтому его сосед получает второй множитель и возвращает 2.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;n = 3:3 × 2 = 6;Экран:6&quot;,&quot;comment&quot;:&quot;Вернулись в самое начало. Обрати внимание на разницу направлений: аргументы уменьшались от 3 к 0, результаты собирались от 0 к 3.&quot;}],&quot;question&quot;:&quot;Сколько всего вызовов fact выполнено для fact(3)?&quot;,&quot;answers&quot;:[&quot;4&quot;,&quot;3&quot;,&quot;6&quot;],&quot;explain&quot;:&quot;В стек попадали вызовы для 3, 2, 1 и 0. Базовый случай тоже является вызовом. Для очень больших значений линейная рекурсия может исчерпать доступную глубину.&quot;}</template>
+</section>
+<section class="theory">
 <p>Для неотрицательного n факториал равен произведению от 1 до n, причём 0! = 1. Чтобы вычислить 4!, достаточно знать 3! и умножить его на 4. Вызов ждёт результат вложенного вызова. Эти ожидающие вызовы занимают место в стеке.</p>
 <h2>Глубина и количество вызовов</h2>
 <p>В последовательности Фибоначчи F(0) = 0, F(1) = 1, дальше складываются два предыдущих значения. Простая рекурсия пересчитывает одни и те же ветви. Для больших n лучше хранить два последних числа в цикле. Слишком длинная цепочка вложенных вызовов заканчивается RecursionError.</p>
@@ -55,8 +64,20 @@ print(fact(4), fib(6))</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Вход идёт от 4 к 0. На обратном пути получаем 1, 2, 6 и 24. Добавь print(n) в начало fib и посчитай, сколько раз вычисляется fib(2). Оставь n небольшим.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Лишняя ступень</h2>
+<p>Исправь рекурсивную сумму чисел от 1 до n для n ≥ 0. Программа останавливается, но ответ всегда на единицу больше.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">def total(n):
+    if n == 0:
+        return 1
+    return n + total(n - 1)</textarea>
+<template>[[&quot;&quot;,&quot;total(0)&quot;,&quot;0&quot;],[&quot;&quot;,&quot;total(1)&quot;,&quot;1&quot;],[&quot;&quot;,&quot;total(5)&quot;,&quot;15&quot;]]</template>
+<details><summary>Подсказка</summary><p>Какое число нужно прибавить к сумме в самом конце, чтобы она не изменилась? У сложения и умножения разные нейтральные элементы.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Сумма цифр</h2>
 <p>Напиши digit_sum(n) для неотрицательного целого. Если цифра одна, верни её. Иначе сложи последнюю цифру и сумму цифр оставшейся части. Попробуй рекурсию.</p>

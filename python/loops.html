@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Старт и базовый синтаксис" />
 <meta name="description" content="Итерация — один шаг перебора." />
 <title>Цикл for и range · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
-<script defer src="line-puzzle.js"></script><script defer src="loops.js"></script>
+<script defer src="line-puzzle.js?v=6a030521b46d"></script><script defer src="loops.js?v=517bca57541e"></script>
 </head>
 <body>
 <main class="reader">
 <h1>Цикл for и range</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Маршрут по значениям</h2>
 <p>Итерация — один шаг перебора. Цикл for получает по очереди элементы итерируемого объекта. Представь конвейер: на каждом шаге у тебя в руках следующий предмет. Тебе не обязательно знать номер текущей позиции.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Шаги по лестнице</h2>
+<template>{&quot;title&quot;:&quot;Шаги по лестнице&quot;,&quot;code&quot;:&quot;total = 0\nfor step in range(2, 9, 3):\n    total += step\nprint(total)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;total:0&quot;,&quot;comment&quot;:&quot;Мы будем складывать номера посещённых ступеней. Ноль — подходящее начальное значение для суммы. Сама переменная step появится при первом шаге.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;Маршрут:2 → 5 → 8;step:2&quot;,&quot;comment&quot;:&quot;В range передали старт 2, границу 9 и шаг 3. Первое число выдаётся сразу, без прибавления шага.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;step:2;total:2&quot;,&quot;comment&quot;:&quot;Операция total += step берёт старую сумму 0 и прибавляет 2. Счётчик цикла изменять вручную не нужно.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;step:5;total:7&quot;,&quot;comment&quot;:&quot;Следующее значение берётся из диапазона. Переменная total переживает переход на новый оборот, потому что инициализация стоит выше for.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;step:8;total:15&quot;,&quot;comment&quot;:&quot;Последнее значение меньше 9. Следующим было бы 11, его диапазон уже не выдаст.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Экран:15&quot;,&quot;comment&quot;:&quot;Перемести total = 0 внутрь цикла перед сложением. Каждый раз сумма будет начинаться заново и в конце останется только последняя ступень.&quot;}],&quot;question&quot;:&quot;Какой список выдаст list(range(2, 8, 3))?&quot;,&quot;answers&quot;:[&quot;[2, 5]&quot;,&quot;[2, 5, 8]&quot;,&quot;[5, 8]&quot;],&quot;explain&quot;:&quot;Правая граница исключается даже тогда, когда следующий шаг попал бы точно в неё. Для включения восьмёрки в исходном примере поставили 9.&quot;}</template>
+</section>
+<section class="theory">
 <p>В классическом for языка C++ программист задаёт начальное значение счётчика, условие и обновление. В Python for letter in &quot;кот&quot; сразу выдаёт символы к, о, т. В C++ есть и похожий цикл по диапазону. Когда нужны именно числа, источником значений служит range.</p>
 </section>
 <section class="lab" id="experiment">
@@ -43,8 +52,20 @@ for floor in range(8, 1, -2):
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Начинаем с 8 и каждый раз вычитаем 2. После 2 получилось бы 0, но оно уже за границей 1. Попробуй положительный шаг при тех же границах. Если диапазон пуст, тело ни разу не запускается. Нулевой шаг вызовет ValueError.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Где последний этаж</h2>
+<p>Лифт должен посетить все этажи от 1 до n включительно. Переменная last хранит последний посещённый этаж, count — число остановок. Исправь диапазон.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">last = count = 0
+for floor in range(1, n):
+    last = floor
+    count += 1</textarea>
+<template>[[&quot;n=1&quot;,&quot;(last,count)&quot;,&quot;(1,1)&quot;],[&quot;n=6&quot;,&quot;(last,count)&quot;,&quot;(6,6)&quot;],[&quot;n=0&quot;,&quot;(last,count)&quot;,&quot;(0,0)&quot;]]</template>
+<details><summary>Подсказка</summary><p>Посмотри, попадёт ли 1 в range(1, 1). Правая граница — первое значение, которое уже не входит в диапазон.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Турникеты</h2>
 <p>На станции пронумерованы турникеты от 1 до n включительно. Работает каждый третий, начиная с 1. Запиши в total сумму номеров работающих турникетов.</p>

@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Функции" />
 <meta name="description" content="Декомпозиция — разбиение задачи на части с понятными входами и результатами." />
 <title>Декомпозиция программы · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Декомпозиция программы</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>От одного вопроса к трём</h2>
 <p>Декомпозиция — разбиение задачи на части с понятными входами и результатами. Представь кафе: касса принимает заказ, кухня готовит, курьер доставляет. Если меняется тариф доставки, повар не переучивается.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Ищем ошибку по границам функций</h2>
+<template>{&quot;title&quot;:&quot;Ищем ошибку по границам функций&quot;,&quot;code&quot;:&quot;def area(w, h):\n    return w * h\ndef paint(w, h):\n    return (area(w, h) + 4) // 5\nprint(paint(3, 4))&quot;,&quot;steps&quot;:[{&quot;line&quot;:5,&quot;state&quot;:&quot;Ширина:3;Высота:4&quot;,&quot;comment&quot;:&quot;Банка краски покрывает 5 квадратных метров. Ответом будет число целых банок. Важно не смешать единицы: длину, площадь и штуки.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;paint:ждёт площадь;Запрос:area(3, 4)&quot;,&quot;comment&quot;:&quot;Внешняя функция знает правило покупки банок, но расчёт площади передаёт помощнику. По его контракту обе стороны должны быть неотрицательными целыми.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;Площадь:12 м²&quot;,&quot;comment&quot;:&quot;Площадь можно проверить отдельно. Если area(3, 4) даёт 12, а банок получается мало, искать ошибку нужно в следующем действии.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Деление:(12 + 4) // 5;Банки:3&quot;,&quot;comment&quot;:&quot;Две банки покроют 10 метров, ещё 2 требуют третьей. Для положительного целого делителя d округление вверх делают прибавлением d − 1 перед целочисленным делением.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;Экран:3&quot;,&quot;comment&quot;:&quot;Проверь комнату 5 на 2. В этом случае лишняя банка не нужна. Такие тесты помогают найти ошибку в округлении, не меняя area.&quot;}],&quot;question&quot;:&quot;Что придётся изменить при переходе на банки по 8 м²?&quot;,&quot;answers&quot;:[&quot;Формулу в paint&quot;,&quot;Формулу в area&quot;,&quot;Все вызовы print&quot;],&quot;explain&quot;:&quot;Площадь комнаты от размера банки не зависит. В paint получится (area(w, h) + 7) // 8. Если объёмы часто меняются, вынеси покрытие в параметр.&quot;}</template>
+</section>
+<section class="theory">
 <p>Пусть нужно вывести цену поездки со скидкой. Разделим расчёт тарифа, применение скидки и оформление чека. Для каждой части запишем, что она принимает и возвращает. Один уровень отвечает за арифметику, другой за порядок вызовов. Это даёт возможность проверить цену без чтения текста с экрана.</p>
 <h2>Граница ответственности</h2>
 <p>Если функцию трудно назвать без союза «и», проверь, нет ли в ней двух самостоятельных действий. Выноси часть, которую удобно объяснить, заменить или протестировать отдельно. Разбивать каждое сложение на отдельную функцию обычно незачем.</p>
@@ -54,8 +63,21 @@ print(receipt(3, False))</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Вызов fare(3) вернёт 70. С купоном следующий шаг даст 50. Замени цену километра на 12. Меняется только fare. Если чек показывает неверную сумму, сравни результат каждого шага с ручным расчётом.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Двойная комиссия</h2>
+<p>Сервис должен добавить 5 монет к сумме только один раз. Найди, где смешаны обязанности. Функция subtotal обязана считать чистую стоимость, а pay — окончательную.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">def subtotal(price, count):
+    return price * count + 5
+
+def pay(price, count):
+    return subtotal(price, count) + 5</textarea>
+<template>[[&quot;&quot;,&quot;subtotal(7,3)&quot;,&quot;21&quot;],[&quot;&quot;,&quot;pay(7,3)&quot;,&quot;26&quot;],[&quot;&quot;,&quot;pay(0,2)&quot;,&quot;5&quot;]]</template>
+<details><summary>Подсказка</summary><p>Проверяй функции по отдельности. Если итог верный, но subtotal уже включает комиссию, ошибка проявится у следующего клиента этой функции.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Посылка</h2>
 <p>Функция weight_cost(kg) возвращает 15 монет за килограмм. Функция ship(kg, express) использует этот расчёт и прибавляет 50 только за срочную доставку. Реализуй обе.</p>

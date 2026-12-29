@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Объектно-ориентированное программирование" />
 <meta name="description" content="Инкапсуляция объединяет данные с операциями и задаёт границу между внешним интерфейсом и внутренним устройством." />
 <title>Инкапсуляция · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Инкапсуляция</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Почему у бака есть клапан</h2>
 <p>Инкапсуляция объединяет данные с операциями и задаёт границу между внешним интерфейсом и внутренним устройством. Бак рассчитан на 100 литров. Если записывать объём отовсюду, проверка границ понадобится в десятке мест. Удобнее проверять значение в одном месте, как клапан проверяет наполнение.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Светильник с ограничителем</h2>
+<template>{&quot;title&quot;:&quot;Светильник с ограничителем&quot;,&quot;code&quot;:&quot;class Lamp:\n    @property\n    def light(self):\n        return self._light\n    @light.setter\n    def light(self, value):\n        self._light = max(0, min(value, 10))\nlamp = Lamp()\nlamp.light = 14\nprint(lamp.light)&quot;,&quot;steps&quot;:[{&quot;line&quot;:8,&quot;state&quot;:&quot;Объект:lamp;_light:ещё нет&quot;,&quot;comment&quot;:&quot;Светильник создан без собственного __init__. Чтобы показать роль сеттера, в этом опыте мы сначала записываем яркость и только затем читаем её. В рабочем классе стоит задать начальное значение.&quot;},{&quot;line&quot;:9,&quot;state&quot;:&quot;Запрос:light = 14&quot;,&quot;comment&quot;:&quot;Внешняя строка выглядит как запись в поле. Свойство перенаправляет её в метод, отмеченный @light.setter. В value попадает 14.&quot;},{&quot;line&quot;:7,&quot;state&quot;:&quot;Верхняя граница:min(14, 10) = 10;Нижняя:max(0, 10) = 10&quot;,&quot;comment&quot;:&quot;Значение ограничивается с обеих сторон. Храним результат под отдельным именем _light. Если записать self.light, сеттер вызовет сам себя.&quot;},{&quot;line&quot;:10,&quot;state&quot;:&quot;Чтение:lamp.light&quot;,&quot;comment&quot;:&quot;Для чтения Python вызывает функцию, отмеченную @property. Внешнему коду не нужно знать, где именно хранится число и как оно проверялось.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;_light:10;Результат:10&quot;,&quot;comment&quot;:&quot;Геттер возвращает сохранённое значение. Вызов print получает 10. Попробуй записать -4, затем 6 и сравни поведение ограничителя.&quot;}],&quot;question&quot;:&quot;Что изменится при прямой записи lamp._light = 99?&quot;,&quot;answers&quot;:[&quot;Проверка будет пропущена&quot;,&quot;Сеттер ограничит число&quot;,&quot;Python запретит запись&quot;],&quot;explain&quot;:&quot;Подчёркивание предупреждает, что поле внутреннее. Язык обычно не запрещает обращаться к нему напрямую. Для соблюдения правила вызывающему коду нужно пользоваться публичным свойством.&quot;}</template>
+</section>
+<section class="theory">
 <p>Имя с одним подчёркиванием, например _level, по соглашению предназначено для внутреннего использования. Два начальных подчёркивания в __level запускают преобразование имени в _Tank__level. Это name mangling, помогающий избежать совпадения имён у наследников. Строгого запрета доступа, как у private в C++, он не создаёт.</p>
 <h2>Свойство вместо пары вызовов</h2>
 <p>Геттер читает значение, сеттер записывает его с проверкой. Декоратор @property позволяет вызвать геттер как чтение поля. Декоратор @level.setter связывает с тем же свойством запись. Внутри храни результат в _level, иначе присваивание self.level снова вызовет сеттер.</p>
@@ -58,8 +67,22 @@ print(tank.level)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Выражение += сначала читает 15 через геттер, затем записывает 35 через сеттер. Попробуй прибавить 100. Ошибка возникает до изменения _level. Конструктор пользуется той же проверкой.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Геттер вызывает себя</h2>
+<p>Чтение свойства speed заканчивается RecursionError. Найди, где хранится настоящий результат, и верни его без повторного вызова свойства.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">class Bike:
+    def __init__(self, speed):
+        self._speed = speed
+    @property
+    def speed(self):
+        return self.speed</textarea>
+<template>[[&quot;&quot;,&quot;Bike(12).speed&quot;,&quot;12&quot;],[&quot;&quot;,&quot;Bike(0).speed&quot;,&quot;0&quot;]]</template>
+<details><summary>Подсказка</summary><p>Посмотри на имя поля, созданного инициализатором. Чтение self.speed запускает тот же геттер ещё раз.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Громкость</h2>
 <p>Реализуй свойство volume класса Radio. При записи ограничь число диапазоном от 0 до 10. Чтение возвращает сохранённое число.</p>

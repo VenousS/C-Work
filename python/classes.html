@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Объектно-ориентированное программирование" />
 <meta name="description" content="Инструкция class создаёт класс." />
 <title>Первый класс · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Первый класс</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Что делает вызов класса</h2>
 <p>Инструкция class создаёт класс. При вызове Robot(&quot;Искра&quot;) Python создаёт экземпляр, а затем вызывает для него __init__. Этот метод инициализирует объект, то есть задаёт начальные значения. В разговоре его часто называют конструктором. Возвращать из него созданный экземпляр через return не нужно.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Три жизни одного персонажа</h2>
+<template>{&quot;title&quot;:&quot;Три жизни одного персонажа&quot;,&quot;code&quot;:&quot;class Pilot:\n    def __init__(self, name, lives=3):\n        self.name = name\n        self.lives = lives\n    def hit(self):\n        self.lives -= 1\np = Pilot(\&quot;Лис\&quot;)\np.hit()\nprint(p.name, p.lives)&quot;,&quot;steps&quot;:[{&quot;line&quot;:7,&quot;state&quot;:&quot;name:Лис;lives:3&quot;,&quot;comment&quot;:&quot;У второго параметра есть значение по умолчанию. Создавая обычного пилота, можно передать только имя. В другом режиме игры разрешено указать, например, пять жизней.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;self.name:Лис&quot;,&quot;comment&quot;:&quot;Правая часть читается из локальных параметров инициализатора. Слева создаётся атрибут нового объекта. Имя останется доступно и после завершения вызова.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Имя:Лис;Жизни:3&quot;,&quot;comment&quot;:&quot;Теперь объект готов. Вызов Pilot вернёт новый экземпляр, а присваивание свяжет с ним имя p. Возвращать self через return в __init__ не нужно.&quot;},{&quot;line&quot;:8,&quot;state&quot;:&quot;Событие:попадание;self:p&quot;,&quot;comment&quot;:&quot;У hit нет дополнительных параметров. Пустые скобки в p.hit() правильны: получатель уже известен. Без скобок получили бы метод, но не выполнили бы действие.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;Прежде:3;Теперь:2&quot;,&quot;comment&quot;:&quot;Метод читает атрибут и записывает новое число в тот же объект. Если написать lives -= 1 без self, Python стал бы искать локальную переменную.&quot;},{&quot;line&quot;:9,&quot;state&quot;:&quot;Экран:Лис 2&quot;,&quot;comment&quot;:&quot;Сделай ещё несколько вызовов hit. Обнаружится пограничный случай: число может уйти ниже нуля. Подумай, где лучше поместить проверку, чтобы она работала при всех вызовах.&quot;}],&quot;question&quot;:&quot;Сколько жизней после одного hit у Pilot(\&quot;Маяк\&quot;, 5)?&quot;,&quot;answers&quot;:[&quot;4&quot;,&quot;2&quot;,&quot;5&quot;],&quot;explain&quot;:&quot;Явный аргумент 5 заменяет значение по умолчанию для этого вызова. Затем метод отнимает единицу. Другие экземпляры не меняются.&quot;}</template>
+</section>
+<section class="theory">
 <p>self — явный первый параметр обычного метода. Это принятое имя, которое указывает на получателя вызова. В C++ указатель this внутри обычного метода доступен неявно. В Python вызов a.walk(3) можно прочитать как Robot.walk(a, 3).</p>
 <h2>Имя параметра и поле</h2>
 <p>В строке self.name = name справа стоит параметр текущего вызова. Слева создаётся атрибут объекта, который останется после выхода из метода. Если присвоить только name, другие методы не получат доступ к этому локальному имени.</p>
@@ -55,8 +64,19 @@ print(b.name, b.x)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Искра начала с нуля и пришла в 3. Гром начал с 5 и пришёл в 4. Вызови a.walk ещё раз. Какой объект передан как self? Попробуй создать третьего робота со своим именем и начальной позицией.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Потерянное имя</h2>
+<p>При создании Pilot передали имя, но чтение поля name вызывает ошибку. Исправь инициализатор так, чтобы у каждого пилота сохранилось своё имя.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">class Pilot:
+    def __init__(self, name):
+        name = name</textarea>
+<template>[[&quot;&quot;,&quot;Pilot(\&quot;Луч\&quot;).name&quot;,&quot;\&quot;Луч\&quot;&quot;],[&quot;a=Pilot(\&quot;А\&quot;); b=Pilot(\&quot;Б\&quot;)&quot;,&quot;(a.name,b.name)&quot;,&quot;(\&quot;А\&quot;,\&quot;Б\&quot;)&quot;]]</template>
+<details><summary>Подсказка</summary><p>Справа от знака равенства нужен параметр. Слева укажи поле объекта, а не локальное имя.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Аккумулятор</h2>
 <p>Создай класс Battery. При создании он получает заряд в параметре charge. Метод use(amount) уменьшает self.charge на amount, но не ниже нуля.</p>

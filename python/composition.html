@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Объектно-ориентированное программирование" />
 <meta name="description" content="При композиции объект хранит другой объект и поручает ему часть работы." />
 <title>Композиция и наследование · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Композиция и наследование</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Робот и датчик</h2>
 <p>При композиции объект хранит другой объект и поручает ему часть работы. Робот имеет датчик, но сам датчиком не является. Попытка наследовать Robot от Sensor даст роботу действия, которые по смыслу принадлежат детали. При замене детали придётся переделывать иерархию.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Подключаем запасной модуль</h2>
+<template>{&quot;title&quot;:&quot;Подключаем запасной модуль&quot;,&quot;code&quot;:&quot;class Sensor:\n    def __init__(self, n):\n        self.n = n\nclass Cart:\n    def __init__(self, sensor):\n        self.sensor = sensor\ns = Sensor(4)\ncart = Cart(s)\ns.n = 9\nprint(cart.sensor.n)&quot;,&quot;steps&quot;:[{&quot;line&quot;:7,&quot;state&quot;:&quot;Датчик A:n = 4&quot;,&quot;comment&quot;:&quot;Сначала создаём самостоятельную деталь. Её можно проверить до появления тележки. Датчик хранит текущее измерение.&quot;},{&quot;line&quot;:8,&quot;state&quot;:&quot;Тележка:Cart;Передано:датчик A&quot;,&quot;comment&quot;:&quot;Передаём в конструктор готовый объект. Такое подключение удобно для тестов: можно выбрать заранее известное показание.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;s → A:4;cart.sensor → A:4&quot;,&quot;comment&quot;:&quot;Тележка запомнила ссылку на датчик. В атрибуте лежит объект, а не число, прочитанное во время сборки.&quot;},{&quot;line&quot;:9,&quot;state&quot;:&quot;s.n:9;cart.sensor.n:9&quot;,&quot;comment&quot;:&quot;Значение изменилось в самом датчике. Тележку пересобирать не нужно. Если бы она хранила только sensor.n, внутри осталось бы старое число.&quot;},{&quot;line&quot;:10,&quot;state&quot;:&quot;Экран:9&quot;,&quot;comment&quot;:&quot;Замени строку s.n = 9 на s = Sensor(9). Имя s теперь обозначает новую деталь, но тележка всё ещё подключена к старой. Для замены запиши cart.sensor = s.&quot;}],&quot;question&quot;:&quot;Почему Cart не стоит наследовать от Sensor?&quot;,&quot;answers&quot;:[&quot;Тележка содержит датчик&quot;,&quot;Классы нельзя связывать&quot;,&quot;Наследование копирует числа&quot;],&quot;explain&quot;:&quot;Тележка выполняет другую роль. Хранение компонента позволяет менять измеритель независимо от остальных частей системы и не обещает, что тележку можно использовать вместо датчика.&quot;}</template>
+</section>
+<section class="theory">
 <p>Проверь отношение фразой «является разновидностью». Если наследника нельзя использовать там, где ждут базовый объект, пересмотри модель. Для сменных деталей часто проще принять готовый объект через параметр. Такой объект удобно подменить при тестировании.</p>
 <h2>Три способа вызвать метод</h2>
 <p>Обычный метод получает self. Метод с @classmethod получает класс cls и часто служит альтернативным способом создания объекта. Метод с @staticmethod не получает автоматически ни объект, ни класс. Так удобно оформить связанную с темой проверку. При множественном наследовании Python ищет методы в определённом порядке MRO. Его можно увидеть через имя класса и .__mro__.</p>
@@ -63,8 +72,24 @@ print(bot.can_move())</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Первый датчик даёт 30, второй 75. Робот остался тем же объектом. Попробуй передать другой объект с методом read. Видишь, как композиция использует утиную типизацию из прошлого урока?</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Устаревшее измерение</h2>
+<p>Монитор показывает значение, которое было во время сборки. Нужно хранить сам датчик и читать актуальное поле при каждом вызове show.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">class Sensor:
+    value = 2
+
+class Monitor:
+    def __init__(self, sensor):
+        self.saved = sensor.value
+    def show(self):
+        return self.saved</textarea>
+<template>[[&quot;s=Sensor(); m=Monitor(s); s.value=12&quot;,&quot;m.show()&quot;,&quot;12&quot;],[&quot;s=Sensor(); m=Monitor(s)&quot;,&quot;m.show()&quot;,&quot;2&quot;]]</template>
+<details><summary>Подсказка</summary><p>При сохранении sensor.value копируется ссылка на прежнее число. При сохранении sensor остаётся доступ к самому устройству.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Сигнализация</h2>
 <p>Класс Alarm хранит переданный датчик. Метод active должен заново читать sensor.read() при каждом вызове и возвращать True при значении от 50 включительно.</p>

@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Структуры данных" />
 <meta name="description" content="Множество set хранит уникальные хешируемые элементы." />
 <title>Множества · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Множества</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Список гостей без повторов</h2>
 <p>Множество set хранит уникальные хешируемые элементы. Оно отвечает на вопрос «есть ли такой пропуск?». Повторная регистрация одного номера не увеличивает размер. Номера позиций здесь нет: обращаться по индексу нельзя, а полагаться на порядок обхода не стоит.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Кто пришёл на обе тренировки</h2>
+<template>{&quot;title&quot;:&quot;Кто пришёл на обе тренировки&quot;,&quot;code&quot;:&quot;a = {2, 4, 6}\nb = {4, 5, 6}\nboth = a &amp; b\nonly = a - b\nall_ids = a | b\nprint(sorted(all_ids))&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;Группа A:2  4  6&quot;,&quot;comment&quot;:&quot;Номера участников уникальны. Для схемы показываем их в порядке возрастания. Это удобство отображения, а не гарантия порядка внутри множества.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;Только A:2;Обе:4  6;Только B:5&quot;,&quot;comment&quot;:&quot;Расположим номера в трёх областях. Числа 4 и 6 принадлежат сразу обеим группам. Удобно сначала отметить общую часть, а затем края.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;both:4  6&quot;,&quot;comment&quot;:&quot;Пересечение &amp; берёт только среднюю область. Порядок операндов здесь не меняет результат.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;only:2&quot;,&quot;comment&quot;:&quot;Разность убирает из первой группы тех, кто есть во второй. Если поменять a и b местами, ответом станет 5.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;all_ids:2  4  5  6&quot;,&quot;comment&quot;:&quot;Объединение берёт все области, но каждого человека считает один раз. Сумма размеров двух групп завышает ответ на размер пересечения.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;Тип:list;Вывод:[2, 4, 5, 6]&quot;,&quot;comment&quot;:&quot;sorted создаёт список в предсказуемом порядке. Само множество all_ids по-прежнему пригодно для быстрых проверок принадлежности.&quot;}],&quot;question&quot;:&quot;Как выбрать тех, кто был ровно на одной тренировке?&quot;,&quot;answers&quot;:[&quot;(a - b) ∪ (b - a)&quot;,&quot;a &amp; b&quot;,&quot;a - b&quot;],&quot;explain&quot;:&quot;Нужны оба края без середины. В Python это можно записать (a - b) | (b - a) или короче a ^ b. Такая операция называется симметрической разностью.&quot;}</template>
+</section>
+<section class="theory">
 <p>Пустое множество создаёт set(), тогда как {} создаёт словарь. Метод add добавляет один элемент. Преобразование set(values) убирает дубликаты, но не сохраняет исходную последовательность. Для предсказуемого вывода сравнимых значений используй sorted.</p>
 <h2>Три вопроса к двум группам</h2>
 <p>Объединение a | b содержит всех участников хотя бы одной группы. Пересечение a &amp; b оставляет общих. Разность a - b оставляет членов a, которых нет в b. Представь два пересекающихся круга и по очереди закрась обе области, середину и левый край.</p>
@@ -47,8 +56,19 @@ print(sorted(morning - evening))</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Числа 3 и 5 общие, а 1 встречается только утром. Убери add(5) и предскажи, какие две строки изменятся. Поменяй группы местами в разности: результат уже другой.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Не тот тип коллекции</h2>
+<p>Нужно собрать уникальные номера. Программа сообщает, что метода add нет. Почини начальное значение seen.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">seen = {}
+for value in ids:
+    seen.add(value)</textarea>
+<template>[[&quot;ids=[1,1,3]&quot;,&quot;seen&quot;,&quot;{1,3}&quot;],[&quot;ids=[]&quot;,&quot;seen&quot;,&quot;set()&quot;],[&quot;ids=[9,9]&quot;,&quot;seen&quot;,&quot;{9}&quot;]]</template>
+<details><summary>Подсказка</summary><p>Пустые фигурные скобки создают словарь. Для пустого множества есть отдельный вызов.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Клуб</h2>
 <p>Номера посетителей за два дня записаны в first и second. В answer запиши отсортированный список тех, кто пришёл только во второй день. Каждый номер нужен один раз.</p>

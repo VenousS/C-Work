@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Функции" />
 <meta name="description" content="Функцию можно сохранить в переменную и передать другой функции." />
 <title>Функции как объекты · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Функции как объекты</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Передать действие</h2>
 <p>Функцию можно сохранить в переменную и передать другой функции. Имя без скобок обозначает саму функцию, скобки выполняют вызов. Представь, что организатору соревнований передают правило сравнения, а результаты он упорядочивает сам.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Сортируем по последней цифре</h2>
+<template>{&quot;title&quot;:&quot;Сортируем по последней цифре&quot;,&quot;code&quot;:&quot;def digit(x):\n    return x % 10\ndata = [42, 11, 32, 20]\nordered = sorted(data, key=digit)\nprint(ordered)&quot;,&quot;steps&quot;:[{&quot;line&quot;:3,&quot;state&quot;:&quot;Данные:42  11  32  20&quot;,&quot;comment&quot;:&quot;Функция digit уже определена. Её можно передать как значение. Пока мы не вызвали её с конкретным числом, результатом выражения digit является сама функция.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Ключ:digit;Первый элемент:42&quot;,&quot;comment&quot;:&quot;sorted получает правило сравнения. Чтобы упорядочить записи, сначала нужно получить для каждой удобный ключ.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;42 → 2:11 → 1;32 → 2:20 → 0&quot;,&quot;comment&quot;:&quot;Последняя цифра положительного числа получается как остаток от деления на 10. У двух разных чисел получились одинаковые ключи.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Ключи:0  1  2  2;Значения:20  11  42  32&quot;,&quot;comment&quot;:&quot;Сортировка устойчива. При равенстве ключей число 42 идёт раньше 32, потому что раньше стояло во входном списке.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;ordered:[20, 11, 42, 32];data:[42, 11, 32, 20]&quot;,&quot;comment&quot;:&quot;sorted возвращает новый список. Выражение key=lambda x: x % 10 дало бы тот же порядок без отдельного определения digit.&quot;}],&quot;question&quot;:&quot;Какой ключ нужен для сортировки слов по длине?&quot;,&quot;answers&quot;:[&quot;key=len&quot;,&quot;key=len()&quot;,&quot;key=\&quot;len\&quot;&quot;],&quot;explain&quot;:&quot;Нужно передать вызываемый объект. Скобки означали бы немедленный вызов без аргумента, а строку с именем функции вызвать нельзя.&quot;}</template>
+</section>
+<section class="theory">
 <p>lambda задаёт короткую функцию из одного выражения. В sorted(data, key=...) ключ вычисляется для каждого элемента. Сортировка сравнивает полученные ключи, а возвращает исходные элементы в новом порядке. Равные ключи сохраняют прежнюю очерёдность.</p>
 <h2>Преобразование и отбор</h2>
 <p>map применяет действие к каждому значению. filter оставляет значения, для которых проверка истинна. В Python 3 оба дают итераторы: значения получаются по мере обхода. Для просмотра всех результатов преврати их в список. Аннотации типов описывают ожидаемые данные, но сами не проверяют их. Первая строка документации в теле функции доступна через __doc__.</p>
@@ -50,8 +59,18 @@ print(double.__doc__)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Число -2 стоит после 1, потому что сравниваются модули. Вторая строка содержит удвоенные положительные числа. Попробуй key=lambda x: -x. Почему вызов double(3) вместо double не подходит для map?</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Слишком ранний вызов</h2>
+<p>Нужно упорядочить числа по модулю. Почему программа сообщает, что abs не получила аргумент? Передай правило сортировки правильно.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">def near_zero(values):
+    return sorted(values, key=abs())</textarea>
+<template>[[&quot;&quot;,&quot;near_zero([-9,2,4])&quot;,&quot;[2,4,-9]&quot;],[&quot;&quot;,&quot;near_zero([1,-1,0])&quot;,&quot;[0,1,-1]&quot;]]</template>
+<details><summary>Подсказка</summary><p>Здесь требуется объект функции. Вызывать её с каждым элементом будет сама sorted.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Короткие имена</h2>
 <p>Верни новый список слов по возрастанию длины. При одинаковой длине сохрани исходный порядок. Передай функцию len как ключ.</p>

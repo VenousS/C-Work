@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Структуры данных" />
 <meta name="description" content="Список list хранит значения по порядку и позволяет менять их на месте." />
 <title>Списки · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
-<script defer src="lists.js"></script>
+<script defer src="lists.js?v=b654567e367c"></script>
 </head>
 <body>
 <main class="reader">
 <h1>Списки</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Изменяемая последовательность</h2>
 <p>Список list хранит значения по порядку и позволяет менять их на месте. Представь ряд шкафчиков: номер даёт быстрый доступ, а при вставке в начало остальным приходится сдвинуться. Пустой список записывают как [], готовый набор — [4, 2, 9].</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Очередь на посадку</h2>
+<template>{&quot;title&quot;:&quot;Очередь на посадку&quot;,&quot;code&quot;:&quot;queue = [\&quot;Аня\&quot;, \&quot;Лев\&quot;]\nqueue.insert(1, \&quot;Ян\&quot;)\nfirst = queue.pop(0)\nqueue.append(first)\nprint(queue)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;0:Аня;1:Лев&quot;,&quot;comment&quot;:&quot;Список хранит порядок. Здесь слева стоит первый пассажир, справа последний. Имена в ячейках — значения, а цифры над ними — индексы.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;0:Аня;1:Ян;2:Лев&quot;,&quot;comment&quot;:&quot;insert вставляет перед прежним элементом с индексом 1. Лев сместился на позицию 2. Если бы мы присвоили queue[1] = \&quot;Ян\&quot;, Лев исчез бы.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;0:Ян;1:Лев;first:Аня&quot;,&quot;comment&quot;:&quot;pop возвращает удалённое значение. В отличие от простого чтения queue[0], эта операция сокращает список и сдвигает оставшиеся индексы.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;0:Ян;1:Лев;2:Аня&quot;,&quot;comment&quot;:&quot;Аня возвращается в конец. append меняет тот же список. Сам вызов возвращает None, поэтому присваивать его обратно queue нельзя.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;Очередь:Ян → Лев → Аня&quot;,&quot;comment&quot;:&quot;Сравни с pop() без индекса: он снимает последний элемент, и последующий append вернул бы его ровно на прежнее место.&quot;}],&quot;question&quot;:&quot;Какой вызов удалит Льва по имени независимо от позиции?&quot;,&quot;answers&quot;:[&quot;queue.remove(\&quot;Лев\&quot;)&quot;,&quot;queue.pop(\&quot;Лев\&quot;)&quot;,&quot;queue.insert(1, \&quot;Лев\&quot;)&quot;],&quot;explain&quot;:&quot;remove ищет первое равное значение. pop ждёт индекс, а insert добавляет новый элемент. Если одинаковых имён несколько, заранее реши, какое удалять.&quot;}</template>
+</section>
+<section class="theory">
 <p>Индекс 0 выбирает первый элемент, -1 — последний, срез a[1:3] создаёт новый список из второго и третьего. append добавляет в конец, insert принимает позицию и значение, pop удаляет по индексу и возвращает элемент, remove удаляет первое совпадение по значению. Если совпадения нет, remove вызывает ValueError.</p>
 <h2>Порядок и таблицы</h2>
 <p>sorted(a) возвращает отсортированную копию. Метод a.sort() меняет порядок в самом a и возвращает None. В таблице каждая строка сама является списком. В выражении board[1][0] сначала выбирается вторая строка, затем её первый элемент.</p>
@@ -47,8 +56,17 @@ print(board)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Первый вывод показывает отдельный результат сортировки. После row.sort() меняется первая строка таблицы, потому что row обозначает тот же список. Замени row = board[0] на row = board[0][:] и сравни результаты.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Список исчез</h2>
+<p>Требовалось получить отсортированный список ranked и сохранить scores как есть. Сейчас ranked равен None, а исходная таблица изменилась. Исправь обе ошибки.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">ranked = scores.sort()</textarea>
+<template>[[&quot;scores=[3,1,2]&quot;,&quot;(ranked,scores)&quot;,&quot;([1,2,3],[3,1,2])&quot;],[&quot;scores=[]&quot;,&quot;ranked&quot;,&quot;[]&quot;],[&quot;scores=[4,4,0]&quot;,&quot;ranked&quot;,&quot;[0,4,4]&quot;]]</template>
+<details><summary>Подсказка</summary><p>Метод sort меняет получателя. Здесь нужна отдельная последовательность. Вспомни встроенную функцию, создающую новый список.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Финалисты</h2>
 <p>Баллы scores идут в порядке выступления. Собери в best список из двух наибольших баллов по убыванию. Повторы разрешены. Порядок в scores сохрани.</p>

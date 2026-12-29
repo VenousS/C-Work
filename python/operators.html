@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Старт и базовый синтаксис" />
 <meta name="description" content="Оператор задаёт действие, операнды — значения, над которыми его выполняют." />
 <title>Операторы и выражения · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Операторы и выражения</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Как разделить груз</h2>
 <p>Оператор задаёт действие, операнды — значения, над которыми его выполняют. Выражение вычисляет значение. Если 17 яблок разложить по 5, то / покажет отношение 3.4, // даст число полных коробок 3, а % — остаток 2. Проверь равенство 17 == 3 * 5 + 2.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Сколько понадобится машин</h2>
+<template>{&quot;title&quot;:&quot;Сколько понадобится машин&quot;,&quot;code&quot;:&quot;people = 17\nseats = 5\nfull = people // seats\nrest = people % seats\ncars = full + (rest &gt; 0)\nprint(cars)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;Пассажиры:17&quot;,&quot;comment&quot;:&quot;Задача про вместимость хорошо показывает, почему единственной операции деления бывает мало. Сначала найдём все полностью заполненные машины, потом разберёмся с оставшимися людьми.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;Пассажиры:17;Мест в машине:5&quot;,&quot;comment&quot;:&quot;Перед расчётом проверь единицы измерения. Делим людей на количество мест в одной машине. Нулевую вместимость нужно отклонить заранее.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;full:3;Занято мест:15&quot;,&quot;comment&quot;:&quot;Пятёрка укладывается в 17 три полных раза. Дробные машины заказать нельзя. При положительных значениях // даёт число полных групп.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;full:3;rest:2&quot;,&quot;comment&quot;:&quot;После размещения 15 человек остаётся двое. Результат % всегда меньше положительного делителя. Это хорошая проверка ручного расчёта.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;rest &gt; 0:True;cars:4&quot;,&quot;comment&quot;:&quot;При сложении с целым True ведёт себя как единица, False как ноль. Поэтому ещё одна машина добавится только при ненулевом остатке.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;Экран:4&quot;,&quot;comment&quot;:&quot;Проверь крайние случаи: 0 пассажиров, 1 пассажир, ровно 5 и 6. Они помогут отличить верную формулу от прибавления единицы при любом остатке.&quot;}],&quot;question&quot;:&quot;Сколько машин нужно для 15 человек при пяти местах?&quot;,&quot;answers&quot;:[&quot;3&quot;,&quot;4&quot;,&quot;2&quot;],&quot;explain&quot;:&quot;Остаток равен нулю, поэтому дополнительной машины нет. Для неотрицательного числа пассажиров ответ можно получить и так: (people + seats - 1) // seats.&quot;}</template>
+</section>
+<section class="theory">
 <p>Для обычных целых в Python даже 10 / 5 даёт float 2.0. В C++ деление двух int отбрасывает дробную часть. В Python // округляет вниз, поэтому -7 // 3 равно -3. Для возведения в степень используй **: 2 ** 3 даёт 8. Оператор ^ означает другую операцию.</p>
 <h2>Порядок вычисления</h2>
 <p>Сначала действуют скобки и степень, затем умножение, деление и остаток, потом сложение и вычитание. Сравнения ==, !=, &lt;, &lt;=, &gt;, &gt;= дают логический результат. Знак = связывает имя со значением, == проверяет равенство.</p>
@@ -50,8 +59,17 @@ print(2 + 3 ** 2 * 2)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Увеличь груз до 20. Остаток станет нулём. Последнее выражение даёт 20: сначала 9, потом 18 и лишь затем сложение. Сравни с (2 + 3) ** 2 * 2.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Потерянный остаток</h2>
+<p>Нужна последняя цифра неотрицательного числа n. Сейчас в digit оказывается всё, кроме неё. Какая операция выделяет неполную десятку?</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">digit = n // 10</textarea>
+<template>[[&quot;n=124&quot;,&quot;digit&quot;,&quot;4&quot;],[&quot;n=9&quot;,&quot;digit&quot;,&quot;9&quot;],[&quot;n=20&quot;,&quot;digit&quot;,&quot;0&quot;]]</template>
+<details><summary>Подсказка</summary><p>Частное показывает, сколько полных десятков есть в числе. Последняя цифра равна остатку после их удаления.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Электронные часы</h2>
 <p>С начала суток прошло seconds секунд. Запиши в minutes число полных минут внутри текущего часа. Например, через 3661 секунду это 1.</p>

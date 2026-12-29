@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Старт и базовый синтаксис" />
 <meta name="description" content="Цикл while повторяет тело, пока условие истинно." />
 <title>Цикл while · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Цикл while</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Когда остановиться</h2>
 <p>Цикл while повторяет тело, пока условие истинно. Проверка выполняется до каждого оборота, поэтому возможны и ноль повторений. Так работает термостат: пока холодно, включай нагрев, после каждого шага снова измеряй температуру.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Сколько монет в копилке</h2>
+<template>{&quot;title&quot;:&quot;Сколько монет в копилке&quot;,&quot;code&quot;:&quot;coins = 2\ndays = 0\nwhile coins &lt; 10:\n    coins += 3\n    days += 1\nprint(days, coins)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;coins:2&quot;,&quot;comment&quot;:&quot;В начале в копилке уже есть две монеты. Их нельзя потерять при инициализации накопителя.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;coins:2;days:0&quot;,&quot;comment&quot;:&quot;День ещё не прошёл. Если бы монет сразу было десять, проверка не пустила бы нас в цикл и ответ остался бы нулевым.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;coins:2;2 &lt; 10:True&quot;,&quot;comment&quot;:&quot;Проверка стоит перед телом. Условие описывает, когда ещё нужно работать. Это противоположно вопросу «достигнута ли цель?».&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;coins:5;days:0&quot;,&quot;comment&quot;:&quot;Получили три монеты. Счётчик дней пока не изменился: Python выполняет строки последовательно.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;coins:5;days:1&quot;,&quot;comment&quot;:&quot;Теперь первый день завершён. Управление возвращается к условию. На очередной проверке пять всё ещё меньше десяти.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;coins:8;days:2&quot;,&quot;comment&quot;:&quot;Второй оборот снова добавил три монеты и один день. Между проверками растёт coins, поэтому цикл приближается к выходу.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;coins:11;days:3&quot;,&quot;comment&quot;:&quot;Перешагнули точную сумму 10. Условие coins != 10 было бы ошибкой: числа 2, 5, 8, 11 никогда не станут ровно десятью.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;Экран:3 11&quot;,&quot;comment&quot;:&quot;Условие стало ложным. Значения переменных остались доступны после цикла, и print показал оба результата.&quot;}],&quot;question&quot;:&quot;Если начинать с 10 монет, сколько дней пройдёт?&quot;,&quot;answers&quot;:[&quot;0&quot;,&quot;1&quot;,&quot;3&quot;],&quot;explain&quot;:&quot;Первое сравнение 10 &lt; 10 ложно. В теле while нет обязательного первого шага. Это принципиально для задач, где цель уже достигнута в начале.&quot;}</template>
+</section>
+<section class="theory">
 <p>Счётчик хранит количество шагов, накопитель — общий результат. Если каждую минуту поступает разный объём воды, minutes увеличивается на 1, а water — на этот объём. Сначала определи их начальные значения, затем условие завершения и действие, которое приближает к цели.</p>
 <h2>Пропустить шаг или выйти</h2>
 <p>continue пропускает остаток текущего оборота и возвращает к условию. break завершает ближайший цикл целиком. Если обновление счётчика стоит после continue, программа может навсегда застрять на одном номере. Проследи, какое значение будет прочитано при следующей проверке.</p>
@@ -52,8 +61,23 @@ print(&quot;Всего&quot;, water)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>На третьей минуте насос выключен. На пятой накоплено 16 литров, а на шестой уже 20, поэтому break срабатывает. Поставь цель 50 и выясни, что завершит цикл. При случайном зацикливании тренажёр остановит программу.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Счётчик застрял</h2>
+<p>Нужно сложить все числа от 1 до n, кроме 3. При n от 3 программа зацикливается. Перенеси обновление счётчика так, чтобы каждый оборот продвигал цикл.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">total = 0
+i = 1
+while i &lt;= n:
+    if i == 3:
+        continue
+    total += i
+    i += 1</textarea>
+<template>[[&quot;n=5&quot;,&quot;total&quot;,&quot;12&quot;],[&quot;n=3&quot;,&quot;total&quot;,&quot;3&quot;],[&quot;n=1&quot;,&quot;total&quot;,&quot;1&quot;]]</template>
+<details><summary>Подсказка</summary><p>Начни с i = 0, проверяй i &lt; n и прибавляй единицу до проверки на тройку. Тогда continue не обойдёт обновление.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Зарядка</h2>
 <p>Батарея начинает с charge процентов и получает по 7 за минуту. Пока заряд меньше 100, увеличивай его и считай минуты в minutes. При полном заряде ждать не надо.</p>

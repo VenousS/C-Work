@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Функции" />
 <meta name="description" content="Позиционный аргумент связывается с параметром по порядку." />
 <title>Аргументы во всех видах · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Аргументы во всех видах</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Какая посылка куда попадёт</h2>
 <p>Позиционный аргумент связывается с параметром по порядку. Именованный явно указывает адресата: send(&quot;чай&quot;, count=3). Обычные позиционные аргументы записывай до именованных. Если у параметра есть значение по умолчанию, его можно пропустить.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Почему заказы смешались</h2>
+<template>{&quot;title&quot;:&quot;Почему заказы смешались&quot;,&quot;code&quot;:&quot;def add(item, bag=[]):\n    bag.append(item)\n    return bag\nfirst = add(\&quot;чай\&quot;)\nsecond = add(\&quot;сок\&quot;)\nprint(first is second)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;Общий список A:[]&quot;,&quot;comment&quot;:&quot;Выражение [] в значении по умолчанию выполняется в момент определения функции. При следующем вызове Python вспомнит уже созданный объект.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;item:чай;bag → A:[]&quot;,&quot;comment&quot;:&quot;Второй аргумент пропущен. Параметр bag получает ссылку на A. Пока никакой другой корзины нет.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;A:[чай]&quot;,&quot;comment&quot;:&quot;append меняет содержимое общего объекта. Возвращение списка не создаёт копию, поэтому first тоже будет связан с A.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;first → A:[чай];item:сок&quot;,&quot;comment&quot;:&quot;Начинается следующий вызов. Параметр item новый, а для пропущенного bag берётся всё тот же список. Внутри уже есть чай.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;A:[чай, сок]&quot;,&quot;comment&quot;:&quot;Добавили сок. Через first теперь тоже виден второй товар, хотя после первого вызова в коде нет ни одного присваивания first.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;first → A:[чай, сок];second → A:[чай, сок];Экран:True&quot;,&quot;comment&quot;:&quot;Оператор is подтверждает, что это один объект. Создавай пустой список внутри функции только при bag is None. Переданный снаружи пустой список должен сохраниться.&quot;}],&quot;question&quot;:&quot;Почему проверка if not bag иногда неудобна?&quot;,&quot;answers&quot;:[&quot;Пустой список тоже ложен&quot;,&quot;Она запрещена для списков&quot;,&quot;Она меняет список&quot;],&quot;explain&quot;:&quot;Если пользователь передал пустой список, он может ждать изменения именно этого объекта. Проверка is None отличает отсутствие аргумента от переданной пустой корзины.&quot;}</template>
+</section>
+<section class="theory">
 <p>Значения по умолчанию создаются один раз при выполнении def. Представь, что всем клиентам выдали одну общую корзину. Если написать cart=[], очередной вызов увидит покупки предыдущего. Для новой корзины каждый раз используй None и создавай список внутри функции.</p>
 <h2>Оставшиеся аргументы</h2>
 <p>*args собирает дополнительные позиционные аргументы в кортеж. **kwargs собирает дополнительные именованные аргументы в словарь. Имена args и kwargs приняты по соглашению, смысл задают звёздочки. Указывай явно известные параметры, чтобы читателю не пришлось угадывать контракт.</p>
@@ -50,8 +59,21 @@ print(pack(&quot;кофе&quot;))</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>В первом вызове extra содержит мёд, labels — город. Во втором вызове создаётся чистый список. Для опыта замени cart=None на cart=[] и посмотри, откуда во втором заказе чай.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Перепутанные размеры</h2>
+<p>Функция describe должна всегда дополнять ширину высотой 10. Указание одного аргумента сейчас меняет высоту. Исправь вызов внутри describe, не меняя size.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">def size(height=10, width=5):
+    return width, height
+
+def describe(w):
+    return size(w)</textarea>
+<template>[[&quot;&quot;,&quot;describe(8)&quot;,&quot;(8,10)&quot;],[&quot;&quot;,&quot;describe(0)&quot;,&quot;(0,10)&quot;],[&quot;&quot;,&quot;size()&quot;,&quot;(5,10)&quot;]]</template>
+<details><summary>Подсказка</summary><p>Позиционные аргументы связываются в порядке объявления. Здесь безопаснее передать ширину по имени.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Без общей корзины</h2>
 <p>Напиши add_item(item, bag=None). Если списка нет, создай новый. Добавь item и верни список. Переданный список меняй на месте.</p>

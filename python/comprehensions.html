@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Структуры данных" />
 <meta name="description" content="enumerate выдаёт пары из номера и элемента." />
 <title>Продвинутая работа с коллекциями · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Продвинутая работа с коллекциями</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Номер вместе со значением</h2>
 <p>enumerate выдаёт пары из номера и элемента. Нумерацию можно начать с 1 для таблицы мест, не меняя индексы списка. zip объединяет элементы нескольких последовательностей по позициям. Представь две ленты с именами и баллами: берём один элемент с каждой за шаг.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Синхронный конвейер</h2>
+<template>{&quot;title&quot;:&quot;Синхронный конвейер&quot;,&quot;code&quot;:&quot;names = [\&quot;Лея\&quot;, \&quot;Ким\&quot;, \&quot;Олег\&quot;]\nscores = [7, 12]\npairs = list(zip(names, scores))\ntop = [n for n, s in pairs if s &gt;= 10]\nprint(top)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;Имена:Лея → Ким → Олег&quot;,&quot;comment&quot;:&quot;Список задаёт порядок выступлений. В следующей последовательности первый балл должен относиться к первому имени, второй ко второму и так далее.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;Имена:3;Баллы:2&quot;,&quot;comment&quot;:&quot;У последнего участника пока нет результата. Нужно заранее решить, ожидаема ли разница длин или это ошибка загрузки.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;Пара 1:Лея, 7;Пара 2:Ким, 12&quot;,&quot;comment&quot;:&quot;zip останавливается, когда закончились баллы. list сохраняет полученные пары. Если оставить только объект zip, повторный обход после исчерпания уже ничего не выдаст.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;n:Лея;s:7;top:[]&quot;,&quot;comment&quot;:&quot;Рассмотрим включение по шагам. Имена n и s получают два элемента первой пары. Условие ложно, поэтому в результат ничего не добавляется.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;n:Ким;s:12;top:[\&quot;Ким\&quot;]&quot;,&quot;comment&quot;:&quot;Вторая пара проходит фильтр. Выражение перед for выбирает только имя. Чтобы получить пары целиком, поставь там (n, s).&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;Экран:['Ким']&quot;,&quot;comment&quot;:&quot;Олег не участвовал в отборе. Добавь 15 в scores и сравни новый вывод. Затем попробуй пронумеровать отобранные имена через enumerate(top, 1).&quot;}],&quot;question&quot;:&quot;Что сделает zip(names, scores, strict=True) при полном обходе исходных списков?&quot;,&quot;answers&quot;:[&quot;Вызовет ValueError&quot;,&quot;Добавит ноль&quot;,&quot;Повторит 12&quot;],&quot;explain&quot;:&quot;Строгий режим проверяет совпадение длин при переборе. Это помогает не потерять запись незаметно. Если пропуск допустим, правило заполнения надо определить отдельно.&quot;}</template>
+</section>
+<section class="theory">
 <p>По умолчанию zip останавливается на самой короткой ленте. Если длины обязаны совпадать, в Python 3.10+ укажи strict=True, чтобы заметить ошибку. Для поиска по имени пары удобно превратить в словарь.</p>
 <h2>Как читать включения</h2>
 <p>Списковое включение строит новый список из выражения, цикла и необязательного условия. В [x*x for x in data if x &gt; 0] сначала читай «для каждого x», затем «если x положителен», в конце «запиши квадрат». В словарном включении вместо одного выражения стоит пара ключ: значение.</p>
@@ -47,8 +56,17 @@ for place, name in enumerate(winners, start=1):
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>В списке остаются Мира и Рита в исходном порядке. enumerate только нумерует, сортировки нет. Попробуй убрать один балл и установить strict=True. Для сложной логики с несколькими действиями обычный цикл часто читается проще.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Нумерация с нуля</h2>
+<p>В таблице результатов нужны пары из места и имени. Победитель должен занимать первое место. Сохрани порядок и поправь номера.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">places = [(i, name) for i, name in enumerate(names)]</textarea>
+<template>[[&quot;names=[\&quot;Ян\&quot;,\&quot;Лев\&quot;]&quot;,&quot;places&quot;,&quot;[(1,\&quot;Ян\&quot;),(2,\&quot;Лев\&quot;)]&quot;],[&quot;names=[]&quot;,&quot;places&quot;,&quot;[]&quot;],[&quot;names=[\&quot;Ира\&quot;]&quot;,&quot;places&quot;,&quot;[(1,\&quot;Ира\&quot;)]&quot;]]</template>
+<details><summary>Подсказка</summary><p>enumerate принимает необязательный аргумент start. Он не меняет порядок обхода и не пропускает первый элемент.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Табло</h2>
 <p>Даны списки одинаковой длины names и points. Построй словарь passed только для участников с 10 баллами и выше. Значением должен быть балл.</p>

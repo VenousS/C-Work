@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Функции" />
 <meta name="description" content="Область видимости — часть программы, в которой доступно имя." />
 <title>Области видимости · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Области видимости</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Где Python ищет имя</h2>
 <p>Область видимости — часть программы, в которой доступно имя. Представь личный блокнот функции и общую доску модуля. Локальная запись с тем же именем перекрывает запись на доске. Вызов функции создаёт новую локальную область.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Два блокнота с одним именем</h2>
+<template>{&quot;title&quot;:&quot;Два блокнота с одним именем&quot;,&quot;code&quot;:&quot;points = 5\ndef round_score(points):\n    points += 10\n    return points\nresult = round_score(points)\nprint(points, result)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;Модуль · points:5&quot;,&quot;comment&quot;:&quot;Имя в модуле доступно в его глобальной области. Значение — целое число, изменить внутреннее устройство которого нельзя.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;Снаружи:5;Внутри · points:5&quot;,&quot;comment&quot;:&quot;При вызове сначала читается аргумент в вызывающем коде. Затем параметр получает собственное локальное имя. Одинаковое написание не делает две области одной.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;Снаружи:5;Внутри · points:15&quot;,&quot;comment&quot;:&quot;Операция += создаёт новое числовое значение и связывает с ним локальное имя. Внешняя запись по-прежнему указывает на 5.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Возврат:15&quot;,&quot;comment&quot;:&quot;Функция заканчивается. Локальное имя перестаёт быть доступным снаружи, но возвращённое значение получает имя result.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;points:5;result:15&quot;,&quot;comment&quot;:&quot;Если нужно обновить общий результат, вызывающий код может сделать points = round_score(points). Так видно, в какой строке он поменялся.&quot;}],&quot;question&quot;:&quot;Что будет, если убрать return, сохранив присваивание result?&quot;,&quot;answers&quot;:[&quot;result станет None&quot;,&quot;points станет 15&quot;,&quot;result станет 5&quot;],&quot;explain&quot;:&quot;Работа с локальной переменной не передаёт результат автоматически. Для изменяемых объектов также возможен видимый побочный эффект, например добавление элемента в список.&quot;}</template>
+</section>
+<section class="theory">
 <p>При чтении Python проверяет локальную область, затем окружающие функции, модуль и встроенные имена. Если в функции есть присваивание имени, обычно это имя локальное во всём теле. Попытка прочитать его до присваивания может дать UnboundLocalError.</p>
 <h2>Кто отвечает за изменения</h2>
 <p>global разрешает перепривязать имя модуля из функции. Тогда результат может зависеть от того, какие функции запускали раньше. Проще передавать исходное значение и возвращать новое. Параметр-список связан с тем же объектом, что и у вызывающего кода: append изменяет его, а присваивание параметру нового списка лишь меняет локальную связь.</p>
@@ -51,8 +60,20 @@ print(score, log)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Внешнее score осталось 10. Число 99 добавлено в исходный список до локального присваивания history = []. Переставь эти строки и выясни, куда теперь попало 99.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="after">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Неожиданная локальная переменная</h2>
+<p>Исправь next_score так, чтобы она возвращала переданное число плюс 1. Внешняя переменная score не должна меняться. Не используй global.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">score = 7
+def next_score(value):
+    score += 1
+    return score</textarea>
+<template>[[&quot;&quot;,&quot;(next_score(3),score)&quot;,&quot;(4,7)&quot;],[&quot;&quot;,&quot;next_score(-1)&quot;,&quot;0&quot;]]</template>
+<details><summary>Подсказка</summary><p>Поскольку внутри есть присваивание, имя score считается локальным ещё до его первого чтения. Получи исходное значение через параметр.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="after">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Чистый бонус</h2>
 <p>Напиши bonus(scores, delta). Верни новый список, в котором каждый балл увеличен на delta. Не меняй входной список.</p>

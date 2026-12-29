@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Структуры данных" />
 <meta name="description" content="Кортеж tuple — упорядоченная последовательность с фиксированными связями между позициями и элементами." />
 <title>Кортежи · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Кортежи</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Координаты одной точки</h2>
 <p>Кортеж tuple — упорядоченная последовательность с фиксированными связями между позициями и элементами. Он подходит для координат: две части относятся к одной точке и их удобно передавать вместе. Нельзя заменить point[0], но можно создать новый кортеж. Если внутри лежит список, сам список по-прежнему изменяем.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Обмен без третьей руки</h2>
+<template>{&quot;title&quot;:&quot;Обмен без третьей руки&quot;,&quot;code&quot;:&quot;left, right = 3, 8\npair = right, left\nleft, right = pair\nprint(left, right)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;left:3;right:8&quot;,&quot;comment&quot;:&quot;В одной строке сразу две цели присваивания. Первое значение попадает в left, второе в right. Количество имён и значений должно совпадать.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;left:3;right:8;pair:(8, 3)&quot;,&quot;comment&quot;:&quot;Читаем значения в обратном порядке и упаковываем их в пару. Пока ни одно имя не изменилось. Кортеж хранит связи с двумя числами в выбранном порядке.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;left:8;right:3;pair:(8, 3)&quot;,&quot;comment&quot;:&quot;Распаковка проходит слева направо. Старое значение left уже сохранено в паре, поэтому его можно спокойно заменить.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;Экран:8 3&quot;,&quot;comment&quot;:&quot;Промежуточное имя pair помогает увидеть ход вычисления. Когда ход понятен, две средние строки можно объединить в left, right = right, left.&quot;}],&quot;question&quot;:&quot;Какое значение у x после x, y = (8, 3)?&quot;,&quot;answers&quot;:[&quot;8&quot;,&quot;3&quot;,&quot;(8, 3)&quot;],&quot;explain&quot;:&quot;Запятая слева разделяет цели. Для сохранения всей пары в одной переменной напиши x = (8, 3). Чтобы получить кортеж из одного числа, напиши (8,).&quot;}</template>
+</section>
+<section class="theory">
 <p>Упаковка объединяет значения через запятую. В записи single = (5,) кортеж создаёт именно запятая, а (5) остаётся числом. Распаковка x, y = point распределяет элементы по именам. Если значений три, а имён два, возникнет ValueError.</p>
 <h2>Обмен без потери</h2>
 <p>В a, b = b, a Python сначала вычисляет правую часть целиком и только потом присваивает значения. Поэтому прежнее a не теряется. Когда функция пишет return x, y, она возвращает один кортеж, который можно распаковать при вызове.</p>
@@ -50,8 +59,18 @@ print(a, b)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Функция получает пару (2, 5) и возвращает (3, 4). Обмен даёт 4 и 3. Сравни с двумя отдельными строками a = b и b = a. Где потерялось прежнее значение?</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Неудачный обмен</h2>
+<p>Два игрока должны обменяться ролями left и right. Сейчас у обоих одна роль. Перепиши обмен через распаковку.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">left = right
+right = left</textarea>
+<template>[[&quot;left=\&quot;маг\&quot;; right=\&quot;лучник\&quot;&quot;,&quot;(left,right)&quot;,&quot;(\&quot;лучник\&quot;,\&quot;маг\&quot;)&quot;],[&quot;left=1; right=0&quot;,&quot;(left,right)&quot;,&quot;(0,1)&quot;]]</template>
+<details><summary>Подсказка</summary><p>Первая строка стирает прежнее значение left. Вычисли обе правые части до изменения имён.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Поворот</h2>
 <p>Точку point = (x, y) поворачивают на 90 градусов против часовой стрелки вокруг начала координат. Получается пара (-y, x). Распакуй point и запиши кортеж в result.</p>

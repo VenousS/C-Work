@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Структуры данных" />
 <meta name="description" content="Присваивание b = a связывает оба имени с одним объектом." />
 <title>Ссылки и изменяемость · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Ссылки и изменяемость</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Два ключа от одного шкафчика</h2>
 <p>Присваивание b = a связывает оба имени с одним объектом. Два ключа открывают один шкафчик. Если положить вещь внутрь через b.append(), она видна и через a. Если написать b = [], ключ b теперь открывает другой шкафчик, а a по-прежнему связан с прежним.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Кто изменил чужую карту</h2>
+<template>{&quot;title&quot;:&quot;Кто изменил чужую карту&quot;,&quot;code&quot;:&quot;a = [2, 4]\nb = a\nc = a[:]\nb[0] = 9\nc.append(7)\nprint(a, b, c)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;a → A:[2, 4]&quot;,&quot;comment&quot;:&quot;Назовём созданный список объектом A. Это условная метка на схеме, а не адрес в памяти. Имя a связано с этим объектом.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;a → A:[2, 4];b → A:[2, 4]&quot;,&quot;comment&quot;:&quot;Второй список не возник. Две таблички указывают на одну полку. Для проверки напиши print(a is b).&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;a, b → A:[2, 4];c → B:[2, 4]&quot;,&quot;comment&quot;:&quot;Срез создал полку B. Сейчас значения равны, но a is c ложно. Для списка целых такой копии достаточно.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;a, b → A:[9, 4];c → B:[2, 4]&quot;,&quot;comment&quot;:&quot;Операция изменила ячейку объекта A. Имя a не встречается в этой строке и всё же через него видна девятка.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;a, b → A:[9, 4];c → B:[2, 4, 7]&quot;,&quot;comment&quot;:&quot;Новый элемент добавился только в B. Объект A не изменился, потому что c не связан с ним.&quot;},{&quot;line&quot;:6,&quot;state&quot;:&quot;a:[9, 4];b:[9, 4];c:[2, 4, 7]&quot;,&quot;comment&quot;:&quot;Если вместо b[0] = 9 написать b = [9, 4], появится третья полка. Изменение объекта и переназначение имени дают разные результаты.&quot;}],&quot;question&quot;:&quot;Что покажет a == c сразу после третьей строки?&quot;,&quot;answers&quot;:[&quot;True&quot;,&quot;False&quot;,&quot;Ошибка&quot;],&quot;explain&quot;:&quot;Оператор == сравнивает содержимое. После копирования элементы равны. Разные списки могут быть равны, но выражение a is c при этом ложно.&quot;}</template>
+</section>
+<section class="theory">
 <p>Изменяемые объекты, например списки, словари и множества, могут менять своё содержимое. Числа, строки и кортежи неизменяемы. Выражение x += 1 для целого связывает имя с новым числом. Для списка x += [1] обычно меняет исходный список. Проверка == сравнивает значения, is проверяет, один ли это объект.</p>
 <h2>Глубина копии</h2>
 <p>a.copy() и a[:] создают новый внешний список. Внутренние элементы по-прежнему общие. Это называют поверхностной копией. Для прямоугольной матрицы чисел скопируй каждую строку. Для более сложных вложений существует copy.deepcopy.</p>
@@ -49,8 +58,18 @@ print(c)</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>Новая строка есть только у c, но девятка появилась в обеих матрицах. Замени создание c на c = [row[:] for row in a]. Прочитай это как «для каждой строки возьми её копию». Почему девятка теперь осталась только у c?</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Синхронные клетки</h2>
+<p>Нужно создать таблицу из двух независимых строк длиной n. После присваивания в верхнюю левую ячейку меняется и нижняя. Исправь создание таблицы.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">grid = [[0] * n] * 2
+grid[0][0] = 1</textarea>
+<template>[[&quot;n=2&quot;,&quot;grid&quot;,&quot;[[1,0],[0,0]]&quot;],[&quot;n=1&quot;,&quot;grid&quot;,&quot;[[1],[0]]&quot;],[&quot;n=4&quot;,&quot;grid[0] is grid[1]&quot;,&quot;False&quot;]]</template>
+<details><summary>Подсказка</summary><p>Умножение внешнего списка повторяет ссылку. Создай две строки отдельно или используй включение, вычисляющее [0] * n заново.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Запасная карта</h2>
 <p>Скопируй матрицу grid в backup и замени в копии левую верхнюю ячейку на 0. Исходная карта должна остаться прежней.</p>

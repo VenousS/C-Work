@@ -12,6 +12,29 @@ function replaceSection(file, pattern, render) {
   if (!pattern.test(source)) throw new Error('Не найдена область каталога в ' + file);
   write(file, source.replace(pattern, render));
 }
+
+function versionAssets(pages) {
+  const hashes = new Map();
+  for (const file of pages) {
+    const html = read(file).replace(
+      /(src|href)="((?:\.\.\/)?(?:assets\/)?[\w/.-]+\.(?:css|js))(?:\?v=[\da-f]+)?"/g,
+      (_, attr, url) => {
+        const source = path.normalize(path.join(path.dirname(file), url));
+        if (!hashes.has(source))
+          hashes.set(
+            source,
+            require('node:crypto')
+              .createHash('sha256')
+              .update(read(source).replace(/\r/g, ''))
+              .digest('hex')
+              .slice(0, 12),
+          );
+        return attr + '="' + url + '?v=' + hashes.get(source) + '"';
+      },
+    );
+    write(file, html);
+  }
+}
 function generate() {
   const lessons = [];
   for (const [folder, language] of Object.entries(courses)) {
@@ -25,7 +48,7 @@ function generate() {
         const meta = (key) => html.match(new RegExp('<meta name="' + key + '" content="([^"]*)"'))?.[1];
         return {
           file,
-          block:meta('lesson-block')||'Алгоритмы',
+          block: meta('lesson-block') || 'Алгоритмы',
           title: meta('lesson-title') || title,
           description: meta('description') || '',
           tags: meta('keywords') || '',
@@ -34,9 +57,9 @@ function generate() {
       })
       .sort((a, b) => a.order - b.order || a.file.localeCompare(b.file));
     const cards = pages
-      .map(({ file, title, description, tags,block }, i) => {
+      .map(({ file, title, description, tags, block }, i) => {
         const url = folder + '/' + file;
-        lessons.push({ language, title,block, number:i+1, url: folder + '/' + encodeURIComponent(file) });
+        lessons.push({ language, title, block, number: i + 1, url: folder + '/' + encodeURIComponent(file) });
         const next = pages[i + 1];
         write(
           url,
@@ -70,6 +93,12 @@ function generate() {
     );
   }
   write('assets/js/lessons.js', 'const lessons = ' + JSON.stringify(lessons, null, 2) + ';\n');
+  versionAssets([
+    'index.html',
+    'lessons.html',
+    ...Object.keys(courses).map((dir) => dir + '/index.html'),
+    ...lessons.map((lesson) => decodeURIComponent(lesson.url)),
+  ]);
 }
 generate();
 if (process.argv.includes('--watch')) {

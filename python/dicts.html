@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Структуры данных" />
 <meta name="description" content="Словарь dict сопоставляет уникальным ключам значения." />
 <title>Словари · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Словари</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Доступ по имени</h2>
 <p>Словарь dict сопоставляет уникальным ключам значения. В списке нужен номер позиции, а в телефонной книге удобнее искать по имени. Если тебе важен третий по счёту результат, выбери список. Если нужен результат конкретного игрока, выбери словарь.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Счётчик голосов</h2>
+<template>{&quot;title&quot;:&quot;Счётчик голосов&quot;,&quot;code&quot;:&quot;votes = {}\nfor color in [\&quot;синий\&quot;, \&quot;рыжий\&quot;, \&quot;синий\&quot;]:\n    old = votes.get(color, 0)\n    votes[color] = old + 1\nprint(votes)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;votes:{}&quot;,&quot;comment&quot;:&quot;В начале голосов нет. Вместо отдельной переменной для каждого цвета хранится одна таблица, которая растёт с появлением новых вариантов.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;color:синий;old:0&quot;,&quot;comment&quot;:&quot;Ключа «синий» пока нет. Второй аргумент get задаёт запасное значение. Важно, что чтение ещё не добавило ключ в словарь.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;синий:1&quot;,&quot;comment&quot;:&quot;Записали значение по ключу. Это первое изменение таблицы. В следующем обороте color будет указывать на другое слово.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;синий:1;рыжий:1&quot;,&quot;comment&quot;:&quot;Новый цвет получает собственный счётчик. Меняется только запись с выбранным ключом, остальные значения сохраняются.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;color:синий;old:1&quot;,&quot;comment&quot;:&quot;Теперь синий уже встречался. get возвращает сохранённое число, а запасной ноль игнорируется.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;синий:2;рыжий:1&quot;,&quot;comment&quot;:&quot;Старое значение заменено суммой 1 + 1. В словаре по-прежнему два ключа, хотя обработано три голоса.&quot;}],&quot;question&quot;:&quot;Как узнать число разных цветов в votes?&quot;,&quot;answers&quot;:[&quot;len(votes)&quot;,&quot;sum(votes.values())&quot;,&quot;votes.get(0)&quot;],&quot;explain&quot;:&quot;len считает ключи словаря. Сумма значений даст общее число голосов. Полезно проверить, что оно совпало с числом обработанных элементов.&quot;}</template>
+</section>
+<section class="theory">
 <p>Ключ должен быть хешируемым, например строкой или целым числом. Запись scores[&quot;Ира&quot;] = 5 добавит ключ или заменит его прежнее значение. Чтение отсутствующего ключа через квадратные скобки вызывает KeyError. Метод get(&quot;Ира&quot;, 0) при отсутствии вернёт ноль, не добавляя запись.</p>
 <h2>Вложенные записи</h2>
 <p>Обычный for перебирает ключи. items() выдаёт пары ключ–значение. Их можно сразу распаковать в два имени. Если значением служит ещё один словарь, второй ключ уточняет поле выбранной записи.</p>
@@ -46,8 +55,17 @@ print(team[&quot;Лев&quot;][&quot;coins&quot;])</textarea>
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="" /></label>
 <p>У Миры было 4, у Льва ключа не было. После премии получилось 6 и 2. Добавь третьего участника и проверь вывод. Менять значения можно, а добавлять или удалять ключи перебираемого словаря во время обхода опасно.</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Первый посетитель</h2>
+<p>В словаре visits может ещё не быть имени name. Обнови число посещений так, чтобы первый визит давал 1, а остальные прибавляли по одному.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">visits[name] = visits[name] + 1</textarea>
+<template>[[&quot;visits={}; name=\&quot;Ира\&quot;&quot;,&quot;visits&quot;,&quot;{\&quot;Ира\&quot;:1}&quot;],[&quot;visits={\&quot;Ира\&quot;:4}; name=\&quot;Ира\&quot;&quot;,&quot;visits&quot;,&quot;{\&quot;Ира\&quot;:5}&quot;]]</template>
+<details><summary>Подсказка</summary><p>Чтение через квадратные скобки выполняется раньше записи. Предусмотри значение для отсутствующего ключа.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Склад</h2>
 <p>В shipments перечислены названия доставленных деталей. Построй словарь counts, где каждому названию соответствует число доставленных деталей.</p>

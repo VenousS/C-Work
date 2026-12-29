@@ -8,29 +8,38 @@
 <meta name="lesson-block" content="Старт и базовый синтаксис" />
 <meta name="description" content="Переменная — имя, связанное с объектом." />
 <title>Переменные и типы данных · Python</title>
-<link rel="stylesheet" href="../assets/css/platform.css" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/editor.css" />
-<link rel="stylesheet" href="../assets/css/lab.css" />
-<script defer src="../assets/js/lessons.js"></script>
-<script defer src="../assets/js/tasks.js"></script>
-<script defer src="../assets/js/interpreter.js"></script>
-<script defer src="../assets/js/code-editor.js"></script>
-<script defer src="../assets/js/python.js"></script>
-<script defer src="../assets/js/practice.js"></script>
-<script defer src="../assets/js/platform.js"></script>
-<script defer src="../assets/js/utils.js"></script>
-<script defer src="../assets/js/missions.js"></script>
-<script defer src="../assets/js/lab.js"></script>
+<link rel="stylesheet" href="../assets/css/platform.css?v=42945b31d4be" />
+<link rel="stylesheet" href="../assets/css/base.css?v=5c576874dcf3" />
+<link rel="stylesheet" href="../assets/css/editor.css?v=e21ba63c9d72" />
+<link rel="stylesheet" href="../assets/css/lab.css?v=0faa9171a6c1" />
+<script defer src="../assets/js/lessons.js?v=3b10a78b933e"></script>
+<script defer src="../assets/js/tasks.js?v=902ba95feb12"></script>
+<script defer src="../assets/js/interpreter.js?v=086f5d097a95"></script>
+<script defer src="../assets/js/code-editor.js?v=2c5d67c873ee"></script>
+<script defer src="../assets/js/python.js?v=b2a9cfd5c809"></script>
+<script defer src="../assets/js/practice.js?v=d29e06deba5a"></script>
+<script defer src="../assets/js/platform.js?v=138f481ef30f"></script>
+<script defer src="../assets/js/utils.js?v=0ebf34c2022d"></script>
+<script defer src="../assets/js/missions.js?v=4d3a9ed1c1ff"></script>
+<script defer src="../assets/js/lab.js?v=a42e2226da9e"></script>
+<script defer src="../assets/js/walkthrough.js?v=1d240a17ef98"></script>
 
 
 </head>
 <body>
 <main class="reader">
 <h1>Переменные и типы данных</h1>
+<div class="jump"><a href="#walk">По шагам</a><a href="#experiment">Редактор</a><a href="#mission">Игра</a><a href="#debug">Отладка</a><a href="#assignment">Задача</a></div>
 <section class="theory">
 <h2>Имя, значение и тип</h2>
 <p>Переменная — имя, связанное с объектом. Представь бирку «высота»: сегодня она прикреплена к числу 15, завтра к числу 17. Выражение height = height + 2 сначала читает прежнее значение справа, вычисляет 17 и только потом меняет связь слева.</p>
+</section>
+<section class="walk" id="walk">
+<div class="eyebrow">Разбор по шагам</div>
+<h2>Почему билет подорожал в 11 раз</h2>
+<template>{&quot;title&quot;:&quot;Почему билет подорожал в 11 раз&quot;,&quot;code&quot;:&quot;raw = \&quot;12\&quot;\na = raw + raw\nprice = int(raw)\nb = price + price\nprint(a, b)&quot;,&quot;steps&quot;:[{&quot;line&quot;:1,&quot;state&quot;:&quot;raw · str:\&quot;12\&quot;&quot;,&quot;comment&quot;:&quot;В кассу пришёл текст из двух символов. Так выглядел бы результат input(), даже если человек нажимал только цифровые клавиши.&quot;},{&quot;line&quot;:2,&quot;state&quot;:&quot;raw:\&quot;12\&quot;;a · str:\&quot;1212\&quot;&quot;,&quot;comment&quot;:&quot;Оба операнда — строки, поэтому плюс соединяет их. Если смотреть только на вывод, результат можно перепутать с большим числом. В отладчике обращай внимание на кавычки и тип.&quot;},{&quot;line&quot;:3,&quot;state&quot;:&quot;raw:\&quot;12\&quot;;price · int:12&quot;,&quot;comment&quot;:&quot;int создаёт числовое значение. Само имя raw по-прежнему связано с текстом. Благодаря этому рядом могут существовать исходный ввод и его числовая версия.&quot;},{&quot;line&quot;:4,&quot;state&quot;:&quot;a · str:\&quot;1212\&quot;;price · int:12;b · int:24&quot;,&quot;comment&quot;:&quot;Теперь плюс складывает два числа. Действие определяется типами операндов, хотя символ операции остался тем же.&quot;},{&quot;line&quot;:5,&quot;state&quot;:&quot;Экран:1212 24&quot;,&quot;comment&quot;:&quot;print показывает обе версии без кавычек. Для проверки добавь строку print(type(a), type(b)). В сообщении об ошибке имена str и int помогут понять, где потерялось преобразование.&quot;}],&quot;question&quot;:&quot;Что произойдёт при raw + 2?&quot;,&quot;answers&quot;:[&quot;TypeError&quot;,&quot;Получится 14&quot;,&quot;Получится \&quot;122\&quot;&quot;],&quot;explain&quot;:&quot;Python не угадывает, нужно ли складывать или склеивать. Для арифметики напиши int(raw) + 2, а для записи цифры справа — raw + str(2).&quot;}</template>
+</section>
+<section class="theory">
 <p>При динамической типизации тип принадлежит объекту. Одно имя можно связать сначала с 5, потом с &quot;5&quot;. Для человека они похожи, для Python результат 5 + 5 равен 10, а &quot;5&quot; + &quot;5&quot; даёт &quot;55&quot;. Проверить тип помогает type().</p>
 <h2>Четыре типа на приборной панели</h2>
 <p>int хранит целые числа, float — числа с плавающей точкой, str — текст, bool — True или False. int(&quot;12&quot;) читает целое, float(&quot;3.5&quot;) читает дробное с точкой, str(12) создаёт текст. bool(&quot;&quot;) даёт False, но непустая строка &quot;False&quot; даёт True.</p>
@@ -48,8 +57,17 @@ print(f&quot;К оплате {tickets * ticket_price}, заказ есть: {pai
 <label>Стандартный ввод<input type="text" maxlength="1024" placeholder="Для input()" value="3" /></label>
 <p>Для ввода 3 строка превращается в целое, а произведение с 12.5 даёт 37.5. Введи 0, затем слово «три». ValueError показывает, что текст не удалось разобрать как число. Почему int(&quot;3.5&quot;) тоже не работает?</p>
 </section>
+<section class="quiz" id="quiz"><div class="eyebrow">Проверь себя</div></section>
 <section class="mission" id="mission"></section>
-<section class="lab" id="assignment">
+<section class="lab" id="debug" data-setup="before">
+<div class="eyebrow">Найди ошибку</div>
+<h2>Склеенные метры</h2>
+<p>Дальномер прислал два расстояния a и b как текст. На экране вместо 15 появилось 123. Исправь вычисление total, чтобы в нём было целое число.</p>
+<textarea spellcheck="false" aria-label="Исправь программу" maxlength="16384">total = a + b</textarea>
+<template>[[&quot;a=\&quot;12\&quot;; b=\&quot;3\&quot;&quot;,&quot;total&quot;,&quot;15&quot;],[&quot;a=\&quot;0\&quot;; b=\&quot;05\&quot;&quot;,&quot;total&quot;,&quot;5&quot;],[&quot;a=\&quot;-2\&quot;; b=\&quot;10\&quot;&quot;,&quot;total&quot;,&quot;8&quot;]]</template>
+<details><summary>Подсказка</summary><p>Преобразуй каждую строку до сложения. Если сначала соединить их, а затем применить int, получится другое число.</p></details>
+</section>
+<section class="lab" id="assignment" data-setup="before">
 <div class="eyebrow">Самостоятельная работа</div>
 <h2>Касса</h2>
 <p>В переменной count лежит количество билетов в виде текста. Билет стоит 80 монет. Запиши в answer строку вида «Итого 240» для трёх билетов.</p>
